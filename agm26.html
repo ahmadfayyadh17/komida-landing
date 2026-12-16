@@ -85,8 +85,7 @@
   .field input:hover,.field select:enabled:hover{border-color:var(--ink)}
   .field input:focus,.field select:focus{background-color:#fff;border-color:var(--red);outline:2px solid var(--red);outline-offset:0}
   .field [aria-invalid="true"]{border-color:var(--red);border-width:2px}
-  .wide{grid-column:1/-1}
-  .note{font-size:.875rem;line-height:1.45;color:var(--ink-2);margin-top:6px}
+  body[data-hadir="Online"] .field:first-child{grid-column:1/-1}
   .err{font-size:.875rem;line-height:1.45;font-weight:700;color:var(--red-deep);margin-top:6px}
   .err:empty{display:none}
   .trap{position:absolute;left:-9999px}
@@ -178,11 +177,10 @@
           <input id="nama" name="nama" autocomplete="name" maxlength="120" required aria-describedby="namaErr">
           <p class="err" id="namaErr"></p>
         </div>
-        <div class="field">
+        <div class="field" id="emelField">
           <label for="emel">E-mel</label>
-          <input id="emel" name="emel" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="emelNote emelErr">
+          <input id="emel" name="emel" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="emelErr">
           <p class="err" id="emelErr"></p>
-          <p class="note" id="emelNote" hidden>Gunakan e-mel yang sama di Zoom nanti.</p>
         </div>
         <div class="field">
           <label for="kategori">Bahagian / Pejabat</label>
@@ -206,16 +204,16 @@
     <div class="done" id="done" hidden>
       <h2 id="doneTitle" tabindex="-1"></h2>
       <p id="doneText"></p>
-      <a class="btn" id="zoom" target="_blank" rel="noopener" hidden>Daftar di Zoom</a>
+      <a class="btn" id="zoom" hidden>Buka Zoom</a>
       <dl class="recap">
         <div><dt>Nama</dt><dd id="rNama"></dd></div>
-        <div><dt>E-mel</dt><dd id="rEmel"></dd></div>
+        <div id="rEmelRow"><dt>E-mel</dt><dd id="rEmel"></dd></div>
         <div><dt>Pejabat</dt><dd id="rPejabat"></dd></div>
         <div><dt>Kehadiran</dt><dd id="rHadir"></dd></div>
       </dl>
       <button class="quiet" id="edit" type="button">Tukar pilihan kehadiran</button>
     </div>
-    <p class="elaun">Elaun kehadiran akan diberikan kepada setiap penyertaan.</p>
+    <p class="elaun">Elaun mesyuarat akan diberikan kepada setiap penyertaan.</p>
   </section>
 </main>
 
@@ -300,19 +298,22 @@
       "Sydney",
       "Taipei",
       "Tokyo"
-    ]
+    ],
+    'Lain-lain': ["Retiree"]
   };
-  const NAMA_PEJABAT = { 'MIDA HQ': 'Bahagian di MIDA HQ', 'MIDA Negeri': 'Pejabat negeri', 'MIDA Luar Negara': 'Pejabat luar negara' };
+  const NAMA_PEJABAT = { 'MIDA HQ': 'Bahagian di MIDA HQ', 'MIDA Negeri': 'Pejabat negeri', 'MIDA Luar Negara': 'Pejabat luar negara', 'Lain-lain': 'Lain-lain' };
 
   const $ = id => document.getElementById(id);
   const form = $('form'), done = $('done'), submit = $('submit');
   const LABEL = { '': 'Daftar kehadiran', Fizikal: 'Daftar kehadiran fizikal', Online: 'Daftar kehadiran online' };
   let busy = false;
-  let saved = null; // Pendaftaran terakhir, supaya pembetulan nama atau e-mel mengemas kini baris yang sama.
+  let saved = null; // Pendaftaran terakhir, supaya pembetulan mengemas kini baris yang sama.
+  let keZoom; // Pemasa yang membuka Zoom selepas pendaftaran online disimpan.
 
   form.hidden = false;
   $('preview').hidden = !!ENDPOINT;
   $('zoom').href = ZOOM;
+  $('zoom').addEventListener('click', () => clearTimeout(keZoom));
 
   const hadir = () => form.elements.kehadiran.value;
 
@@ -320,7 +321,7 @@
     const h = hadir();
     if (h) document.body.dataset.hadir = h; else delete document.body.dataset.hadir;
     submit.textContent = LABEL[h];
-    $('emelNote').hidden = h !== 'Online';
+    $('emelField').hidden = h === 'Online'; // Zoom meminta e-mel sendiri.
   }
 
   const pilihan = (select, kosong, senarai) => select.replaceChildren(new Option(kosong, ''), ...senarai.map(n => new Option(n, n)));
@@ -328,6 +329,7 @@
   function showPejabat() {
     const k = form.kategori.value;
     pilihan(form.pejabat, k ? 'Pilih satu' : 'Pilih kategori dahulu', k ? PEJABAT[k] : []);
+    if (k && PEJABAT[k].length === 1) form.pejabat.value = PEJABAT[k][0];
     form.pejabat.disabled = !k;
     $('pejabatLabel').textContent = k ? NAMA_PEJABAT[k] : 'Nama bahagian / pejabat';
     setErr('pejabat', '');
@@ -343,13 +345,13 @@
   const checks = {
     hadir: () => setErr('hadir', hadir() ? '' : 'Pilih fizikal atau online.'),
     nama: () => setErr('nama', form.nama.value.trim().length > 2 ? '' : 'Isi nama penuh anda.'),
-    emel: () => setErr('emel', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.emel.value.trim()) ? '' : 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.'),
-    kategori: () => setErr('kategori', form.kategori.value ? '' : 'Pilih MIDA HQ, MIDA Negeri atau MIDA Luar Negara.'),
+    emel: () => setErr('emel', hadir() === 'Online' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.emel.value.trim()) ? '' : 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.'),
+    kategori: () => setErr('kategori', form.kategori.value ? '' : 'Pilih MIDA HQ, MIDA Negeri, MIDA Luar Negara atau Lain-lain.'),
     pejabat: () => setErr('pejabat', !form.kategori.value || form.pejabat.value ? '' : 'Pilih bahagian atau pejabat anda.')
   };
 
   form.addEventListener('change', e => {
-    if (e.target.name === 'kehadiran') { showChoice(); checks.hadir(); }
+    if (e.target.name === 'kehadiran') { showChoice(); checks.hadir(); setErr('emel', ''); }
     if (e.target.name === 'kategori') showPejabat();
   });
   form.addEventListener('input', e => {
@@ -384,7 +386,7 @@
     const data = {
       kehadiran: hadir(),
       nama: form.nama.value.trim().replace(/\s+/g, ' '),
-      emel: form.emel.value.trim().toLowerCase(),
+      emel: hadir() === 'Online' ? '' : form.emel.value.trim().toLowerCase(),
       kategori: form.kategori.value,
       pejabat: form.pejabat.value,
       laman: form.laman.value,
@@ -395,7 +397,7 @@
     submit.textContent = $('status').textContent = 'Sedang mendaftar…';
     try {
       await save(data);
-      saved = { nama: data.nama, emel: data.emel };
+      saved = { nama: data.nama, emel: data.emel || (saved ? saved.emel : ''), kategori: data.kategori, pejabat: data.pejabat };
       showDone(data);
     } catch (err) {
       $('formErr').textContent = 'Pendaftaran belum dapat disahkan. Semak sambungan internet anda dan cuba lagi. Jika masih gagal, e-mel komida@mida.gov.my.';
@@ -409,13 +411,14 @@
 
   function showDone(d) {
     const online = d.kehadiran === 'Online';
-    $('doneTitle').textContent = online ? 'Tinggal satu langkah lagi' : 'Terima kasih atas penyertaan anda';
+    $('doneTitle').textContent = online ? 'Zoom sedang dibuka' : 'Terima kasih atas penyertaan anda';
     $('doneText').textContent = online
-      ? 'Terima kasih. Pendaftaran anda untuk hadir secara online telah direkodkan. Sekarang daftar di Zoom untuk mendapatkan pautan mesyuarat.'
+      ? 'Terima kasih. Kehadiran online anda telah direkodkan. Isi maklumat anda di Zoom untuk menerima pautan mesyuarat.'
       : 'Pendaftaran anda untuk hadir secara fizikal telah direkodkan.';
     $('zoom').hidden = !online;
     $('rNama').textContent = d.nama;
     $('rEmel').textContent = d.emel;
+    $('rEmelRow').hidden = !d.emel;
     $('rPejabat').textContent = d.kategori + ', ' + d.pejabat;
     $('rHadir').textContent = d.kehadiran;
     form.hidden = true;
@@ -423,9 +426,11 @@
     $('doneTitle').focus({ preventScroll: true });
     document.querySelector('.glass').scrollIntoView({ block: 'nearest' });
     $('doneTitle').scrollIntoView({ block: 'nearest' }); // Skrin pendek: tajuk mesti kelihatan.
+    if (online) keZoom = setTimeout(() => location.assign(ZOOM), 2500);
   }
 
   $('edit').addEventListener('click', () => {
+    clearTimeout(keZoom);
     done.hidden = true;
     form.hidden = false;
     form.querySelector('[name=kehadiran]:checked').focus();
