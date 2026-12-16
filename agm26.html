@@ -2,42 +2,438 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://mida-gov-my.zoom.us/webinar/register/WN_1lopUYqwQ8-IoJ7K86rPtQ">
-<title>Pendaftaran Mesyuarat Agung Tahunan 2026 | KOMIDA</title>
+<meta name="theme-color" content="#e4d8cc">
+<title>Pendaftaran Mesyuarat Agung Tahunan Ke-26 | KOMIDA</title>
+<meta name="description" content="Daftar kehadiran anda, secara fizikal atau online. Rabu, 30 Disember 2026, 3.00 – 4.30 petang.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
+<link rel="preload" as="image" href="agm26-dewan.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#eef1f7;--paper:#ffffff;--ink:#13203a;--ink2:#34405a;--primary:#1e3a8a;--signal:#dc2626;--line:#cdd5e4;--muted:#5f6b82;
-    --disp:'Archivo',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+  :root{
+    --ink:#27282a; --ink-2:#4a4541; --red:#a32724; --red-deep:#861c1b; --wall:#e4d8cc;
+    --hair:rgba(39,40,42,.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --font:'Red Hat Display',Montserrat,system-ui,sans-serif;
+  }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px}
-  main{max-width:560px;text-align:center}
-  img{height:34px;width:auto;margin:0 auto 40px;display:block}
-  .code{font-family:var(--mono);font-size:.85rem;letter-spacing:.1em;color:var(--signal);margin-bottom:12px}
-  h1{font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
-  p{color:var(--ink2);margin-bottom:32px}
-  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:.95rem;padding:14px 26px;border-radius:999px}
-  .btn-dark{background:var(--ink);color:#fff}
-  .btn-dark:hover{background:var(--primary)}
-  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
-  :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{font:500 16px/1.5 var(--font);color:var(--ink);background:var(--wall);min-height:100vh;min-height:100svh}
+
+  /* Dewan di belakang panel kaca. Pandangan beralih ke pentas (fizikal) atau ke luar tingkap (online). */
+  .scene{position:fixed;inset:0;overflow:hidden;z-index:-1}
+  .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 73%;transition:transform 1.1s var(--ease)}
+  body[data-hadir="Fizikal"] .scene img{transform:scale(1.1) translate(-3%,-4.5%)}
+  body[data-hadir="Online"] .scene img{transform:scale(1.16) translate(-6.5%,6.8%)}
+
+  main{width:100%;max-width:648px;margin-left:clamp(0px,5vw,96px);padding:40px 24px 48px}
+  .logo{display:block;width:168px;height:auto;margin-bottom:32px}
+  h1{font-weight:800;font-size:clamp(2.25rem,4.4vw,3.25rem);line-height:1.04;letter-spacing:-.025em;margin-left:-2px}
+  h1 span{display:block}
+  .when{margin-top:16px;font-size:1.125rem;line-height:1.45;font-weight:600}
+  .when strong{display:block;font-weight:800}
+
+  /* Kaca */
+  .glass{
+    position:relative;margin-top:28px;padding:24px;border-radius:24px;
+    background:linear-gradient(160deg,rgba(255,252,248,.76),rgba(255,250,245,.68));
+    -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 24px 60px -20px rgba(60,40,25,.35);
+  }
+
+  fieldset{border:0;min-width:0}
+  legend,h2{font-weight:800;font-size:1.25rem;line-height:1.3}
+  legend{margin-bottom:12px}
+
+  .choice{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;border-radius:18px;background:rgba(96,72,54,.12);box-shadow:inset 0 1px 3px rgba(60,40,25,.14)}
+  .lens{
+    position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 10px);border-radius:12px;opacity:0;pointer-events:none;
+    background:linear-gradient(170deg,rgba(255,255,255,.96),rgba(255,255,255,.78));
+    border:2px solid var(--red);box-shadow:0 6px 18px -6px rgba(60,40,25,.4);
+    transition:transform .42s var(--ease),opacity .18s;
+  }
+  body[data-hadir] .lens{opacity:1}
+  body[data-hadir="Online"] .lens{transform:translateX(calc(100% + 8px))}
+  .choice label{position:relative;display:block;cursor:pointer;padding:14px 16px;border-radius:12px}
+  .choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .choice label:hover{background:rgba(255,255,255,.3)}
+  body[data-hadir="Fizikal"] .choice label:first-of-type,body[data-hadir="Online"] .choice label:last-of-type{background:none}
+  .choice label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+  .choice svg{display:block;width:24px;height:24px;margin-bottom:8px;color:var(--ink-2);transition:color .18s}
+  .choice :checked ~ svg{color:var(--red)}
+  .choice b{display:block;font-weight:800;font-size:1.0625rem;line-height:1.3}
+  .choice small{display:block;font-size:.875rem;line-height:1.4;color:var(--ink-2)}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .field label{display:block;font-weight:700;font-size:.9375rem;margin-bottom:6px}
+  .field input,.field select{
+    width:100%;height:48px;padding:0 14px;font:600 16px var(--font);color:var(--ink);
+    background-color:rgba(255,255,255,.72);border:1px solid rgba(39,40,42,.72);border-radius:12px;transition:border-color .16s;
+  }
+  .field select{
+    appearance:none;-webkit-appearance:none;padding-right:40px;text-overflow:ellipsis;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2327282a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+  }
+  .field select:disabled{opacity:1;color:var(--ink-2);background-color:rgba(255,255,255,.34);cursor:not-allowed}
+  .field select option{color:#27282a;background:#fff}
+  .field input:hover,.field select:enabled:hover{border-color:var(--ink)}
+  .field input:focus,.field select:focus{background-color:#fff;border-color:var(--red);outline:2px solid var(--red);outline-offset:0}
+  .field [aria-invalid="true"]{border-color:var(--red);border-width:2px}
+  .wide{grid-column:1/-1}
+  .note{font-size:.875rem;line-height:1.45;color:var(--ink-2);margin-top:6px}
+  .err{font-size:.875rem;line-height:1.45;font-weight:700;color:var(--red-deep);margin-top:6px}
+  .err:empty{display:none}
+  .trap{position:absolute;left:-9999px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:14px;cursor:pointer;
+    font:700 1.0625rem/1.3 var(--font);text-align:center;text-decoration:none;color:#fff;background:var(--red);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:background-color .16s,transform .16s;
+  }
+  .btn:hover{background:var(--red-deep)}
+  .btn:active{transform:scale(.985)}
+  .btn[aria-disabled="true"]{background:#6d5c55;cursor:progress}
+  .btn:focus-visible,.quiet:focus-visible,h2:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  #formErr{margin:16px 0 0}
+  form .btn{margin-top:20px}
+  .privacy{font-size:.875rem;line-height:1.45;color:var(--ink-2);margin-top:12px}
+
+  .elaun{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);font-weight:700}
+
+  .done{animation:rise .42s var(--ease)}
+  .done h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.015em;outline-offset:6px;border-radius:4px;scroll-margin-top:24px}
+  .done p{margin-top:12px;font-size:1.0625rem}
+  .done .btn{margin-top:20px}
+  .recap{margin-top:20px;border-top:1px solid var(--hair)}
+  .recap div{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--hair)}
+  .recap dt{flex:0 0 88px;color:var(--ink-2)}
+  .recap dd{font-weight:700;min-width:0;overflow-wrap:anywhere}
+  .quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;background:none;border:0;border-radius:6px;cursor:pointer;font:700 1rem var(--font);color:var(--red-deep);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .quiet:hover{text-decoration-thickness:2px}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+  .preview{background:#ffc93c;color:var(--ink);font-weight:700;font-size:.9375rem;padding:10px 24px}
+
+  @media (max-width:640px){
+    main{padding:24px 16px 32px;margin:0}
+    .logo{width:144px;margin-bottom:24px}
+    .when{font-size:1rem}
+    .glass{padding:16px;border-radius:22px;margin-top:20px}
+    .fields{grid-template-columns:1fr}
+    .choice label{padding:12px}
+    .scene img{object-position:4% 100%} /* dinding polos di belakang tajuk */
+    body[data-hadir="Fizikal"] .scene img{transform:scale(1.08) translate(0,-3.5%)}
+    body[data-hadir="Online"] .scene img{transform:scale(1.08) translate(-3.5%,3.5%)}
+  }
+  /* Telefon melintang: lindungi teks tajuk daripada podium di belakangnya. */
+  @media (max-height:500px){.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(228,216,204,.88) 78%,transparent)}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#faf5ef}}
+  @media (prefers-reduced-transparency:reduce){.glass{background:#faf5ef;-webkit-backdrop-filter:none;backdrop-filter:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}body[data-hadir] .scene img{transform:none}}
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true"><img src="agm26-dewan.webp" width="1360" height="2048" alt=""></div>
+<p class="preview" id="preview" hidden>Pratonton sahaja. Pendaftaran belum disimpan.</p>
+
 <main>
-  <!-- Destinasi kod QR poster AGM. Terus ke borang pendaftaran Zoom. -->
-  <img src="/komida-logo-3.png" width="600" height="145" alt="KOMIDA, Koperasi MIDA Kuala Lumpur Berhad">
-  <div class="code">Mesyuarat Agung Tahunan KOMIDA Ke-26</div>
-  <h1>Daftar kehadiran secara maya.</h1>
-  <p>Anda akan dibawa ke borang pendaftaran Zoom. Jika halaman tidak bertukar, tekan butang di bawah.</p>
-  <div class="actions">
-    <a class="btn btn-dark" href="https://mida-gov-my.zoom.us/webinar/register/WN_1lopUYqwQ8-IoJ7K86rPtQ">Daftar di Zoom</a>
-  </div>
+  <img class="logo" src="komida-logo-3.png" width="600" height="145" alt="KOMIDA, Koperasi MIDA Kuala Lumpur Berhad">
+  <h1><span>Mesyuarat Agung</span> <span>Tahunan Ke-26</span></h1>
+  <p class="when"><strong>Rabu, 30 Disember 2026, 3.00 – 4.30 petang</strong> Dewan Perdana, Tingkat 10, MIDA Sentral</p>
+
+  <section class="glass">
+    <noscript><p>Borang ini memerlukan JavaScript. Sila e-mel nama penuh anda dan pilihan kehadiran (fizikal atau online) kepada <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a>.</p></noscript>
+
+    <form id="form" novalidate hidden>
+      <fieldset id="hadirSet" aria-describedby="hadirErr">
+        <legend>Daftar kehadiran anda, fizikal atau online</legend>
+        <div class="choice">
+          <span class="lens"></span>
+          <label>
+            <input type="radio" name="kehadiran" value="Fizikal" required>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+            <b>Fizikal</b>
+            <small>Berpeluang mendapatkan cabutan bertuah</small>
+          </label>
+          <label>
+            <input type="radio" name="kehadiran" value="Online" required>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            <b>Online</b>
+            <small>Di mana-mana sahaja</small>
+          </label>
+        </div>
+        <p class="err" id="hadirErr"></p>
+      </fieldset>
+
+      <div class="fields">
+        <div class="field">
+          <label for="nama">Nama penuh</label>
+          <input id="nama" name="nama" autocomplete="name" maxlength="120" required aria-describedby="namaErr">
+          <p class="err" id="namaErr"></p>
+        </div>
+        <div class="field">
+          <label for="emel">E-mel</label>
+          <input id="emel" name="emel" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="emelNote emelErr">
+          <p class="err" id="emelErr"></p>
+          <p class="note" id="emelNote" hidden>Gunakan e-mel yang sama di Zoom nanti.</p>
+        </div>
+        <div class="field">
+          <label for="kategori">Bahagian / Pejabat</label>
+          <select id="kategori" name="kategori" required aria-describedby="kategoriErr"><option value="">Pilih kategori</option></select>
+          <p class="err" id="kategoriErr"></p>
+        </div>
+        <div class="field">
+          <label for="pejabat" id="pejabatLabel">Nama bahagian / pejabat</label>
+          <select id="pejabat" name="pejabat" required disabled aria-describedby="pejabatErr"><option value="">Pilih kategori dahulu</option></select>
+          <p class="err" id="pejabatErr"></p>
+        </div>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Laman web <input name="laman" tabindex="-1" autocomplete="off"></label></div>
+
+      <p class="err" id="formErr" role="alert"></p>
+      <p class="sr" id="status" role="status"></p>
+      <button class="btn" id="submit" type="submit">Daftar kehadiran</button>
+      <p class="privacy">Maklumat ini digunakan oleh KOMIDA untuk acara ini sahaja.</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2 id="doneTitle" tabindex="-1"></h2>
+      <p id="doneText"></p>
+      <a class="btn" id="zoom" target="_blank" rel="noopener" hidden>Daftar di Zoom</a>
+      <dl class="recap">
+        <div><dt>Nama</dt><dd id="rNama"></dd></div>
+        <div><dt>E-mel</dt><dd id="rEmel"></dd></div>
+        <div><dt>Pejabat</dt><dd id="rPejabat"></dd></div>
+        <div><dt>Kehadiran</dt><dd id="rHadir"></dd></div>
+      </dl>
+      <button class="quiet" id="edit" type="button">Tukar pilihan kehadiran</button>
+    </div>
+    <p class="elaun">Elaun kehadiran akan diberikan kepada setiap penyertaan.</p>
+  </section>
 </main>
+
+<script>
+(() => {
+  // Tampal URL Web App (berakhir dengan /exec) daripada Google Apps Script di sini.
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzeoIjXAJeCbf7OPP40Ow-go6rEXHMEdWI8gRKUAJffxw3EpBkJgjiSjObE0ymTuzAQ/exec';
+  const ZOOM = 'https://mida-gov-my.zoom.us/webinar/register/WN_1lopUYqwQ8-IoJ7K86rPtQ';
+
+  // Sumber: MIDA_Contact_Reference.xlsx, 16 Disember 2026. Disusun ikut abjad.
+  const PEJABAT = {
+    'MIDA HQ': [
+      "Building Technology & Lifestyle Division",
+      "Business Intelligence Unit (BIU)",
+      "Business Services and Regional Operations Division",
+      "Chemical and Advanced Material Division",
+      "Corporate Communications Division",
+      "Corporate Management Division",
+      "Corporate Strategy and Revenue Management Section",
+      "Cross Border Investment Division (CBI)",
+      "Customer Service and Investment Information Section",
+      "Domestic Investment Division",
+      "Electrical & Electronics Division",
+      "Finance & Accounts Management Division",
+      "Food Technology & Resource Based Industries Division",
+      "Foreign Investment Division",
+      "Green Technology Division",
+      "Healthcare, Education & Hospitality Division",
+      "Human Resource Management Division",
+      "Industry Talent Management And Expatriate Division",
+      "Information Technology System Development Division",
+      "Integrity & Governance Unit",
+      "Internal Audit Unit",
+      "Investment Compliance Division",
+      "Investment Statistics Division",
+      "Legal & Government Relations Section",
+      "Life Sciences & Medical Technology Division",
+      "Machinery & Metal Technology Division",
+      "MIDA Management",
+      "National Investment Secretariat Division",
+      "Oil and Gas, Maritime and Logistics Services Division",
+      "Post-Investment Division",
+      "Strategic Planning & Policy Advocacy (Manufacturing) Division",
+      "Strategic Planning & Policy Advocacy (Services) Division",
+      "Sustainability Division",
+      "Tariff Division",
+      "Transformation Project Management Office (TPMO)",
+      "Transportation Technology Division"
+    ],
+    'MIDA Negeri': [
+      "Johor",
+      "Kedah / Perlis",
+      "Kelantan",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Terengganu"
+    ],
+    'MIDA Luar Negara': [
+      "Beijing",
+      "Chicago",
+      "Dubai",
+      "Frankfurt",
+      "Guangzhou",
+      "Istanbul",
+      "London",
+      "Milan",
+      "Mumbai",
+      "New York",
+      "Osaka",
+      "Paris",
+      "San Jose",
+      "Seoul",
+      "Shanghai",
+      "Singapore",
+      "Stockholm",
+      "Sydney",
+      "Taipei",
+      "Tokyo"
+    ]
+  };
+  const NAMA_PEJABAT = { 'MIDA HQ': 'Bahagian di MIDA HQ', 'MIDA Negeri': 'Pejabat negeri', 'MIDA Luar Negara': 'Pejabat luar negara' };
+
+  const $ = id => document.getElementById(id);
+  const form = $('form'), done = $('done'), submit = $('submit');
+  const LABEL = { '': 'Daftar kehadiran', Fizikal: 'Daftar kehadiran fizikal', Online: 'Daftar kehadiran online' };
+  let busy = false;
+  let saved = null; // Pendaftaran terakhir, supaya pembetulan nama atau e-mel mengemas kini baris yang sama.
+
+  form.hidden = false;
+  $('preview').hidden = !!ENDPOINT;
+  $('zoom').href = ZOOM;
+
+  const hadir = () => form.elements.kehadiran.value;
+
+  function showChoice() {
+    const h = hadir();
+    if (h) document.body.dataset.hadir = h; else delete document.body.dataset.hadir;
+    submit.textContent = LABEL[h];
+    $('emelNote').hidden = h !== 'Online';
+  }
+
+  const pilihan = (select, kosong, senarai) => select.replaceChildren(new Option(kosong, ''), ...senarai.map(n => new Option(n, n)));
+
+  function showPejabat() {
+    const k = form.kategori.value;
+    pilihan(form.pejabat, k ? 'Pilih satu' : 'Pilih kategori dahulu', k ? PEJABAT[k] : []);
+    form.pejabat.disabled = !k;
+    $('pejabatLabel').textContent = k ? NAMA_PEJABAT[k] : 'Nama bahagian / pejabat';
+    setErr('pejabat', '');
+  }
+
+  function setErr(name, msg) {
+    $(name + 'Err').textContent = msg;
+    const el = name === 'hadir' ? null : $(name);
+    if (el) msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  const checks = {
+    hadir: () => setErr('hadir', hadir() ? '' : 'Pilih fizikal atau online.'),
+    nama: () => setErr('nama', form.nama.value.trim().length > 2 ? '' : 'Isi nama penuh anda.'),
+    emel: () => setErr('emel', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.emel.value.trim()) ? '' : 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.'),
+    kategori: () => setErr('kategori', form.kategori.value ? '' : 'Pilih MIDA HQ, MIDA Negeri atau MIDA Luar Negara.'),
+    pejabat: () => setErr('pejabat', !form.kategori.value || form.pejabat.value ? '' : 'Pilih bahagian atau pejabat anda.')
+  };
+
+  form.addEventListener('change', e => {
+    if (e.target.name === 'kehadiran') { showChoice(); checks.hadir(); }
+    if (e.target.name === 'kategori') showPejabat();
+  });
+  form.addEventListener('input', e => {
+    if (e.target.getAttribute('aria-invalid')) checks[e.target.name]();
+  });
+
+  async function save(data) {
+    if (!ENDPOINT) {
+      // Pratonton sahaja. Di laman sebenar, jangan sesekali tunjuk "berjaya" tanpa menyimpan.
+      if (location.hostname.endsWith('komida.com.my')) throw new Error('ENDPOINT kosong');
+      return new Promise(r => setTimeout(r, 500));
+    }
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 25000);
+    try {
+      // text/plain mengelakkan permintaan CORS preflight, yang tidak disokong oleh Apps Script.
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: stop.signal });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'gagal');
+    } finally { clearTimeout(timer); }
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy) return;
+    $('formErr').textContent = '';
+    const bad = Object.keys(checks).filter(k => !checks[k]());
+    if (bad.length) {
+      (bad[0] === 'hadir' ? form.elements.kehadiran[0] : $(bad[0])).focus();
+      return;
+    }
+    const data = {
+      kehadiran: hadir(),
+      nama: form.nama.value.trim().replace(/\s+/g, ' '),
+      emel: form.emel.value.trim().toLowerCase(),
+      kategori: form.kategori.value,
+      pejabat: form.pejabat.value,
+      laman: form.laman.value,
+      asal: saved
+    };
+    busy = true;
+    submit.setAttribute('aria-disabled', 'true');
+    submit.textContent = $('status').textContent = 'Sedang mendaftar…';
+    try {
+      await save(data);
+      saved = { nama: data.nama, emel: data.emel };
+      showDone(data);
+    } catch (err) {
+      $('formErr').textContent = 'Pendaftaran belum dapat disahkan. Semak sambungan internet anda dan cuba lagi. Jika masih gagal, e-mel komida@mida.gov.my.';
+    } finally {
+      busy = false;
+      $('status').textContent = '';
+      submit.removeAttribute('aria-disabled');
+      showChoice();
+    }
+  });
+
+  function showDone(d) {
+    const online = d.kehadiran === 'Online';
+    $('doneTitle').textContent = online ? 'Tinggal satu langkah lagi' : 'Terima kasih atas penyertaan anda';
+    $('doneText').textContent = online
+      ? 'Terima kasih. Pendaftaran anda untuk hadir secara online telah direkodkan. Sekarang daftar di Zoom untuk mendapatkan pautan mesyuarat.'
+      : 'Pendaftaran anda untuk hadir secara fizikal telah direkodkan.';
+    $('zoom').hidden = !online;
+    $('rNama').textContent = d.nama;
+    $('rEmel').textContent = d.emel;
+    $('rPejabat').textContent = d.kategori + ', ' + d.pejabat;
+    $('rHadir').textContent = d.kehadiran;
+    form.hidden = true;
+    done.hidden = false;
+    $('doneTitle').focus({ preventScroll: true });
+    document.querySelector('.glass').scrollIntoView({ block: 'nearest' });
+    $('doneTitle').scrollIntoView({ block: 'nearest' }); // Skrin pendek: tajuk mesti kelihatan.
+  }
+
+  $('edit').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    form.querySelector('[name=kehadiran]:checked').focus();
+  });
+
+  pilihan(form.kategori, 'Pilih kategori', Object.keys(PEJABAT));
+  showChoice(); // Pelayar mungkin memulihkan pilihan selepas muat semula.
+})();
+</script>
 </body>
 </html>
