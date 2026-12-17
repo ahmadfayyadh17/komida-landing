@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KSrTi7Vo3LmN6w4MjpMRSnNKviXO/TuydmPf9YDZaeU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e4d8cc">
 <title>Pendaftaran Mesyuarat Agung Tahunan Ke-26 | KOMIDA</title>
@@ -104,6 +105,8 @@
   form .btn{margin-top:20px}
   .privacy{font-size:.875rem;line-height:1.45;color:var(--ink-2);margin-top:12px}
 
+  .privacy a{color:inherit}
+
   .elaun{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);font-weight:700}
 
   .done{animation:rise .42s var(--ease)}
@@ -198,7 +201,7 @@
       <p class="err" id="formErr" role="alert"></p>
       <p class="sr" id="status" role="status"></p>
       <button class="btn" id="submit" type="submit">Daftar kehadiran</button>
-      <p class="privacy">Maklumat ini digunakan oleh KOMIDA untuk acara ini sahaja.</p>
+      <p class="privacy">Maklumat ini digunakan oleh KOMIDA untuk acara ini sahaja dan tidak dipaparkan kepada umum. Pertanyaan: <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a></p>
     </form>
 
     <div class="done" id="done" hidden>
@@ -306,9 +309,16 @@
   const $ = id => document.getElementById(id);
   const form = $('form'), done = $('done'), submit = $('submit');
   const LABEL = { '': 'Daftar kehadiran', Fizikal: 'Daftar kehadiran fizikal', Online: 'Daftar kehadiran online' };
+  const RALAT = {
+    tutup: 'Pendaftaran telah ditutup. Sila hubungi komida@mida.gov.my.',
+    sibuk: 'Terlalu ramai mendaftar pada masa ini. Tunggu seminit dan cuba lagi.'
+  };
   let busy = false;
   let saved = null; // Pendaftaran terakhir, supaya pembetulan mengemas kini baris yang sama.
   let keZoom; // Pemasa yang membuka Zoom selepas pendaftaran online disimpan.
+
+  // Jangan berfungsi di dalam bingkai laman lain yang menyamar sebagai KOMIDA.
+  if (ENDPOINT && window.top !== window.self) return;
 
   form.hidden = false;
   $('preview').hidden = !!ENDPOINT;
@@ -342,10 +352,11 @@
     return !msg;
   }
 
+  const LARANGAN = /[<>{}\[\]\\|=;:"^~$#*_!?%]|https?|www\./i; // Sama seperti dalam Kod.gs.
   const checks = {
     hadir: () => setErr('hadir', hadir() ? '' : 'Pilih fizikal atau online.'),
-    nama: () => setErr('nama', form.nama.value.trim().length > 2 ? '' : 'Isi nama penuh anda.'),
-    emel: () => setErr('emel', hadir() === 'Online' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.emel.value.trim()) ? '' : 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.'),
+    nama: () => setErr('nama', form.nama.value.trim().length < 3 ? 'Isi nama penuh anda.' : LARANGAN.test(form.nama.value) ? 'Isi nama tanpa simbol atau pautan.' : ''),
+    emel: () => setErr('emel', hadir() === 'Online' || /^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(form.emel.value.trim()) ? '' : 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.'),
     kategori: () => setErr('kategori', form.kategori.value ? '' : 'Pilih MIDA HQ, MIDA Negeri, MIDA Luar Negara atau Lain-lain.'),
     pejabat: () => setErr('pejabat', !form.kategori.value || form.pejabat.value ? '' : 'Pilih bahagian atau pejabat anda.')
   };
@@ -400,7 +411,7 @@
       saved = { nama: data.nama, emel: data.emel || (saved ? saved.emel : ''), kategori: data.kategori, pejabat: data.pejabat };
       showDone(data);
     } catch (err) {
-      $('formErr').textContent = 'Pendaftaran belum dapat disahkan. Semak sambungan internet anda dan cuba lagi. Jika masih gagal, e-mel komida@mida.gov.my.';
+      $('formErr').textContent = RALAT[err.message] || 'Pendaftaran belum dapat disahkan. Semak sambungan internet anda dan cuba lagi. Jika masih gagal, e-mel komida@mida.gov.my.';
     } finally {
       busy = false;
       $('status').textContent = '';
