@@ -1,0 +1,52 @@
+/* =========================================================
+   KOMIDA redesign (branch redesign-cinematic)
+   Loaded after the inline <style> in index.html, so these
+   rules extend or override it. Palette tokens come from :root.
+========================================================= */
+
+/* ---- Cinematic hero ----
+   Desktop with motion allowed: the hero is a tall scroll track and
+   .hero-sticky pins for its length while the canvas scrubs the frames.
+   Everyone else (phones, tablets, reduced motion, no JS) sees the
+   static poster in .hero-media and a normal-height hero. */
+.sec-hero{padding:0;display:block;min-height:0;overflow:visible} /* overflow:hidden would break the sticky pin */
+.hero-sticky{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:110px 0 96px}
+
+.hero-media{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-media img,
+.hero-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero-media canvas{opacity:0;transition:opacity .5s ease}
+.hero-media.is-live canvas{opacity:1}
+
+/* white veil keeps the headline and stats legible over the threads */
+.hero-veil{position:absolute;inset:0;
+  background:radial-gradient(ellipse 64% 60% at 50% 44%,rgba(255,255,255,.94) 0%,rgba(255,255,255,.8) 48%,rgba(255,255,255,0) 100%)}
+
+.sec-hero .stats{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* phones: show the woven band along the bottom, not a blown-up crop */
+@media(max-width:1023px){
+  .hero-media img{top:auto;height:58%}
+  .hero-veil{background:linear-gradient(to bottom,#fff 0%,#fff 38%,rgba(255,255,255,.72) 70%,rgba(255,255,255,.35) 100%)}
+}
+
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+  .js .sec-hero{height:240vh}
+  .js .hero-sticky{position:sticky;top:0;height:100vh;min-height:0}
+}
+
+/* ---- Lighter fade-in for all sections ---- */
+.js .reveal{transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.6,.2,1)}
+
+/* ---- Mengenai Kami timeline: milestones reveal one after another ---- */
+.js .tl-dark-wide .tl-item.reveal{transform:translateX(-18px)}
+.js .tl-dark-wide .tl-item.reveal.in{transform:none}
+.tl-dark-wide .tl-item:nth-child(2){transition-delay:.15s}
+.tl-dark-wide .tl-item:nth-child(3){transition-delay:.3s}
+@media(max-width:880px){.js .tl-dark-wide .tl-item.reveal{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.js .tl-dark-wide .tl-item.reveal{transform:none;transition:none}}
+
+/* ---- Lenis smooth scroll (desktop only; see assets/js/redesign.js) ---- */
+html.lenis,html.lenis body{height:auto}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.lenis.lenis-stopped{overflow:clip}

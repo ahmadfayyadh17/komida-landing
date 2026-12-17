@@ -4,12 +4,38 @@
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-T5LB98DCKP');
+  /* Load gtag.js only after the page has loaded, painted and gone idle, so
+     analytics never delays the first view. The queued commands above are
+     sent when it arrives. */
+  (function(){
+    var started = false;
+    function loadGtag(){
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP';
+      document.head.appendChild(s);
+    }
+    function whenIdle(){
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, {timeout: 3000});
+      else setTimeout(loadGtag, 1500);
+    }
+    function afterFirstPaint(cb){
+      if (!('PerformanceObserver' in window)) return cb();
+      try {
+        new PerformanceObserver(function(list, obs){ obs.disconnect(); cb(); })
+          .observe({type: 'paint', buffered: true});
+      } catch (e) { cb(); }
+    }
+    window.addEventListener('load', function(){ afterFirstPaint(whenIdle); });
+    setTimeout(loadGtag, 8000); /* safety net if paint timing is unavailable */
+  })();
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,442 +53,46 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#eef1f7;
-    --bg-alt:#e2e8f3;
-    --paper:#ffffff;
-    --ink:#13203a;
-    --ink2:#34405a;
-    --primary:#1e3a8a;
-    --primary-soft:#dbeafe;
-    --accent:#3b82f6;
-    --signal:#dc2626;
-    --line:#cdd5e4;
-    --muted:#5f6b82;
-    --bg-top:#0b1220;
-    --bg-bottom:#101830;
-    --mist:#f1f5f9;
-    --disp:'Archivo',system-ui,sans-serif;
-    --body:'IBM Plex Sans',system-ui,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;overflow-x:hidden}
-  img{max-width:100%;height:auto;display:block}
-  a{color:inherit}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-  h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.02em}
-
-  /* ---- editorial atoms ---- */
-  .chev{display:inline-block;width:.62em;height:.78em;background:var(--signal);
-    clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%);transform:translateY(.06em)}
-  .kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--ink2);margin-bottom:12px;display:flex;align-items:center;gap:10px}
-  .kicker::before{content:"(";color:var(--muted)}
-  .kicker::after{content:")";color:var(--muted)}
-  .display{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-.022em;max-width:19ch;line-height:1.12}
-  .display .blue{color:var(--primary)}
-  .lede{color:var(--ink2);font-size:1.02rem;max-width:62ch;margin-top:14px;line-height:1.55}
-
-  /* ---- reveal on scroll ---- */
-  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.6,.2,1)}
-  .js .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
-
-  /* =========================================================
-     NAV — expandable tabs (icon-only pill -> icon+label on select)
-  ========================================================= */
-  nav.top{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent;border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease}
-  nav.top.on-light{background:rgba(238,241,247,.4);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(205,213,228,.5)}
-  nav.top.on-dark{background:rgba(11,18,32,.35);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
-  .brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
-  .logo-img{display:block;height:34px;width:auto;transition:filter .3s ease}
-  nav.top.on-dark .logo-img{filter:brightness(0) invert(1)}
-
-  .etabs{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px;backdrop-filter:blur(6px);transition:background .3s ease,border-color .3s ease}
-  .etab{text-decoration:none;display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink2);
-    padding:9px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;transition:background .25s cubic-bezier(.2,.7,.2,1),color .2s ease,padding .25s cubic-bezier(.2,.7,.2,1)}
-  .etab svg{width:17px;height:17px;flex:0 0 auto}
-  .etabs .etab svg{display:none} /* labels instead of icons: icon-only tabs were unclear */
-  .etab .etab-label{display:inline-block}
-  .etab:hover{color:var(--ink);background:rgba(19,32,58,.08)}
-  .etab.active{background:var(--ink);color:#fff}
-  
-  .etab-sep{width:1px;height:22px;background:var(--line);margin:0 4px;flex:0 0 auto}
-
-  /* etab with dropdown (Aktiviti: Bazar / Projek) */
-  .etab-dd{position:relative}
-  .etab-dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:200px;
-    background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(16,20,24,.16);padding:8px;
-    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
-  .etab-dd:hover .etab-dd-menu,.etab-dd:focus-within .etab-dd-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  .etab-dd-item{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:10px;border:0;background:none;
-    font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink2);text-align:left;cursor:pointer;white-space:nowrap}
-  .etab-dd-item:hover{background:rgba(19,32,58,.08);color:var(--ink)}
-  .etab-dd-item[disabled]{color:var(--muted);cursor:default;opacity:.6}
-  .etab-dd-item[disabled]:hover{background:none}
-  .etab-dd-item .soon{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg-alt);padding:3px 8px;border-radius:999px}
-  nav.top.on-dark .etabs{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
-  nav.top.on-dark .etab{color:rgba(255,255,255,.78)}
-  nav.top.on-dark .etab:hover{color:#fff;background:rgba(255,255,255,.12)}
-  nav.top.on-dark .etab.active{background:#fff;color:var(--ink)}
-  nav.top.on-dark .etab-sep{background:rgba(255,255,255,.25)}
-  nav.top.on-dark .nav-toggle span{background:#fff}
-
-  .nav-cta{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-family:var(--disp);font-size:.69rem;font-weight:700;padding:11px 20px;border-radius:999px;transition:background .15s ease}
-  .nav-cta:hover{background:#1ebe5d}
-  .nav-cta svg{width:16px;height:16px;flex:0 0 auto}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;margin-right:-8px}
-  .nav-toggle span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;margin:5px 0;transition:transform .25s ease,opacity .2s ease}
-  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  .nav-backdrop{position:fixed;inset:0;background:rgba(16,20,24,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:160}
-  .nav-backdrop.open{opacity:1;pointer-events:auto}
-  .nav-drawer{position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);background:var(--bg);z-index:170;
-    transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(16,20,24,.14)}
-  .nav-drawer.open{transform:translateX(0)}
-  .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-  .nav-drawer-head img{height:36px;width:auto}
-  .nav-drawer-close{background:none;border:0;cursor:pointer;padding:8px;color:var(--ink);font-size:24px;line-height:1;border-radius:8px}
-  .nav-drawer-close:hover{background:#dde4f1}
-  .nav-drawer-links{display:flex;flex-direction:column;padding:14px 0;flex:1}
-  .nav-drawer-links a{padding:14px 24px;font-family:var(--disp);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;border-left:3px solid transparent;transition:background .15s ease,border-color .15s ease,color .15s ease}
-  .nav-drawer-links a:hover{background:#dde4f1;border-left-color:var(--signal);color:var(--primary)}
-  .nav-drawer-group{padding:16px 24px 4px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .nav-drawer-links a.nav-drawer-sub{padding-left:38px;font-size:.98rem;font-weight:600}
-  .nav-drawer-cta{padding:18px 22px;border-top:1px solid var(--line)}
-  .nav-drawer-cta a{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:999px;font-size:.94rem}
-  .nav-drawer-cta a:hover{background:#1ebe5d}
-  .nav-drawer-cta svg{width:18px;height:18px}
-  @media(max-width:1140px){.etabs{display:none}.nav-cta{display:none}.nav-toggle{display:block}}
-  @media(min-width:1141px){.nav-drawer,.nav-backdrop{display:none}}
-
-  /* =========================================================
-     STICKY STACK — every section pins full-screen then is
-     covered by the next one scrolling over it
-  ========================================================= */
-  .stack-section{position:relative;width:100%;padding:100px 0 80px}
-  .stack-section .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:5;width:100%}
-
-  /* dark sections */
-  .sec-dark{background:var(--paper);color:var(--ink)}
-  .sec-dark .kicker{color:var(--primary)}
-  .sec-dark .kicker::before,.sec-dark .kicker::after{color:var(--muted)}
-  .sec-dark .lede{color:var(--ink2)}
-  .sec-dark .display{color:var(--ink)}
-  .sec-dark h2,.sec-dark h3{color:var(--ink)}
-
-  .grid-fade{position:absolute;bottom:0;left:0;right:0;top:0;
-    background-image:
-      linear-gradient(to right,rgba(30,58,138,.04) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(30,58,138,.04) 1px,transparent 1px);
-    background-size:54px 54px;
-    -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 0%,#000 70%,transparent 100%);
-    mask-image:radial-gradient(ellipse 60% 50% at 50% 0%,#000 70%,transparent 100%);
-    pointer-events:none;z-index:1}
-
-  /* blue section — darker navy/slate, not bright blue */
-  .sec-blue{background:#f0f4fa;color:var(--ink)}
-  .sec-blue .kicker{color:var(--primary)}
-  .sec-blue .kicker::before,.sec-blue .kicker::after{color:var(--muted)}
-  .sec-blue .lede{color:var(--ink2)}
-  .sec-blue h2,.sec-blue h3{color:var(--ink)}
-
-  /* light / white sections roll up over dark/blue ones */
-  .sec-light{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
-  .sec-mist{background:var(--mist);color:var(--ink);border-top:1px solid var(--line)}
-  .sec-light .kicker,.sec-mist .kicker{color:var(--ink2)}
-  .sec-light .lede,.sec-mist .lede{color:var(--ink2)}
-
-  .end-of-stack{height:1px}
-
-  /* ---- hero (canvas glowy waves) ---- */
-  /* ---- HERO — light minimalist with retro grid ---- */
-  .sec-hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-  .sec-hero{background:#fff!important;color:var(--ink)!important}
-
-  /* radial glow at top */
-  .hero-glow{position:absolute;top:0;left:0;right:0;height:100%;z-index:0;
-    background:radial-gradient(ellipse 50% 60% at 50% -10%,rgba(30,58,138,.08),transparent 70%)}
-
-  /* retro grid */
-  .retro-grid{pointer-events:none;position:absolute;inset:0;overflow:hidden;perspective:200px;opacity:.35}
-  .retro-grid-inner{position:absolute;inset:0;transform:rotateX(65deg)}
-  .retro-grid-lines{
-    background-image:linear-gradient(to right,rgba(30,58,138,.15) 1px,transparent 0),linear-gradient(to bottom,rgba(30,58,138,.15) 1px,transparent 0);
-    background-size:50px 50px;background-repeat:repeat;
-    height:300vh;width:600vw;margin-left:-200%;transform-origin:100% 0 0;
-    animation:grid-scroll 18s linear infinite}
-  @keyframes grid-scroll{to{transform:translateY(-50px)}}
-  .retro-grid-fade{position:absolute;inset:0;background:linear-gradient(to top,#fff 10%,transparent 90%)}
-  @media(prefers-reduced-motion:reduce){.retro-grid-lines{animation:none}}
-
-  /* hero content overrides for light theme */
-  .sec-hero .hero-content{position:relative;z-index:10}
-  .hero-line{display:block}
-  .sec-hero .hero-headline{
-    color:#0f172a;-webkit-text-fill-color:#0f172a}
-  .sec-hero .hero-headline .hero-blue{
-    -webkit-text-fill-color:transparent;color:transparent}
-  .sec-hero .hero-headline .hero-blue .hw{
-    background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-/* word-by-word stagger */
-  .hw{display:inline-block;opacity:0;transform:translateY(30px);animation:word-up .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.18s + var(--i) * .1s)}
-  @keyframes word-up{0%{opacity:0;transform:translateY(30px) scale(.96);filter:blur(4px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-  .sec-hero .hero-lede{color:var(--ink2)!important;opacity:0;animation:lede-fade .9s ease forwards;animation-delay:.75s;transform:none!important}
-  @keyframes lede-fade{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink2);
-    padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:linear-gradient(135deg,rgba(30,58,138,.04),rgba(124,58,237,.04));
-    margin-bottom:24px;opacity:0;animation:fade-up .8s ease forwards;animation-delay:.05s}
-  .hero-badge svg{width:14px;height:14px}
-  .hero-badge:hover svg{transform:translateX(2px)}
-  .hero-badge svg{transition:transform .2s ease}
-
-  /* spinning border CTA */
-  .cta-glow{position:relative;display:inline-block;border-radius:999px;padding:1.5px;overflow:hidden}
-  .cta-glow-ring{position:absolute;inset:-1000%;animation:cta-spin 3s linear infinite;
-    background:conic-gradient(from 90deg at 50% 50%,#dbeafe 0%,#1e3a8a 50%,#dbeafe 100%)}
-  @keyframes cta-spin{to{transform:rotate(360deg)}}
-  .cta-glow .btn{position:relative;z-index:1;background:#fff}
-  .cta-glow .btn:hover{background:var(--primary-soft)}
-
-  /* stats on light bg */
-  .sec-hero .stats{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
-  .sec-hero .stat{border-left:1px solid var(--line)!important}
-  .sec-hero .stat b{color:var(--ink)}
-  .sec-hero .stat span{color:var(--muted)!important}
-  .hero-content{position:relative;z-index:10;max-width:1100px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-  .hero-logo img{height:clamp(45px,6.3vw,67px);width:auto;margin-bottom:34px}
-  .hero-headline{font-family:var(--disp);font-weight:700;letter-spacing:-.035em;line-height:1.05;
-    font-size:clamp(3.2rem,8.5vw,6.5rem);max-width:none;margin-bottom:32px;
-    opacity:1;animation:none}
-
-  
-  .hero-headline-2l{max-width:none;font-size:clamp(3.2rem,8.5vw,6.5rem)}
-  .hero-lede{max-width:60ch;font-size:clamp(1.02rem,1.7vw,1.22rem);color:var(--ink2);line-height:1.65}
-  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:38px}
-  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.92rem;padding:15px 28px;border-radius:999px;transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-dark{background:var(--ink);color:#fff}
-  .btn-dark:hover{background:var(--primary)}
-  .btn-light{background:#fff;color:var(--ink)}
-  .btn-light:hover{background:#e2e8f0}
-  .btn-wa{background:#25D366;color:#fff}
-  .btn-wa:hover{background:#1ebe5d}
-  .btn-wa::before{content:"";display:inline-block;width:18px;height:18px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/></svg>");background-size:contain;background-repeat:no-repeat}
-  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
-  .btn-ghost-light{border:1.5px solid var(--ink);color:var(--ink)}
-  .btn-ghost-light:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
-  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;
-    opacity:0;animation:fade-up .8s ease forwards;animation-delay:.6s}
-  .scroll-cue span{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  .scroll-cue .chevron{width:14px;height:14px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
-  @keyframes fade-up{to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.scroll-cue .chevron{animation:none}.hw,.sec-hero .hero-lede,.hero-badge,.scroll-cue{animation:none;opacity:1;transform:none;filter:none}}
-
-  /* ---- sections content ---- */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
-  .stat{padding:20px 16px;border-left:1px solid rgba(255,255,255,.18);text-align:center}
-  .stat:first-child{border-left:none}
-  .stat b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.03em;line-height:1}
-  .stat span{display:block;font-family:var(--mono);font-size:.74rem;color:rgba(255,255,255,.6);margin-top:8px}
-  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:none}.stat:nth-child(3),.stat:nth-child(4){border-top:1px solid rgba(255,255,255,.18)}}
-
-  .akt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:48px}
-  @media(max-width:760px){.akt-grid{grid-template-columns:1fr}}
-  .akt-card{position:relative;background:var(--paper);padding:48px 38px;min-height:220px;overflow:hidden;transition:background .3s ease;text-decoration:none;color:inherit;display:block}
-  .akt-card:hover{background:var(--primary-soft)}
-  .akt-num{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:block;margin-bottom:16px}
-  .akt-card h3{font-size:1.2rem;font-weight:800;margin-bottom:10px}
-
-  /* tentang split (image ~40% width) */
-  .split40{display:grid;grid-template-columns:.95fr 1.4fr;gap:32px;align-items:center;margin-top:22px;text-align:left}.split40-rev{grid-template-columns:1.4fr .95fr}
-  @media(max-width:880px){.split40{grid-template-columns:1fr}.split40-rev{grid-template-columns:1fr}}
-
-  /* header + description side-by-side (Mengenai Kami, Pinjaman) */
-  .head-split{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;text-align:left}
-  @media(max-width:880px){.head-split{grid-template-columns:1fr;align-items:start}}
-  .split40-img{position:relative;border-radius:14px;overflow:hidden}
-  .split40-img img{width:100%;height:260px;object-fit:cover}
-  .split40-img figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--mono);font-size:.74rem;padding:7px 12px;border-radius:0 12px 0 0}
-  .tl-dark{display:flex;flex-direction:column;gap:0}
-  .tl-dark .tl-item{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
-  .tl-dark .tl-item:last-child{border-bottom:1px solid var(--line)}
-  .tl-dark .yr{font-family:var(--disp);font-weight:900;font-size:1.5rem;color:var(--primary)}
-  .tl-dark .tl-item:last-child .yr{color:var(--signal)}
-  .tl-dark h3{font-size:.98rem;font-weight:800;margin-bottom:4px;color:var(--ink)}
-  .tl-dark p{font-size:.84rem;color:var(--ink2)}
-
-  /* tentang — wide highlighted timeline (no image) */
-  .tl-dark-wide{margin-top:24px;text-align:left;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--line)}
-  @media(max-width:880px){.tl-dark-wide{grid-template-columns:1fr}}
-  .tl-dark-wide .tl-item{display:block;grid-template-columns:none;padding:18px 20px;border-top:none;border-left:1px solid var(--line);transition:background .25s ease}
-  .tl-dark-wide .tl-item:first-child{border-left:none}
-  @media(max-width:880px){.tl-dark-wide .tl-item{border-left:none;border-top:1px solid var(--line)}.tl-dark-wide .tl-item:first-child{border-top:none}}
-  .tl-dark-wide .tl-item:last-child{border-bottom:none}
-  .tl-dark-wide .tl-item:hover{background:var(--primary-soft)}
-  .tl-dark-wide .yr{font-family:var(--disp);font-weight:900;font-size:clamp(1.5rem,2.4vw,1.9rem);letter-spacing:-.03em;color:var(--primary);display:block;margin-bottom:8px}
-  .tl-dark-wide .tl-item:last-child .yr{color:var(--signal)}
-  .tl-dark-wide h3{font-size:1rem;font-weight:800;margin-bottom:5px;color:var(--ink)}
-  .tl-dark-wide p{font-size:.9rem;color:var(--ink2);line-height:1.45}
-
-  /* pinjaman rows (dark/blue variant) */
-  .rows{margin-top:20px;border-top:1px solid var(--line);text-align:left}
-  .row{border-bottom:1px solid var(--line)}
-  .row-head{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:14px;width:100%;
-    padding:13px 4px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:padding .25s ease}
-  .row-head:hover{padding-left:14px}
-  .row-num{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-  .row-title{font-family:var(--disp);font-weight:800;font-size:clamp(.92rem,1.7vw,1.12rem);letter-spacing:-.015em;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink)}
-  .row-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:600}
-  .row.feature .row-tag{background:var(--signal);color:#fff}
-  .row-toggle{font-family:var(--mono);font-size:1.1rem;line-height:1;color:var(--ink);transition:transform .3s ease;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:999px;flex:0 0 auto}
-  .row.open .row-toggle{transform:rotate(45deg);background:var(--ink);color:#fff}
-  .row-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1)}
-  .row-body-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:2px 4px 16px 60px}
-  @media(max-width:760px){.row-head{grid-template-columns:34px 1fr auto}.row-body-in{grid-template-columns:1fr;padding-left:4px}}
-  .row-body p.lead{color:var(--ink2);font-size:.8rem;margin-bottom:8px}
-  .row-body ul{list-style:none;font-size:.74rem}
-  .row-body li{padding:5px 0 5px 18px;position:relative;border-bottom:1px dashed var(--line);color:var(--ink2);line-height:1.4}
-  .row-body li:last-child{border-bottom:none}
-  .row-body li::before{content:"";position:absolute;left:0;top:11px;width:.5em;height:.62em;background:var(--primary);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
-  .row-body .cta{display:inline-block;margin-top:8px;font-weight:700;font-size:.78rem;color:var(--primary);text-decoration:none;border-bottom:2px solid var(--signal);padding-bottom:2px}
-
-  /* loan carousel (replaces accordion rows) */
-  .loan-carousel{margin-top:24px;text-align:left}
-  .lc-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-  .lc-track::-webkit-scrollbar{display:none}
-  /* tablet & desktop: show all four loans at once — no hidden cards */
-  @media(min-width:761px){
-    .lc-track{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}
-    .lc-card{flex:none}
-    .lc-controls{display:none}
-  }
-  .lc-track{scrollbar-width:none}
-  .lc-card{flex:0 0 min(82%,360px);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,.06)}
-  .lc-card.feature{background:var(--primary-soft);border-color:var(--primary)}
-  .lc-card .row-title{margin-bottom:12px}
-  .lc-card .lead{color:var(--ink2);font-size:.95rem;margin-bottom:14px}
-  .lc-card ul{list-style:none;font-size:.92rem;margin-bottom:6px}
-  .lc-card li{padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed var(--line);color:var(--ink2);line-height:1.45}
-  .lc-card li:last-child{border-bottom:none}
-  .lc-card li::before{content:"";position:absolute;left:0;top:13px;width:.5em;height:.62em;background:var(--primary);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
-  .lc-card .cta{display:inline-block;margin-top:auto;padding-top:10px;font-weight:700;font-size:.8rem;color:var(--primary);text-decoration:none;border-bottom:2px solid var(--signal);padding-bottom:2px;align-self:flex-start}
-  .lc-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
-  .lc-arrow{width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease,border-color .15s ease}
-  .lc-arrow:hover{background:var(--primary-soft);border-color:var(--primary)}
-  .lc-dots{display:flex;gap:10px}
-  .lc-dots span{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .2s ease,transform .2s ease;cursor:pointer}
-  .lc-dots span.on{background:var(--primary);transform:scale(1.3)}
-  .note{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-top:14px;max-width:72ch;text-align:left}
-  .note b{color:var(--signal)}
-
-  /* takaful split (light, image ~40%) */
-  .panel-cta{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .panel-cta .mono-note{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
-  .split40 ul{list-style:none;margin-top:10px}
-  .split40 li{padding:7px 0 7px 22px;position:relative;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.4}
-  .split40 li::before{content:"";position:absolute;left:0;top:12px;width:.5em;height:.62em;background:var(--signal);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
-
-  /* manfaat grid */
-  .ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink);margin-top:22px;text-align:left}
-  @media(max-width:880px){.ben-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.ben-grid{grid-template-columns:1fr}}
-  .ben{background:var(--paper);padding:20px 20px;transition:background .25s ease}
-  .ben:hover{background:var(--primary-soft)}
-  .ben .num{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:block;margin-bottom:8px}
-  .ben h3{font-size:1rem;font-weight:800;margin-bottom:4px}
-  .ben p{font-size:.88rem;color:var(--muted);line-height:1.4}
-  .ben .amt{display:inline-block;margin-top:6px;font-family:var(--disp);font-weight:900;color:var(--primary);font-size:.95rem}
-  .ben:hover .amt{color:var(--signal)}
-
-  /* sertai steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:step;border-top:1px solid var(--ink);margin-top:36px;text-align:left}
-  @media(max-width:760px){.steps{grid-template-columns:1fr}}
-  .step{padding:26px 22px 30px;border-bottom:1px solid var(--ink);border-left:1px solid var(--line)}
-  .step:first-child{border-left:none}
-  @media(max-width:760px){.step{border-left:none}}
-  .step::before{counter-increment:step;content:"0" counter(step);font-family:var(--disp);font-weight:900;font-size:2.4rem;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--ink);display:block;margin-bottom:10px;line-height:1}
-  .step h3{font-size:1.02rem;margin-bottom:6px}
-  .step p{font-size:.86rem;color:var(--muted)}
-  .step a{color:var(--primary);font-weight:700}
-  .join-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
-  .join-cta .mono-note{font-family:var(--mono);font-size:.76rem;color:var(--muted);width:100%;text-align:center}
-  .join-cta .mono-note a{color:var(--primary);font-weight:600}
-
-  /* FAQ */
-  .faq-list{margin-top:18px;border-top:1px solid var(--line);text-align:left}
-  details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;list-style:none;font-family:var(--disp);font-weight:700;font-size:clamp(.98rem,1.6vw,1.08rem);padding:14px 40px 14px 0;position:relative;transition:padding .25s ease}
-  summary:hover{padding-left:10px;color:var(--primary)}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:1.1rem;font-weight:400;color:var(--ink);transition:transform .25s ease}
-  details[open] summary::after{transform:translateY(-50%) rotate(45deg);color:var(--signal)}
-  details p{padding:0 0 16px;color:var(--ink2);font-size:.94rem;max-width:74ch;line-height:1.5}
-
-
-  /* footer — simple style */
-  footer{background:linear-gradient(135deg,#13203a 0%,#1e3a8a 60%,#5b21b6 100%);color:#aab3bd;padding:64px 0 40px;font-family:var(--body);font-size:.86rem;position:relative;z-index:20}
-  footer a{color:#93c5fd;text-decoration:none;transition:color .15s ease}
-  footer a:hover{color:#fff}
-  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;text-align:left}
-  @media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:32px}}
-  .footer-brand{display:flex;flex-direction:column;gap:16px}
-  .footer-brand img{height:34px;width:auto;max-width:140px;filter:brightness(0) invert(1);opacity:.85}
-  .footer-brand p{color:rgba(255,255,255,.55);font-size:.82rem;line-height:1.6;max-width:36ch}
-  .footer-col h4{font-family:var(--disp);font-weight:700;font-size:.82rem;color:#fff;margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
-  .footer-col p,.footer-col address{font-style:normal;color:rgba(255,255,255,.55);font-size:.82rem;line-height:1.7}
-  .footer-col a{display:block;color:rgba(255,255,255,.55);font-size:.82rem;padding:3px 0;transition:color .15s ease}
-  .footer-col a:hover{color:#fff}
-  .footer-social{display:flex;gap:14px;margin-top:16px}
-  .footer-social a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);transition:border-color .15s ease,color .15s ease,background .15s ease}
-  .footer-social a:hover{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.08)}
-  .footer-social svg{width:18px;height:18px}
-  .footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.4)}
-  @media(max-width:760px){.footer-bottom{justify-content:center;text-align:center}}
-  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-</style>
+<!-- self-hosted fonts (assets/fonts); the two used above the fold load first -->
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexsans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- hero image: poster for phones / reduced motion, first scrub frame for desktop -->
+<link rel="preload" as="image" href="assets/hero/poster.webp" imagesrcset="assets/hero/poster-800.webp 800w, assets/hero/poster.webp 1280w" imagesizes="100vw" type="image/webp" fetchpriority="high" media="(max-width:1023px), (prefers-reduced-motion:reduce)">
+<link rel="preload" as="image" href="assets/hero/frames/f001.webp" type="image/webp" fetchpriority="high" media="(min-width:1024px) and (prefers-reduced-motion:no-preference)">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/redesign.css">
 </head>
 <body>
 
 <nav class="top on-light">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="KOMIDA - Koperasi MIDA Kuala Lumpur Berhad">
-      <img class="logo-img" src="komida-logo-3.png" width="600" height="145" alt="KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
+      <img class="logo-img" src="assets/img/komida-logo-3-300.webp" width="600" height="145" alt="KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
     </a>
     <div class="etabs" aria-label="Navigasi utama">
       <a class="etab active" href="#top" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-home"/></svg>
         <span class="etab-label">Utama</span>
       </a>
       <a class="etab" href="#tentang">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-about"/></svg>
         <span class="etab-label">Mengenai Kami</span>
       </a>
       <a class="etab" href="#pinjaman">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 14h4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-loan"/></svg>
         <span class="etab-label">Pinjaman</span>
       </a>
       <a class="etab" href="#takaful">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-takaful"/></svg>
         <span class="etab-label">Takaful</span>
       </a>
       <a class="etab" href="#sjc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l9-4 9 4M8 12v4M12 12v4M16 12v4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-sjc"/></svg>
         <span class="etab-label">SJC</span>
       </a>
       <div class="etab-dd">
         <a class="etab" href="#agm26" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 10.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-aktiviti"/></svg>
           <span class="etab-label">Aktiviti</span>
         </a>
         <div class="etab-dd-menu" role="menu" aria-label="Aktiviti">
@@ -472,20 +102,20 @@
         </div>
       </div>
       <a class="etab" href="#manfaat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-manfaat"/></svg>
         <span class="etab-label">Manfaat</span>
       </a>
       <a class="etab" href="borang.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-borang"/></svg>
         <span class="etab-label">Borang</span>
       </a>
       <span class="etab-sep" aria-hidden="true"></span>
       <a class="etab" href="#faq">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.6 2.4c-.9.5-1.1.9-1.1 1.9M12 17h.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-faq"/></svg>
         <span class="etab-label">Soalan Lazim</span>
       </a>
     </div>
-    <a class="nav-cta" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Hubungi Kami</a>
+    <a class="nav-cta" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-whatsapp"/></svg>Hubungi Kami</a>
     <button class="nav-toggle" aria-label="Buka menu" aria-controls="mobile-drawer" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -493,9 +123,9 @@
 </nav>
 
 <div class="nav-backdrop" aria-hidden="true"></div>
-<aside class="nav-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menu navigasi">
+<aside class="nav-drawer" id="mobile-drawer" aria-hidden="true" inert aria-label="Menu navigasi">
   <div class="nav-drawer-head">
-    <img src="komida-logo-3.png" width="600" height="145" loading="lazy" alt="KOMIDA">
+    <img src="assets/img/komida-logo-3-300.webp" width="600" height="145" loading="lazy" alt="KOMIDA">
     <button class="nav-drawer-close" aria-label="Tutup menu">&times;</button>
   </div>
   <nav class="nav-drawer-links" aria-label="Menu utama">
@@ -515,7 +145,7 @@
   </nav>
   <div class="nav-drawer-cta">
     <a href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-whatsapp"/></svg>
       Hubungi Kami
     </a>
   </div>
@@ -524,12 +154,16 @@
 <main>
 <article class="stack-wrap">
 
-  <!-- 1. HERO — black/dark, glowy waves canvas -->
+  <!-- 1. HERO — songket threads weave together as you scroll (desktop scrub, static poster elsewhere) -->
   <header id="top" class="stack-section sec-hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="retro-grid" aria-hidden="true">
-      <div class="retro-grid-inner"><div class="retro-grid-lines"></div></div>
-      <div class="retro-grid-fade"></div>
+   <div class="hero-sticky">
+    <div class="hero-media" aria-hidden="true">
+      <picture>
+        <source media="(min-width:1024px) and (prefers-reduced-motion:no-preference)" srcset="assets/hero/frames/f001.webp" width="1280" height="726">
+        <img src="assets/hero/poster.webp" srcset="assets/hero/poster-800.webp 800w, assets/hero/poster.webp 1280w" sizes="100vw" width="1280" height="726" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <canvas class="hero-canvas"></canvas>
+      <div class="hero-veil"></div>
     </div>
     <div class="wrap" style="display:flex;align-items:center;justify-content:center;min-height:100%">
       <div class="hero-content">
@@ -539,14 +173,19 @@
         </h1>
         <p class="hero-lede">KOMIDA menyediakan pembiayaan patuh syariah, simpanan berdisiplin, takaful dan manfaat kebajikan untuk warga MIDA — direka untuk bergerak seiring keperluan anggota dari hari pertama menyertai hingga persaraan.</p>
         <div class="stats">
-          <div class="stat"><b class="count" data-target="650" data-suffix="+">650+</b><span>Anggota Aktif</span></div>
-          <div class="stat"><b>1997</b><span>Tahun Ditubuhkan</span></div>
-          <div class="stat"><b class="count" data-target="100" data-suffix="%">100%</b><span>Patuh Syariah</span></div>
-          <div class="stat"><b class="stat-text" style="font-size:clamp(.74rem,1.15vw,.92rem);line-height:1.2">Suruhanjaya Koperasi Malaysia</b><span>Berdaftar &amp; Diaudit</span></div>
+          <div class="stat"><b>650+</b><span>Anggota aktif</span></div>
+          <div class="stat"><b>1997</b><span>Tahun ditubuhkan</span></div>
+          <div class="stat"><b>100%</b><span>Patuh syariah</span></div>
+          <div class="stat"><b class="stat-text" style="font-size:clamp(.74rem,1.15vw,.92rem);line-height:1.2">Suruhanjaya Koperasi Malaysia</b><span>Berdaftar &amp; diaudit</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="borang.html#grp-keanggotaan">Jadi anggota</a>
+          <a class="btn btn-ghost" href="#manfaat">Lihat manfaat</a>
         </div>
       </div>
     </div>
-    <div class="scroll-cue"><span>Scroll untuk terokai</span><span class="chevron"></span></div>
+    <div class="scroll-cue"><span>Tatal untuk terokai</span><span class="chevron"></span></div>
+   </div>
   </header>
 
   <!-- 2. TENTANG KAMI — blue -->
@@ -556,17 +195,17 @@
       <div class="kicker reveal">Mengenai Kami</div>
       <div class="split40 split40-rev reveal" style="align-items:end">
         <div>
-          <h2 class="display" style="margin-bottom:0;max-width:none">Tiga dekad bersama MIDA.</h2>
+          <h2 class="display" style="margin-bottom:0;max-width:none">Tiga dekad bersama MIDA</h2>
           <p class="lede" style="margin-top:14px">KOMIDA didaftarkan di bawah Suruhanjaya Koperasi Malaysia (No. W-4-0280) dan diaudit oleh juruaudit luar bebas. Visi kami: menjadi koperasi pelaburan yang menjana kekayaan mampan dan kesejahteraan kewangan kepada anggota.</p>
         </div>
         <figure class="split40-img">
-          <img src="photo-2.jpg" width="1400" height="829" loading="lazy" decoding="async" alt="Anggota KOMIDA">
+          <img src="assets/img/photo-2-960.webp" srcset="assets/img/photo-2-480.webp 480w, assets/img/photo-2-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="829" loading="lazy" decoding="async" alt="Anggota KOMIDA">
         </figure>
       </div>
-      <div class="tl-dark tl-dark-wide reveal">
-        <div class="tl-item"><div class="yr">1995</div><div><h3>Idea Penubuhan</h3><p>Dicetuskan oleh Pasukan Bertindak Pembangunan Manusia (HRD) MIDA selepas Hari Kualiti 1995.</p></div></div>
-        <div class="tl-item"><div class="yr">1997</div><div><h3>Pendaftaran Rasmi</h3><p>Koperasi MIDA Berhad didaftarkan pada 14 Jun 1997 di bawah Suruhanjaya Koperasi Malaysia (SKM).</p></div></div>
-        <div class="tl-item"><div class="yr">2008</div><div><h3>Penjenamaan Semula</h3><p>Melalui persetujuan AGM, nama ditukar kepada Koperasi MIDA Kuala Lumpur Berhad — KOMIDA yang anda kenali hari ini.</p></div></div>
+      <div class="tl-dark tl-dark-wide">
+        <div class="tl-item reveal"><div class="yr">1995</div><div><h3>Idea Penubuhan</h3><p>Dicetuskan oleh Pasukan Bertindak Pembangunan Manusia (HRD) MIDA selepas Hari Kualiti 1995.</p></div></div>
+        <div class="tl-item reveal"><div class="yr">1997</div><div><h3>Pendaftaran Rasmi</h3><p>Koperasi MIDA Berhad didaftarkan pada 14 Jun 1997 di bawah Suruhanjaya Koperasi Malaysia (SKM).</p></div></div>
+        <div class="tl-item reveal"><div class="yr">2008</div><div><h3>Penjenamaan Semula</h3><p>Melalui persetujuan AGM, nama ditukar kepada Koperasi MIDA Kuala Lumpur Berhad — KOMIDA yang anda kenali hari ini.</p></div></div>
       </div>
       <div style="margin-top:32px;text-align:left">
         <a class="btn btn-light" href="alp.html">Ahli Lembaga Pengarah &rarr;</a>
@@ -580,14 +219,14 @@
     <div class="wrap">
       <div class="kicker reveal">Pinjaman</div>
       <div class="head-split reveal">
-        <h2 class="display" style="margin-bottom:0;max-width:none">Pinjaman yang untungnya kembali kepada anda.</h2>
+        <h2 class="display" style="margin-bottom:0;max-width:none">Pinjaman yang untungnya kembali kepada anda</h2>
         <p class="lede" style="margin-top:0">Semua pembiayaan KOMIDA adalah patuh syariah dengan bayaran balik melalui potongan gaji — tiada tarikh terlepas, tiada yuran tersembunyi.</p>
       </div>
 
       <div class="loan-carousel reveal" data-carousel>
         <div class="lc-track" data-track>
           <div class="lc-card">
-            <h3 class="row-title">Pinjaman Pelajaran <span class="row-tag">Paling Popular</span></h3>
+            <h3 class="row-title">Pinjaman Pelajaran <span class="row-tag">Paling popular</span></h3>
             <p class="lead">Melabur dalam pendidikan anak anda — atau diri anda sendiri.</p>
             <ul>
               <li>Jumlah sehingga RM3,000 dengan tempoh pinjaman selama 12 bulan</li>
@@ -609,7 +248,7 @@
           </div>
 
           <div class="lc-card">
-            <h3 class="row-title">Pinjaman Segera <span class="row-tag">Kelulusan Pantas</span></h3>
+            <h3 class="row-title">Pinjaman Segera <span class="row-tag">Kelulusan pantas</span></h3>
             <p class="lead">Untuk keperluan mendesak yang tidak boleh menunggu hari gaji.</p>
             <ul>
               <li>Jumlah pinjaman sehingga RM5,000</li>
@@ -621,7 +260,7 @@
           </div>
 
           <div class="lc-card">
-            <h3 class="row-title">Pinjaman Kecemasan <span class="row-tag">Bantuan Segera</span></h3>
+            <h3 class="row-title">Pinjaman Kecemasan <span class="row-tag">Bantuan segera</span></h3>
             <p class="lead">Bantuan kewangan segera untuk anggota dalam situasi kecemasan.</p>
             <ul>
               <li>Jumlah sehingga RM500 dengan tempoh pinjaman selama 5 bulan</li>
@@ -648,10 +287,10 @@
   <section id="takaful" class="stack-section sec-light">
     <div class="wrap">
       <div class="kicker reveal">Insurans &amp; Takaful</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Perlindungan yang <span class="blue">kekal bersama anda.</span></h2>
+      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Perlindungan yang kekal bersama anda</h2>
       <div class="split40 reveal">
         <figure class="split40-img">
-          <img src="photo-1.jpg" width="1400" height="930" loading="lazy" decoding="async" alt="Anggota KOMIDA berbincang di meja">
+          <img src="assets/img/photo-1-960.webp" srcset="assets/img/photo-1-480.webp 480w, assets/img/photo-1-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="930" loading="lazy" decoding="async" alt="Anggota KOMIDA berbincang di meja">
           <figcaption>Perlindungan untuk anda &amp; keluarga</figcaption>
         </figure>
         <div>
@@ -675,12 +314,12 @@
     <div class="wrap">
       <div class="kicker reveal">Skim Jimat Cermat (SJC)</div>
       <div class="head-split reveal">
-        <h2 class="display" style="font-size:clamp(1.9rem,4vw,3rem);margin-bottom:0;max-width:none">Langkah Kecil Setiap Bulan, Manfaat Besar Kemudian Hari</h2>
+        <h2 class="display" style="font-size:clamp(1.9rem,4vw,3rem);margin-bottom:0;max-width:none">Langkah kecil setiap bulan, manfaat besar kemudian hari</h2>
         <p class="lede" style="margin-top:0;color:var(--ink2)">KOMIDA mewujudkan skim kredit sebagai satu kemudahan bagi para anggota mempraktikkan amalan jimat cermat. Sejumlah caruman dipotong terus daripada gaji bulanan dan disimpan ke dalam akaun simpanan anggota.</p>
       </div>
       <div class="split40 reveal">
         <figure class="split40-img">
-          <img src="sjc-3.jpg" width="1400" height="934" loading="lazy" decoding="async" alt="Skim Jimat Cermat KOMIDA">
+          <img src="assets/img/sjc-3-960.webp" srcset="assets/img/sjc-3-480.webp 480w, assets/img/sjc-3-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="934" loading="lazy" decoding="async" alt="Skim Jimat Cermat KOMIDA">
           <figcaption>Menabung secara automatik, setiap bulan</figcaption>
         </figure>
         <div style="color:var(--ink2)">
@@ -701,7 +340,7 @@
   <section id="agm26" class="stack-section sec-light">
     <div class="wrap">
       <div class="kicker reveal">Aktiviti KOMIDA</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Mesyuarat Agung Tahunan <span class="blue">Ke-26.</span></h2>
+      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Mesyuarat Agung Tahunan Ke-26</h2>
       <div class="split40 reveal">
         <figure class="split40-img">
           <img src="agm26-dewan.webp" width="1360" height="2048" loading="lazy" decoding="async" alt="Rostrum berlogo KOMIDA di dewan mesyuarat" style="height:400px;object-position:50% 72%">
@@ -727,10 +366,10 @@
   <section id="bazar" class="stack-section sec-light">
     <div class="wrap">
       <div class="kicker reveal">Bazar KOMIDA</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Platform perniagaan <span class="blue">anggota.</span></h2>
+      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Platform perniagaan anggota</h2>
       <div class="split40 reveal">
         <figure class="split40-img">
-          <img src="bazar-2.jpeg" width="1080" height="810" loading="lazy" decoding="async" alt="Bazar KOMIDA">
+          <img src="assets/img/bazar-2-960.webp" srcset="assets/img/bazar-2-480.webp 480w, assets/img/bazar-2-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1080" height="810" loading="lazy" decoding="async" alt="Bazar KOMIDA">
           <figcaption>Bazar mingguan &amp; bazar bertema sepanjang tahun</figcaption>
         </figure>
         <div>
@@ -754,16 +393,16 @@
     <div class="wrap">
       <div class="kicker reveal">Manfaat Anggota</div>
       <div class="head-split reveal">
-        <h2 class="display" style="margin-bottom:0;max-width:none">Hak anda <span class="blue">sebagai anggota.</span></h2>
+        <h2 class="display" style="margin-bottom:0;max-width:none">Hak anda sebagai anggota</h2>
         <p class="lede" style="margin-top:0">Yuran bulanan anda bukan sekadar simpanan. Ia membuka enam manfaat kebajikan untuk anda dan keluarga.</p>
       </div>
       <div class="ben-grid reveal">
-        <div class="ben"><span class="num">/ 01</span><h3>Sumbangan Khairat Kematian</h3><p>Bagi kematian ibu, bapa, pasangan dan anak anggota.</p><span class="amt">sehingga RM1,000</span></div>
-        <div class="ben"><span class="num">/ 02</span><h3>Insentif Pelajar Cemerlang</h3><p>Pengiktirafan kecemerlangan akademik anak anggota.</p><span class="amt">sehingga RM200 / A</span></div>
-        <div class="ben"><span class="num">/ 03</span><h3>Insentif Sakit Kritikal</h3><p>Bantuan kewangan bagi anggota yang disahkan sakit kritikal.</p><span class="amt">sehingga RM2,000</span></div>
-        <div class="ben"><span class="num">/ 04</span><h3>Insentif Kemasukan Wad</h3><p>Sumbangan bagi anggota yang menerima rawatan di hospital.</p><span class="amt">RM100</span></div>
-        <div class="ben"><span class="num">/ 05</span><h3>Kemudahan Pembiayaan</h3><p>Akses kepada Pinjaman Pelajaran, Berjamin, Segera dan Kecemasan.</p></div>
-        <div class="ben"><span class="num">/ 06</span><h3>Potongan Ansuran Gaji</h3><p>Semua bayaran balik diurus automatik melalui potongan gaji bulanan.</p><span class="amt">Automatik</span></div>
+        <div class="ben"><h3>Sumbangan Khairat Kematian</h3><p>Bagi kematian ibu, bapa, pasangan dan anak anggota.</p><span class="amt">sehingga RM1,000</span></div>
+        <div class="ben"><h3>Insentif Pelajar Cemerlang</h3><p>Pengiktirafan kecemerlangan akademik anak anggota.</p><span class="amt">sehingga RM200 / A</span></div>
+        <div class="ben"><h3>Insentif Sakit Kritikal</h3><p>Bantuan kewangan bagi anggota yang disahkan sakit kritikal.</p><span class="amt">sehingga RM2,000</span></div>
+        <div class="ben"><h3>Insentif Kemasukan Wad</h3><p>Sumbangan bagi anggota yang menerima rawatan di hospital.</p><span class="amt">RM100</span></div>
+        <div class="ben"><h3>Kemudahan Pembiayaan</h3><p>Akses kepada Pinjaman Pelajaran, Berjamin, Segera dan Kecemasan.</p></div>
+        <div class="ben"><h3>Potongan Ansuran Gaji</h3><p>Semua bayaran balik diurus automatik melalui potongan gaji bulanan.</p><span class="amt">Automatik</span></div>
       </div>
     </div>
   </section>
@@ -773,7 +412,7 @@
     <div class="grid-fade"></div>
     <div class="wrap">
       <div class="kicker">Soalan Lazim</div>
-      <h2 class="display">Anda tanya. <span style="color:#93c5fd">Kami jawab.</span></h2>
+      <h2 class="display">Anda tanya, kami jawab</h2>
       <div class="faq-list reveal" style="border-top:1px solid var(--line)">
         <details open style="border-bottom:1px solid var(--line)">
           <summary style="color:var(--ink)">Apakah KOMIDA dan siapa yang layak menyertai?</summary>
@@ -806,16 +445,16 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="komida-logo-3.png" width="600" height="145" loading="lazy" alt="KOMIDA">
+        <img src="assets/img/komida-logo-3-300.webp" width="600" height="145" loading="lazy" alt="KOMIDA">
         <p>Koperasi MIDA Kuala Lumpur Berhad (W-4-0280). Dari ahli, untuk ahli, demi kemajuan.</p>
         <div class="footer-social">
-          <a href="https://www.facebook.com/komida.kl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://www.instagram.com/koperasimidakl" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="https://www.tiktok.com/@komida" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a href="https://www.facebook.com/komida.kl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-facebook"/></svg></a>
+          <a href="https://www.instagram.com/koperasimidakl" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-instagram"/></svg></a>
+          <a href="https://www.tiktok.com/@komida" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-tiktok"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Alamat</h4>
+        <h2>Alamat</h2>
         <address>
           MIDA Sentral,<br>
           No. 5, Jalan Stesen Sentral 5,<br>
@@ -824,7 +463,7 @@
         </address>
       </div>
       <div class="footer-col">
-        <h4>Hubungi</h4>
+        <h2>Hubungi</h2>
         <p>Tel: 03-2267 3633</p>
         <p>Faks: 03-2274 5605</p>
         <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a>
@@ -850,13 +489,25 @@
     backdrop.classList.toggle('open',open);
     toggle.setAttribute('aria-expanded',open?'true':'false');
     drawer.setAttribute('aria-hidden',open?'false':'true');
+    drawer.inert=!open; /* closed drawer links must not take keyboard focus */
     document.body.style.overflow=open?'hidden':'';
+    /* keyboard users: move focus into the drawer, and back to the toggle on close */
+    if(open)closeBtn.focus();
+    else if(drawer.contains(document.activeElement))toggle.focus();
   }
   toggle.addEventListener('click',function(){setOpen(!drawer.classList.contains('open'));});
   backdrop.addEventListener('click',function(){setOpen(false);});
   closeBtn.addEventListener('click',function(){setOpen(false);});
   document.querySelectorAll('.nav-drawer-links a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  /* keep Tab inside the open drawer (it covers the page) */
+  drawer.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=drawer.querySelectorAll('a[href],button:not([disabled])');
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
 
   /* Etab navigation: plain <a href="#section"> links, so the browser does the
      scrolling (smooth via CSS). This only keeps the highlighted tab in sync. */
@@ -908,16 +559,19 @@
     els.forEach(function(el){io.observe(el);});
   }else{els.forEach(function(el){el.classList.add('in');});}
 
-  /* Stat counters */
+  /* Stat counters: count up once on first view (skipped under reduced motion;
+     the final value is always the original text) */
   var counters=document.querySelectorAll('.count');
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)counters=[];
   function animateCounter(el){
     var target=parseInt(el.getAttribute('data-target'),10)||0;
+    var from=parseInt(el.getAttribute('data-from'),10)||0;
     var suffix=el.getAttribute('data-suffix')||'';
     var dur=1200,start=null;
     function step(ts){
       if(!start)start=ts;
       var progress=Math.min((ts-start)/dur,1);
-      var val=Math.floor(progress*target);
+      var val=Math.floor(from+progress*(target-from));
       el.textContent=val+suffix;
       if(progress<1)requestAnimationFrame(step);
       else el.textContent=target+suffix;
@@ -956,6 +610,7 @@
   }
 })();
 </script>
+<script src="assets/js/redesign.js" defer></script>
 
 </body>
 </html>
