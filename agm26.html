@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KSrTi7Vo3LmN6w4MjpMRSnNKviXO/TuydmPf9YDZaeU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DmVkCRcNY25DvSFLJtpmxNCGgGLZgNMFMw9g/Z8hod0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e4d8cc">
 <title>Pendaftaran Mesyuarat Agung Tahunan Ke-26 | KOMIDA</title>
@@ -108,6 +108,8 @@
   .privacy a{color:inherit}
 
   .elaun{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);font-weight:700}
+  .elaun p+p{margin-top:8px}
+  .elaun span{white-space:nowrap}
 
   .done{animation:rise .42s var(--ease)}
   .done h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.015em;outline-offset:6px;border-radius:4px;scroll-margin-top:24px}
@@ -162,13 +164,13 @@
             <input type="radio" name="kehadiran" value="Fizikal" required>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
             <b>Fizikal</b>
-            <small>Berpeluang mendapatkan cabutan bertuah</small>
+            <small>Layak untuk cabutan bertuah</small>
           </label>
           <label>
             <input type="radio" name="kehadiran" value="Online" required>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
             <b>Online</b>
-            <small>Di mana-mana sahaja</small>
+            <small id="onlineNota">Daftar awal untuk cabutan bertuah</small>
           </label>
         </div>
         <p class="err" id="hadirErr"></p>
@@ -216,7 +218,10 @@
       </dl>
       <button class="quiet" id="edit" type="button">Tukar pilihan kehadiran</button>
     </div>
-    <p class="elaun">Elaun mesyuarat akan diberikan kepada setiap penyertaan.</p>
+    <div class="elaun">
+      <p>Elaun mesyuarat akan diberikan untuk kehadiran secara fizikal dan <span>pra-pendaftaran</span> online.</p>
+      <p>Cabutan Bertuah Khas untuk yang hadir secara fizikal dan yang mendaftar online sebelum acara bermula. Pendaftaran online lewat atau semasa acara tidak layak.</p>
+    </div>
   </section>
 </main>
 
@@ -325,12 +330,17 @@
   $('zoom').href = ZOOM;
   $('zoom').addEventListener('click', () => clearTimeout(keZoom));
 
+  // Pendaftaran online selepas acara bermula tidak layak untuk cabutan bertuah.
+  const MULA = new Date('2026-12-30T15:00:00+08:00');
+  const lewat = () => new Date() >= MULA;
+
   const hadir = () => form.elements.kehadiran.value;
 
   function showChoice() {
     const h = hadir();
     if (h) document.body.dataset.hadir = h; else delete document.body.dataset.hadir;
     submit.textContent = LABEL[h];
+    if (lewat()) $('onlineNota').textContent = 'Pendaftaran untuk cabutan bertuah telah ditutup';
     $('emelField').hidden = h === 'Online'; // Zoom meminta e-mel sendiri.
   }
 
