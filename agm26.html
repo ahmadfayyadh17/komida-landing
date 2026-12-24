@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DmVkCRcNY25DvSFLJtpmxNCGgGLZgNMFMw9g/Z8hod0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nBJ6+7JNkR/c6c3qUOF7J/dBkt78vcJRfVkL4EYHaPE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e4d8cc">
 <title>Pendaftaran Mesyuarat Agung Tahunan Ke-26 | KOMIDA</title>
@@ -219,8 +219,8 @@
     </div>
     <div class="elaun">
       <p>Elaun kehadiran untuk semua yang hadir, secara fizikal atau online.</p>
-      <p>Elaun tambahan untuk yang hadir secara fizikal dan kekal sehingga acara tamat.</p>
-      <p>Cabutan Bertuah Khas untuk yang hadir secara fizikal dan yang mendaftar online sebelum acara bermula. Pendaftaran online lewat atau semasa acara tidak layak.</p>
+      <p>Bonus: Elaun tambahan untuk kehadiran secara fizikal dan kekal sehingga acara tamat.</p>
+      <p>Cabutan Bertuah Khas untuk yang hadir secara fizikal dan yang mendaftar online sebelum 30 Disember, 9.00 pagi.</p>
     </div>
   </section>
 </main>
@@ -331,7 +331,7 @@
   $('zoom').addEventListener('click', () => clearTimeout(keZoom));
 
   // Pendaftaran online selepas acara bermula tidak layak untuk cabutan bertuah.
-  const MULA = new Date('2026-12-30T15:00:00+08:00');
+  const MULA = new Date('2026-12-30T09:00:00+08:00');
   const lewat = () => new Date() >= MULA;
 
   const hadir = () => form.elements.kehadiran.value;
