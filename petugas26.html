@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e4d8cc">
+<title>Petugas AGM Ke-26 | KOMIDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/hadir26.css">
+<style>
+  main{max-width:960px}
+  .tabs{display:flex;gap:6px;padding:6px;margin-top:20px;border-radius:16px;background:rgba(96,72,54,.12);overflow-x:auto}
+  .tabs button{flex:1;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;cursor:pointer;font:700 1rem var(--font);color:var(--ink-2);white-space:nowrap}
+  .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px rgba(60,40,25,.4)}
+  .seg{display:flex;gap:8px;margin-top:14px}
+  .seg button{flex:1;min-height:48px;border-radius:12px;border:1px solid rgba(39,40,42,.4);background:rgba(255,255,255,.6);font:800 1.125rem var(--font);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+  .qrbox{margin-top:18px;display:grid;place-items:center;padding:20px;border-radius:20px;background:#fff}
+  .qrbox svg{display:block;width:min(70vh,100%);height:auto;max-width:560px}
+  .qrcap{text-align:center;margin-top:14px}
+  .qrcap b{display:block;font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.15}
+  .qrcap small{display:block;color:var(--ink-2);font-size:1rem;margin-top:4px}
+  .bar{height:6px;border-radius:3px;background:rgba(39,40,42,.12);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--red);width:100%;transform-origin:left;transition:transform 1s linear}
+  .closed{opacity:.25;filter:grayscale(1)}
+  body.penuh main{max-width:none;margin:0;padding:16px}
+  body.penuh .logo,body.penuh h1,body.penuh .tabs,body.penuh .seg,body.penuh .ctl,body.penuh .foot{display:none}
+  body.penuh #pQr{margin:0;min-height:calc(100svh - 32px);display:flex;flex-direction:column;justify-content:center}
+  body.penuh .qrbox svg{width:min(78vh,92vw)}
+  .ctl{display:flex;gap:10px;flex-wrap:wrap}
+  .ctl .btn{flex:1;min-width:180px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .stat{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.7)}
+  .stat small{display:block;color:var(--ink-2);font-weight:700;font-size:.875rem}
+  .stat b{display:block;font-weight:800;font-size:1.75rem;line-height:1.15;margin-top:2px}
+  table{width:100%;border-collapse:collapse;margin-top:16px;background:rgba(255,255,255,.6);border-radius:14px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--hair)}
+  th{font-size:.875rem;color:var(--ink-2)}
+  td b{font-weight:800}
+  .hasil{margin-top:14px;display:grid;gap:10px}
+  .org{padding:16px;border-radius:16px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+  .org .nm{font-weight:800;font-size:1.125rem;overflow-wrap:anywhere}
+  .org .sub{color:var(--ink-2);font-size:.875rem;overflow-wrap:anywhere}
+  .org .btn{margin:0;min-width:150px}
+  .org .mini{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:.8125rem;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(96,72,54,.1);color:var(--ink-2)}
+  .chip.on{background:var(--green-bg);color:var(--green)}
+  .chip.walk{background:#fff1c7;color:#6b4d00}
+  .okmsg{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--green-bg);color:var(--green);font-weight:800}
+  .okmsg:empty{display:none}
+  @media (max-width:640px){.org{grid-template-columns:1fr}.org .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><img src="agm26-dewan.webp" alt=""></div>
+<div class="preview" id="preview" hidden>Pratonton: data contoh. PIN contoh 123456.</div>
+
+<main>
+  <img class="logo" src="komida-logo-3.png" width="600" height="145" alt="KOMIDA">
+  <h1><span>Petugas AGM Ke-26</span></h1>
+
+  <!-- Log masuk -->
+  <section class="glass" id="masuk">
+    <h2>Log masuk petugas</h2>
+    <form id="pinBorang" novalidate>
+      <div class="field">
+        <label for="pin">PIN petugas</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      </div>
+      <p class="err" id="pinErr" role="alert"></p>
+      <button class="btn" type="submit" id="pinBtn">Masuk</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="pQr">QR dewan</button>
+      <button role="tab" aria-selected="false" data-tab="pKaunter">Kaunter bayaran</button>
+      <button role="tab" aria-selected="false" data-tab="pStat">Statistik</button>
+      <button role="tab" aria-selected="false" data-tab="pZoom">Zoom</button>
+    </div>
+
+    <!-- QR -->
+    <section class="glass" id="pQr" role="tabpanel">
+      <div class="seg" id="segQr">
+        <button type="button" data-c="T1" aria-pressed="true">T1</button>
+        <button type="button" data-c="T2" aria-pressed="false">T2</button>
+        <button type="button" data-c="T3" aria-pressed="false">T3</button>
+      </div>
+      <div class="qrbox"><div id="qr" aria-label="Kod QR kehadiran"></div></div>
+      <div class="qrcap">
+        <b id="qrTajuk">Imbas untuk rekod kehadiran</b>
+        <small id="qrMasa"></small>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="qrBar"></i></div>
+      <div class="ctl">
+        <button class="btn dark" type="button" id="penuh">Skrin penuh</button>
+      </div>
+      <p class="err" id="qrErr" role="alert"></p>
+    </section>
+
+    <!-- Kaunter -->
+    <section class="glass" id="pKaunter" role="tabpanel" hidden>
+      <h2>Kaunter bayaran tunai</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="petugas">Nama petugas</label>
+          <input id="petugas" maxlength="60" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="kaunter">Kaunter</label>
+          <select id="kaunter"><option>Venue</option><option>Pejabat</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cari">Cari nama atau e-mel</label>
+        <input id="cari" type="search" autocomplete="off" maxlength="80" placeholder="Contoh: zuraini">
+      </div>
+      <p class="okmsg" id="bayarOk" role="status"></p>
+      <p class="err" id="cariErr" role="alert"></p>
+      <div class="hasil" id="hasil"></div>
+    </section>
+
+    <!-- Statistik -->
+    <section class="glass" id="pStat" role="tabpanel" hidden>
+      <h2>Statistik langsung</h2>
+      <p id="statMasa"></p>
+      <div class="stats" id="stats"></div>
+      <table><thead><tr><th>Titik semak</th><th>Fizikal</th><th>Online</th><th>Jumlah</th></tr></thead><tbody id="statJadual"></tbody></table>
+    </section>
+
+    <!-- Zoom -->
+    <section class="glass" id="pZoom" role="tabpanel" hidden>
+      <h2>Import laporan Zoom</h2>
+      <p>Selepas mesyuarat, buka Zoom > Reports > Webinars > Attendee report, muat turun CSV, kemudian pilih fail di sini. Data dalam tab Zoom akan diganti dengan fail ini.</p>
+      <div class="field">
+        <label for="zoomFail">Fail CSV laporan peserta</label>
+        <input id="zoomFail" type="file" accept=".csv,text/csv">
+      </div>
+      <div id="zoomPratonton"></div>
+      <p class="err" id="zoomErr" role="alert"></p>
+      <p class="okmsg" id="zoomOk" role="status"></p>
+      <button class="btn" type="button" id="zoomHantar" hidden>Muat naik ke Sheet</button>
+    </section>
+  </div>
+  <p class="foot">Halaman petugas sahaja. Jangan kongsi PIN.</p>
+</main>
+
+<script src="assets/js/hadir26-config.js"></script>
+<script src="assets/js/hadir26-api.js"></script>
+<script src="assets/js/qrcode-1.4.4.js"></script>
+<script src="assets/js/petugas26.js"></script>
+</body>
+</html>

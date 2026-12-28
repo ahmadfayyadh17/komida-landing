@@ -1,0 +1,83 @@
+// Senarai bahagian dan pejabat, sama seperti agm26.html.
+window.KOMIDA_PEJABAT = (() => {
+  const PEJABAT = {
+    'MIDA HQ': [
+      "Building Technology & Lifestyle Division",
+      "Business Intelligence Unit (BIU)",
+      "Business Services and Regional Operations Division",
+      "Chemical and Advanced Material Division",
+      "Corporate Communications Division",
+      "Corporate Management Division",
+      "Corporate Strategy and Revenue Management Section",
+      "Cross Border Investment Division (CBI)",
+      "Customer Service and Investment Information Section",
+      "Domestic Investment Division",
+      "Electrical & Electronics Division",
+      "Finance & Accounts Management Division",
+      "Food Technology & Resource Based Industries Division",
+      "Foreign Investment Division",
+      "Green Technology Division",
+      "Healthcare, Education & Hospitality Division",
+      "Human Resource Management Division",
+      "Industry Talent Management And Expatriate Division",
+      "Information Technology System Development Division",
+      "Integrity & Governance Unit",
+      "Internal Audit Unit",
+      "Investment Compliance Division",
+      "Investment Statistics Division",
+      "Legal & Government Relations Section",
+      "Life Sciences & Medical Technology Division",
+      "Machinery & Metal Technology Division",
+      "MIDA Management",
+      "National Investment Secretariat Division",
+      "Oil and Gas, Maritime and Logistics Services Division",
+      "Post-Investment Division",
+      "Strategic Planning & Policy Advocacy (Manufacturing) Division",
+      "Strategic Planning & Policy Advocacy (Services) Division",
+      "Sustainability Division",
+      "Tariff Division",
+      "Transformation Project Management Office (TPMO)",
+      "Transportation Technology Division"
+    ],
+    'MIDA Negeri': [
+      "Johor",
+      "Kedah / Perlis",
+      "Kelantan",
+      "Melaka",
+      "Negeri Sembilan",
+      "Pahang",
+      "Perak",
+      "Pulau Pinang",
+      "Sabah",
+      "Sarawak",
+      "Selangor",
+      "Terengganu"
+    ],
+    'MIDA Luar Negara': [
+      "Beijing",
+      "Chicago",
+      "Dubai",
+      "Frankfurt",
+      "Guangzhou",
+      "Istanbul",
+      "London",
+      "Milan",
+      "Mumbai",
+      "New York",
+      "Osaka",
+      "Paris",
+      "San Jose",
+      "Seoul",
+      "Shanghai",
+      "Singapore",
+      "Stockholm",
+      "Sydney",
+      "Taipei",
+      "Tokyo"
+    ],
+    'Lain-lain': ["Retiree"]
+  };
+  const NAMA_PEJABAT = { 'MIDA HQ': 'Bahagian di MIDA HQ', 'MIDA Negeri': 'Pejabat negeri', 'MIDA Luar Negara': 'Pejabat luar negara', 'Lain-lain': 'Lain-lain' };
+
+  return PEJABAT;
+})();
