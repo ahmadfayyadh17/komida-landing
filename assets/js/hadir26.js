@@ -26,12 +26,10 @@
     $('jadual').replaceChildren(...status.titik.map(t => {
       const k = keadaanKini(t);
       const li = el('li', { class: k });
-      li.append(
-        el('span', { class: 'kod' }, t.c),
-        el('span', { class: 'isi' }, el('b', {}, U.jam(t.buka) + ' – ' + U.jam(t.tutup)),
-          el('small', {}, 'Fizikal ' + U.rm(t.fizikal) + ', online ' + U.rm(t.online))),
-        el('span', { class: 'badge ' + k }, LABEL[k])
-      );
+      // Masa hanya dipaparkan semasa QR dibuka.
+      const isi = el('span', { class: 'isi' }, el('b', {}, 'Titik semak ' + t.c.slice(1)));
+      if (k === 'buka') isi.append(el('small', {}, 'Dibuka hingga ' + U.jam(t.tutup)));
+      li.append(el('span', { class: 'kod' }, t.c), isi, el('span', { class: 'badge ' + k }, LABEL[k]));
       return li;
     }));
   }
@@ -133,11 +131,12 @@
     $('berjayaTajuk').textContent = out.sudah ? 'Kehadiran ' + out.c + ' sudah direkod' : 'Kehadiran ' + out.c + ' direkod';
     $('berjayaNama').textContent = out.nama + (out.walkin ? ' (walk-in)' : '');
     $('berjayaTicks').replaceChildren(...Object.keys(out.titik).map(c => tick(c, out.titik[c], 'Fizikal')));
-    $('berjayaElaun').textContent = 'Elaun setakat ini: ' + U.rm(out.elaun) + '.';
+    const n = Object.values(out.titik).filter(Boolean).length;
+    $('berjayaElaun').textContent = n + ' daripada ' + Object.keys(out.titik).length + ' titik semak direkod.';
     const lagi = status && status.titik.find(t => !out.titik[t.c] && keadaanKini(t) === 'belum');
     $('berjayaSeterusnya').hidden = !lagi;
-    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' pada ' + U.jam(lagi.buka) + '.';
-    else if (out.titik.T3) { $('berjayaSeterusnya').hidden = false; $('berjayaSeterusnya').textContent = 'Terima kasih kerana kekal hingga tamat. Semak status di bawah dan tunjukkan kad bayaran di kaunter.'; }
+    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' apabila dipaparkan di skrin dewan.';
+    else if (out.titik.T3) { $('berjayaSeterusnya').hidden = false; $('berjayaSeterusnya').textContent = 'Terima kasih kerana kekal hingga tamat. Semak status di bawah dan tunjukkan kad ini di kaunter bayaran.'; }
     $('berjayaTajuk').focus();
   }
 
@@ -179,13 +178,15 @@
     else if (online) arahan = 'Tuntut elaun secara tunai di pejabat KOMIDA. Tunjukkan skrin ini kepada petugas.' +
       (out.akhirOnline ? ' Tarikh akhir: ' + new Date(out.akhirOnline).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' }) + '.' : '');
     else arahan = 'Tunjukkan skrin ini di kaunter bayaran selepas T3. Petugas akan menyemak nama anda.';
+    const jumlah = ['T1', 'T2', 'T3'].filter(c => r.fizikal[c] || r.online[c]).length;
     const dl = el('dl', {},
-      baris('Mod', r.mod), baris('Elaun', U.rm(r.elaun)), baris('Telah dibayar', U.rm(r.dibayar)));
+      baris('Mod', r.mod), baris('Titik semak', jumlah + ' daripada 3'),
+      baris('Elaun', r.dibayar > 0 && r.baki <= 0 ? 'Telah dibayar' : r.dibayar > 0 ? 'Dibayar sebahagian' : 'Belum dituntut'));
     kad.replaceChildren(el('div', { class: 'pay' },
       el('div', { class: 'nm' }, r.nama || r.emel),
-      el('div', { class: 'lead' }, r.baki > 0 ? 'Baki untuk dituntut' : 'Baki'),
-      el('div', { class: 'amt' + (r.baki > 0 ? '' : ' zero') }, U.rm(r.baki)),
-      ticks, dl, el('p', { class: 'note' }, arahan)));
+      el('div', { class: 'lead' }, 'Kehadiran direkod'),
+      el('div', { class: 'amt' + (jumlah === 3 ? '' : ' zero') }, jumlah + '/3'),
+      ticks, dl, el('p', { class: 'note' }, (jumlah === 3 ? 'Layak elaun penuh. ' : '') + arahan)));
   }
   const baris = (a, b) => el('div', {}, el('dt', {}, a), el('dd', {}, b));
 
