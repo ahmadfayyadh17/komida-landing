@@ -27,7 +27,7 @@
       const k = keadaanKini(t);
       const li = el('li', { class: k });
       // Masa hanya dipaparkan semasa QR dibuka.
-      const isi = el('span', { class: 'isi' }, el('b', {}, 'Titik semak ' + t.c.slice(1)));
+      const isi = el('span', { class: 'isi' }, el('b', {}, 'Semakan kehadiran ' + t.c.slice(1)));
       if (k === 'buka') isi.append(el('small', {}, 'Dibuka hingga ' + U.jam(t.tutup)));
       li.append(el('span', { class: 'kod' }, t.c), isi, el('span', { class: 'badge ' + k }, LABEL[k]));
       return li;
@@ -132,7 +132,7 @@
     $('berjayaNama').textContent = out.nama + (out.walkin ? ' (walk-in)' : '');
     $('berjayaTicks').replaceChildren(...Object.keys(out.titik).map(c => tick(c, out.titik[c], 'Fizikal')));
     const n = Object.values(out.titik).filter(Boolean).length;
-    $('berjayaElaun').textContent = n + ' daripada ' + Object.keys(out.titik).length + ' titik semak direkod.';
+    $('berjayaElaun').textContent = n + ' daripada ' + Object.keys(out.titik).length + ' semakan kehadiran direkod.';
     const lagi = status && status.titik.find(t => !out.titik[t.c] && keadaanKini(t) === 'belum');
     $('berjayaSeterusnya').hidden = !lagi;
     if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' apabila dipaparkan di skrin dewan.';
@@ -165,7 +165,7 @@
     kad.hidden = false;
     if (!out.jumpa) {
       kad.replaceChildren(el('p', { class: 'note' }, out.nama
-        ? out.nama + ', tiada kehadiran direkod lagi. Imbas QR di dewan semasa titik semak dibuka. Rekod online dikemas kini selepas mesyuarat.'
+        ? out.nama + ', tiada kehadiran direkod lagi. Imbas QR di dewan semasa semakan kehadiran dibuka. Rekod online dikemas kini selepas mesyuarat.'
         : 'Tiada rekod untuk e-mel ini. Semak ejaan, atau guna e-mel yang anda daftar di Zoom jika anda hadir secara online.'));
       return;
     }
@@ -180,7 +180,7 @@
     else arahan = 'Tunjukkan skrin ini di kaunter bayaran selepas T3. Petugas akan menyemak nama anda.';
     const jumlah = ['T1', 'T2', 'T3'].filter(c => r.fizikal[c] || r.online[c]).length;
     const dl = el('dl', {},
-      baris('Mod', r.mod), baris('Titik semak', jumlah + ' daripada 3'),
+      baris('Mod', r.mod), baris('Semakan kehadiran', jumlah + ' daripada 3'),
       baris('Elaun', r.dibayar > 0 && r.baki <= 0 ? 'Telah dibayar' : r.dibayar > 0 ? 'Dibayar sebahagian' : 'Belum dituntut'));
     kad.replaceChildren(el('div', { class: 'pay' },
       el('div', { class: 'nm' }, r.nama || r.emel),
