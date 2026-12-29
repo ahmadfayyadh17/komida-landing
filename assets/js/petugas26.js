@@ -90,8 +90,8 @@
     qr.make();
     $('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
     $('qr').classList.toggle('closed', out.keadaan !== 'buka');
-    $('qrTajuk').textContent = out.keadaan === 'buka' ? (out.s === 'Z' ? 'Peserta online: imbas untuk rekod ' : 'Imbas untuk rekod kehadiran ') + out.c
-      : out.keadaan === 'belum' ? out.c + ' belum dibuka' : out.c + ' telah ditutup';
+    $('qrTajuk').textContent = out.keadaan === 'buka' ? (out.s === 'Z' ? 'Peserta online: imbas untuk rekod ' : 'Imbas untuk rekod ') + (out.s === 'Z' ? U.kod(out.c) : U.semakan(out.c))
+      : out.keadaan === 'belum' ? U.kod(out.c) + ' belum dibuka' : U.kod(out.c) + ' telah ditutup';
     $('qrMasa').textContent = 'Dibuka ' + U.jam(out.buka) + ' – ' + U.jam(out.tutup) + (out.tetap ? '. QR ini tetap dan tidak bertukar.' : '');
     $('qrBar').parentElement.hidden = out.tetap;
     // Bar menunjukkan masa sebelum kod bertukar.
@@ -137,7 +137,7 @@
   function kadOrang(r) {
     const chips = Object.keys(r.fizikal).map(c => {
       const on = r.fizikal[c] || r.online[c];
-      return el('span', { class: 'chip' + (on ? ' on' : '') }, c + (on ? (r.fizikal[c] ? ' fizikal' : ' online') : ' –'));
+      return el('span', { class: 'chip' + (on ? ' on' : '') }, U.kod(c) + (on ? (r.fizikal[c] ? ' fizikal' : ' online') : ' –'));
     });
     if (r.status === 'Walk-in') chips.push(el('span', { class: 'chip walk' }, 'Walk-in'));
     if (/online/i.test(r.mod)) chips.push(el('span', { class: 'chip ' + (r.zoom ? 'on' : 'walk') }, r.zoom ? 'Ada dalam laporan Zoom' : 'Tiada dalam laporan Zoom'));
@@ -175,7 +175,7 @@
         stat('Jumlah elaun', U.rm(s.elaun)), stat('Telah dibayar', U.rm(s.dibayar)), stat('Baki', U.rm(s.baki)));
       $('statJadual').replaceChildren(...Object.keys(s.titik).map(c => {
         const t = s.titik[c];
-        return el('tr', {}, el('td', {}, el('b', {}, c), ' ' + U.jam(t.buka) + ' – ' + U.jam(t.tutup)),
+        return el('tr', {}, el('td', {}, el('b', {}, U.kod(c)), ' ' + U.jam(t.buka) + ' – ' + U.jam(t.tutup)),
           el('td', {}, String(t.fizikal)), el('td', {}, String(t.online)), el('td', {}, el('b', {}, String(t.fizikal + t.online))));
       }));
     }

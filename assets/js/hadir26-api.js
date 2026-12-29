@@ -13,7 +13,9 @@ window.hadirApi = (() => {
     try {
       // text/plain mengelakkan permintaan CORS preflight, yang tidak disokong oleh Apps Script.
       const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: stop.signal });
-      return await res.json();
+      const out = await res.json();
+      if (out && out.ralat) out.ralat = out.ralat.replace(/\bT0\b/g, 'R');
+      return out;
     } finally { clearTimeout(timer); }
   }
 
@@ -101,6 +103,9 @@ window.hadirApi = (() => {
 })();
 
 window.hadirUtil = {
+  // T0 ialah kod dalaman. Orang melihat R (pendaftaran). Jangan tukar kod T0: QR bercetak menggunakannya.
+  kod: c => c === 'T0' ? 'R' : c,
+  semakan: c => c === 'T0' ? 'pendaftaran (R)' : 'kehadiran ' + c,
   jam(ms) {
     const d = new Date(ms);
     // Paparkan dalam waktu Malaysia walaupun telefon ditetapkan ke zon lain.

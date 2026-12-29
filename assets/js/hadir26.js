@@ -28,9 +28,9 @@
       const k = keadaanKini(t);
       const li = el('li', { class: k });
       // Masa hanya dipaparkan semasa QR dibuka.
-      const isi = el('span', { class: 'isi' }, el('b', {}, t.c === 'T0' ? 'Ketibaan' : 'Semakan kehadiran ' + t.c.slice(1)));
+      const isi = el('span', { class: 'isi' }, el('b', {}, t.c === 'T0' ? 'Pendaftaran' : 'Semakan kehadiran ' + t.c.slice(1)));
       if (k === 'buka') isi.append(el('small', {}, 'Dibuka hingga ' + U.jam(t.tutup)));
-      li.append(el('span', { class: 'kod' }, t.c), isi, el('span', { class: 'badge ' + k }, LABEL[k]));
+      li.append(el('span', { class: 'kod' }, U.kod(t.c)), isi, el('span', { class: 'badge ' + k }, LABEL[k]));
       return li;
     }));
   }
@@ -40,7 +40,7 @@
     // Buang kod dari alamat supaya tangkapan skrin atau pautan yang dikongsi tidak boleh diguna semula.
     history.replaceState(null, '', location.pathname);
     $('rekod').hidden = false;
-    $('rekodTajuk').textContent = 'Rekod kehadiran ' + c;
+    $('rekodTajuk').textContent = 'Rekod ' + U.semakan(c);
     $('rekodMasa').textContent = 'Memeriksa kod QR…';
     $('hantar').disabled = true;
     let out;
@@ -51,7 +51,7 @@
     $('rekodMasa').textContent = 'Tekan butang di bawah untuk merekod kehadiran ' + (online ? 'online' : 'fizikal') + ' anda.';
     if (online) $('emelLabel').textContent = 'E-mel yang anda guna untuk mendaftar di Zoom';
     $('hantar').disabled = false;
-    $('hantar').textContent = 'Rekod kehadiran ' + titikKini;
+    $('hantar').textContent = 'Rekod ' + U.semakan(titikKini);
     tetapkanKenal(U.baca(KUNCI_EMEL));
     (U.baca(KUNCI_EMEL) ? $('hantar') : $('emel')).focus();
   }
@@ -112,7 +112,7 @@
     try { out = await apiCuba(data); } catch (err) { out = { ok: false, ralat: 'Talian terputus. Tekan butang sekali lagi.' }; }
     sibuk = false;
     $('hantar').removeAttribute('aria-disabled');
-    $('hantar').textContent = 'Rekod kehadiran ' + titikKini;
+    $('hantar').textContent = 'Rekod ' + U.semakan(titikKini);
 
     if (out.ok) return berjaya(emel, out);
     if (out.kod === 'walkin') {
@@ -131,20 +131,20 @@
     $('semakEmel').value = emel;
     $('rekod').hidden = true;
     $('berjaya').hidden = false;
-    $('berjayaTajuk').textContent = out.sudah ? 'Kehadiran ' + out.c + ' sudah direkod' : 'Kehadiran ' + out.c + ' direkod';
+    $('berjayaTajuk').textContent = (out.c === 'T0' ? 'Pendaftaran (R)' : 'Kehadiran ' + out.c) + (out.sudah ? ' sudah direkod' : ' direkod');
     $('berjayaNama').textContent = out.nama + (out.walkin ? ' (walk-in)' : '');
     $('berjayaTicks').replaceChildren(...Object.keys(out.titik).map(c => tick(c, out.titik[c], out.cara[c])));
     const n = Object.values(out.titik).filter(Boolean).length;
     $('berjayaElaun').textContent = n + ' daripada ' + Object.keys(out.titik).length + ' semakan kehadiran direkod.';
     const lagi = status && status.titik.find(t => !out.titik[t.c] && keadaanKini(t) === 'belum');
     $('berjayaSeterusnya').hidden = !lagi;
-    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' apabila dipaparkan di ' + (out.mod === 'Online' ? 'skrin Zoom.' : 'skrin dewan.');
+    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + U.kod(lagi.c) + ' apabila dipaparkan di ' + (out.mod === 'Online' ? 'skrin Zoom.' : 'skrin dewan.');
     else if (out.titik.T3) { $('berjayaSeterusnya').hidden = false; $('berjayaSeterusnya').textContent = 'Terima kasih kerana kekal hingga tamat. Semak status di bawah dan tunjukkan kad status ' + (out.mod === 'Online' ? 'di pejabat KOMIDA.' : 'di kaunter bayaran.'); }
     $('berjayaTajuk').focus();
   }
 
   function tick(c, on, jenis) {
-    return el('div', { class: 'tick' + (on ? ' on' : '') }, el('b', {}, c), el('small', {}, on ? jenis : 'Belum'));
+    return el('div', { class: 'tick' + (on ? ' on' : '') }, el('b', {}, U.kod(c)), el('small', {}, on ? jenis : 'Belum'));
   }
 
   /* ---------- Semak status dan kad bayaran ---------- */
