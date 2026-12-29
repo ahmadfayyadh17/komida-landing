@@ -75,7 +75,7 @@ window.KOMIDA_PEJABAT = (() => {
       "Taipei",
       "Tokyo"
     ],
-    'Lain-lain': ["Retiree"]
+    'Lain-lain': ["KOMIDA", "Kelab Kopi", "Pesara"]
   };
   const NAMA_PEJABAT = { 'MIDA HQ': 'Bahagian di MIDA HQ', 'MIDA Negeri': 'Pejabat negeri', 'MIDA Luar Negara': 'Pejabat luar negara', 'Lain-lain': 'Lain-lain' };
 

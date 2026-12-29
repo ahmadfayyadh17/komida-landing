@@ -53,7 +53,18 @@
   }
 
   /* ---------- QR ---------- */
-  let qrC = 'T1', qrTimer = null;
+  let qrC = 'T1', qrS = 'D', qrTimer = null, qrNo = 0, qrUrl = '';
+  document.querySelectorAll('#segTempat button').forEach(b => b.addEventListener('click', () => {
+    qrS = b.dataset.s;
+    document.querySelectorAll('#segTempat button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('salin').hidden = qrS !== 'Z';
+    muatQr();
+  }));
+  $('salin').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(qrUrl); $('salin').textContent = 'Pautan disalin'; }
+    catch (e) { prompt('Salin pautan ini:', qrUrl); }
+    setTimeout(() => { $('salin').textContent = 'Salin pautan untuk chat Zoom'; }, 3000);
+  });
   document.querySelectorAll('#segQr button').forEach(b => b.addEventListener('click', () => {
     qrC = b.dataset.c;
     document.querySelectorAll('#segQr button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -63,23 +74,26 @@
   async function muatQr() {
     clearTimeout(qrTimer);
     if (tabKini !== 'pQr' || !pin) return;
+    const no = ++qrNo;
     let out;
-    try { out = await panggil({ aksi: 'qr', c: qrC }); } catch (e) { out = null; }
+    try { out = await panggil({ aksi: 'qr', c: qrC, s: qrS }); } catch (e) { out = null; }
+    if (no !== qrNo) return; // petugas sudah menukar pilihan
     if (!out || !out.ok) {
       $('qrErr').textContent = (out && out.ralat) || 'Talian terputus. Mencuba semula…';
       qrTimer = setTimeout(muatQr, 5000);
       return;
     }
     $('qrErr').textContent = '';
-    const url = location.origin + location.pathname.replace(/petugas26\.html$/, 'hadir26.html') + '?c=' + out.c + '&k=' + encodeURIComponent(out.k);
+    qrUrl = location.origin + location.pathname.replace(/petugas26\.html$/, 'hadir26.html') + '?c=' + out.c + (out.s === 'Z' ? '&s=Z' : '') + '&k=' + encodeURIComponent(out.k);
     const qr = qrcode(0, 'M');
-    qr.addData(url);
+    qr.addData(qrUrl);
     qr.make();
     $('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
     $('qr').classList.toggle('closed', out.keadaan !== 'buka');
-    $('qrTajuk').textContent = out.keadaan === 'buka' ? 'Imbas untuk rekod kehadiran ' + out.c
+    $('qrTajuk').textContent = out.keadaan === 'buka' ? (out.s === 'Z' ? 'Peserta online: imbas untuk rekod ' : 'Imbas untuk rekod kehadiran ') + out.c
       : out.keadaan === 'belum' ? out.c + ' belum dibuka' : out.c + ' telah ditutup';
-    $('qrMasa').textContent = 'Dibuka ' + U.jam(out.buka) + ' – ' + U.jam(out.tutup);
+    $('qrMasa').textContent = 'Dibuka ' + U.jam(out.buka) + ' – ' + U.jam(out.tutup) + (out.tetap ? '. QR ini tetap dan tidak bertukar.' : '');
+    $('qrBar').parentElement.hidden = out.tetap;
     // Bar menunjukkan masa sebelum kod bertukar.
     const bar = $('qrBar');
     bar.style.transition = 'none';
@@ -121,11 +135,12 @@
   }
 
   function kadOrang(r) {
-    const chips = ['T1', 'T2', 'T3'].map(c => {
+    const chips = Object.keys(r.fizikal).map(c => {
       const on = r.fizikal[c] || r.online[c];
       return el('span', { class: 'chip' + (on ? ' on' : '') }, c + (on ? (r.fizikal[c] ? ' fizikal' : ' online') : ' –'));
     });
     if (r.status === 'Walk-in') chips.push(el('span', { class: 'chip walk' }, 'Walk-in'));
+    if (/online/i.test(r.mod)) chips.push(el('span', { class: 'chip ' + (r.zoom ? 'on' : 'walk') }, r.zoom ? 'Ada dalam laporan Zoom' : 'Tiada dalam laporan Zoom'));
     const btn = el('button', { class: 'btn', type: 'button' }, r.baki > 0 ? 'Bayar ' + U.rm(r.baki) : r.dibayar > 0 ? 'Sudah dibayar' : 'Tiada elaun');
     if (r.baki <= 0) btn.disabled = true;
     btn.addEventListener('click', () => bayar(r, btn));
@@ -154,7 +169,7 @@
     if (tabKini !== 'pStat' || !pin) return;
     const s = await panggil({ aksi: 'statistik' }).catch(() => null);
     if (s && s.ok) {
-      $('statMasa').textContent = 'Dikemas kini ' + new Date(s.kini).toLocaleTimeString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' }) + '. Data online muncul selepas laporan Zoom diimport.';
+      $('statMasa').textContent = 'Dikemas kini ' + new Date(s.kini).toLocaleTimeString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' }) + '.';
       $('stats').replaceChildren(
         stat('Pra-daftar (e-mel)', s.berdaftar), stat('Hadir (orang)', s.orang), stat('Walk-in', s.walkin),
         stat('Jumlah elaun', U.rm(s.elaun)), stat('Telah dibayar', U.rm(s.dibayar)), stat('Baki', U.rm(s.baki)));
@@ -191,7 +206,7 @@
     const out = await panggil({ aksi: 'zoom', baris: barisZoom }).catch(() => ({ ok: false, ralat: 'Talian terputus.' }));
     $('zoomHantar').removeAttribute('aria-disabled');
     if (!out.ok) { $('zoomErr').textContent = out.ralat; return; }
-    $('zoomOk').textContent = out.baris + ' baris (' + out.orang + ' peserta) disimpan. Elaun online kini dikira dalam Rekod Hadir.';
+    $('zoomOk').textContent = out.baris + ' baris (' + out.orang + ' peserta) disimpan. Kaunter bayaran kini menunjukkan siapa yang ada dalam laporan Zoom.';
   });
 
   // Laporan Zoom mempunyai beberapa bahagian (Host, Panelist, Attendee), setiap satu dengan baris tajuk sendiri.

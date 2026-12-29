@@ -32,7 +32,7 @@
     <form id="borang" novalidate>
       <div class="who" id="kenal" hidden>Anda merekod sebagai <b id="kenalEmel"></b></div>
       <div class="field" id="emelField">
-        <label for="emel">E-mel yang anda guna semasa mendaftar</label>
+        <label for="emel" id="emelLabel">E-mel yang anda guna semasa mendaftar</label>
         <input id="emel" name="emel" type="email" inputmode="email" autocomplete="email" maxlength="160" required>
       </div>
       <div id="walkin" hidden>
@@ -79,14 +79,14 @@
   <!-- 3. Jadual titik semak -->
   <section class="glass" aria-labelledby="jadualTajuk">
     <h2 id="jadualTajuk">Semakan kehadiran</h2>
-    <p>Imbas kod QR di skrin dewan semasa setiap kali semakan kehadiran dibuka. Hadir di ketiga-tiga semakan kehadiran untuk layak menerima elaun penuh. Peserta online direkod secara automatik melalui Zoom.</p>
+    <p>Imbas QR T0 semasa tiba, kemudian imbas QR T1, T2 dan T3 apabila dipaparkan. Di dewan, imbas QR di pintu masuk dan skrin dewan. Online, imbas QR di skrin Zoom. Rekod keempat-empat semakan untuk layak menerima elaun penuh.</p>
     <ul class="jadual" id="jadual"><li><span class="isi"><small>Memuatkan…</small></span></li></ul>
   </section>
 
   <!-- 4. Semak status -->
   <section class="glass" aria-labelledby="semakTajuk">
     <h2 id="semakTajuk">Semak status saya</h2>
-    <p>Fizikal: guna e-mel pendaftaran. Online: guna e-mel yang anda daftar di Zoom.</p>
+    <p>Guna e-mel yang sama seperti semasa anda mengimbas QR.</p>
     <form id="semakBorang" novalidate>
       <div class="field">
         <label for="semakEmel">E-mel</label>

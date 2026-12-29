@@ -17,15 +17,19 @@ window.hadirApi = (() => {
     } finally { clearTimeout(timer); }
   }
 
-  // Cuba semula sekali jika rangkaian gagal atau sistem sibuk, supaya imbasan tidak hilang.
+  // Cuba semula jika rangkaian gagal atau sistem sibuk, supaya imbasan tidak hilang semasa semua orang
+  // mengimbas serentak. Masa menunggu rawak supaya telefon tidak mencuba pada saat yang sama.
+  // Bayaran tidak diulang selepas talian terputus, kerana bayaran pertama mungkin sudah direkod.
   async function apiCuba(data) {
-    try {
-      const out = await api(data);
-      if (out && out.kod === 'sibuk') { await tidur(1500); return await api(data); }
-      return out;
-    } catch (e) {
-      await tidur(1500);
-      return api(data);
+    const HAD = 5;
+    for (let i = 1; ; i++) {
+      try {
+        const out = await api(data);
+        if (!out || out.kod !== 'sibuk' || i === HAD) return out;
+      } catch (e) {
+        if (i === HAD || data.aksi === 'bayar') throw e;
+      }
+      await tidur(1000 * i + Math.random() * 2000);
     }
   }
   const tidur = ms => new Promise(r => setTimeout(r, ms));
@@ -34,9 +38,10 @@ window.hadirApi = (() => {
   function contoh(d) {
     const kini = Date.now(), m = 60000;
     const titik = [
-      { c: 'T1', buka: kini - 20 * m, tutup: kini + 10 * m, fizikal: 15, online: 10 },
-      { c: 'T2', buka: kini + 35 * m, tutup: kini + 45 * m, fizikal: 15, online: 10 },
-      { c: 'T3', buka: kini + 75 * m, tutup: kini + 100 * m, fizikal: 20, online: 10 }
+      { c: 'T0', buka: kini - 80 * m, tutup: kini + 100 * m, fizikal: 20 },
+      { c: 'T1', buka: kini - 5 * m, tutup: kini + 5 * m, fizikal: 10 },
+      { c: 'T2', buka: kini + 25 * m, tutup: kini + 35 * m, fizikal: 10 },
+      { c: 'T3', buka: kini + 55 * m, tutup: kini + 65 * m, fizikal: 10 }
     ].map(x => ({ ...x, keadaan: kini < x.buka ? 'belum' : kini > x.tutup ? 'tutup' : 'buka' }));
     const log = JSON.parse(sessionStorage.getItem('contohLog') || '[]');
     const simpan = () => sessionStorage.setItem('contohLog', JSON.stringify(log));
@@ -47,20 +52,22 @@ window.hadirApi = (() => {
       titik.forEach(t => { f[t.c] = r.some(x => x.c === t.c); if (f[t.c]) elaun += t.fizikal; });
       const dibayar = Number(sessionStorage.getItem('contohBayar:' + emel) || 0);
       return { emel, nama: daftar[emel] || (r[0] && r[0].nama) || '', status: daftar[emel] ? 'Berdaftar' : 'Walk-in',
-        fizikal: f, online: { T1: false, T2: false, T3: false }, mod: elaun ? 'Fizikal' : 'Tiada', elaun, dibayar, baki: elaun - dibayar };
+        fizikal: f, online: { T0: false, T1: false, T2: false, T3: false }, mod: elaun ? 'Fizikal' : 'Tiada', elaun, dibayar, baki: elaun - dibayar };
     };
     const tunda = o => new Promise(r => setTimeout(() => r(o), 400));
     switch (d.aksi) {
       case 'status': return tunda({ ok: true, kini, titik, akhirOnline: null });
-      case 'buka': return tunda({ ok: true, c: d.c || 'T1', tiket: 'contoh', exp: kini + 10 * m });
+      case 'buka': sessionStorage.setItem('contohC', d.c || 'T1'); return tunda({ ok: true, c: d.c || 'T1', s: d.s, tiket: 'contoh', exp: kini + 10 * m });
       case 'daftar': {
         const emel = String(d.emel || '').trim().toLowerCase();
         if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(emel)) return tunda({ ok: false, kod: 'emel', ralat: 'Isi e-mel yang lengkap, contohnya nama@mida.gov.my.' });
         if (!daftar[emel] && !d.walkin) return tunda({ ok: false, kod: 'walkin', ralat: 'E-mel ini tiada dalam senarai pendaftaran. Isi maklumat di bawah untuk merekod kehadiran anda.' });
-        const sudah = log.some(x => x.emel === emel && x.c === 'T1');
-        if (!sudah) { log.push({ emel, c: 'T1', nama: daftar[emel] || d.walkin.nama }); simpan(); }
+        const c = sessionStorage.getItem('contohC') || 'T1';
+        const sudah = log.some(x => x.emel === emel && x.c === c);
+        if (!sudah) { log.push({ emel, c, nama: daftar[emel] || d.walkin.nama }); simpan(); }
         const r = rekod(emel);
-        return tunda({ ok: true, c: 'T1', sudah, nama: r.nama, walkin: !daftar[emel], titik: r.fizikal, elaun: r.elaun });
+        const cara = {}; titik.forEach(t => { cara[t.c] = r.fizikal[t.c] ? 'Fizikal' : ''; });
+        return tunda({ ok: true, c, mod: 'Fizikal', sudah, nama: r.nama, walkin: !daftar[emel], titik: r.fizikal, cara });
       }
       case 'semak': {
         const emel = String(d.emel || '').trim().toLowerCase();
@@ -70,10 +77,10 @@ window.hadirApi = (() => {
       case 'masukPetugas': return tunda(d.pin === '123456' ? { ok: true } : { ok: false, kod: 'pin', ralat: 'PIN petugas salah.' });
       case 'qr': {
         const t = titik.find(x => x.c === d.c);
-        return tunda({ ok: true, c: d.c, k: 'CONTOH' + Math.floor(kini / m) % 1000, sisa: m - kini % m, kini, keadaan: t.keadaan, buka: t.buka, tutup: t.tutup });
+        return tunda({ ok: true, c: d.c, s: d.s, tetap: d.c === 'T0', k: 'CONTOH' + Math.floor(kini / m) % 1000, sisa: m - kini % m, kini, keadaan: t.keadaan, buka: t.buka, tutup: t.tutup });
       }
       case 'statistik': return tunda({ ok: true, kini, orang: 96, walkin: 4, elaun: 3620, dibayar: 1450, baki: 2170, berdaftar: 120,
-        titik: { T1: { fizikal: 74, online: 31, buka: titik[0].buka, tutup: titik[0].tutup }, T2: { fizikal: 0, online: 0, buka: titik[1].buka, tutup: titik[1].tutup }, T3: { fizikal: 0, online: 0, buka: titik[2].buka, tutup: titik[2].tutup } } });
+        titik: Object.fromEntries(titik.map((t, i) => [t.c, { fizikal: [96, 74, 0, 0][i], online: [31, 28, 0, 0][i], buka: t.buka, tutup: t.tutup }])) });
       case 'cari': {
         const q = String(d.q || '').toLowerCase();
         const semua = Object.keys(daftar).concat(log.map(x => x.emel)).filter((v, i, a) => a.indexOf(v) === i).map(rekod);

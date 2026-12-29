@@ -79,7 +79,7 @@
 
   <div id="app" hidden>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="pQr">QR dewan</button>
+      <button role="tab" aria-selected="true" data-tab="pQr">QR</button>
       <button role="tab" aria-selected="false" data-tab="pKaunter">Kaunter bayaran</button>
       <button role="tab" aria-selected="false" data-tab="pStat">Statistik</button>
       <button role="tab" aria-selected="false" data-tab="pZoom">Zoom</button>
@@ -87,7 +87,12 @@
 
     <!-- QR -->
     <section class="glass" id="pQr" role="tabpanel">
+      <div class="seg" id="segTempat">
+        <button type="button" data-s="D" aria-pressed="true">Skrin dewan</button>
+        <button type="button" data-s="Z" aria-pressed="false">Skrin Zoom</button>
+      </div>
       <div class="seg" id="segQr">
+        <button type="button" data-c="T0" aria-pressed="false">T0</button>
         <button type="button" data-c="T1" aria-pressed="true">T1</button>
         <button type="button" data-c="T2" aria-pressed="false">T2</button>
         <button type="button" data-c="T3" aria-pressed="false">T3</button>
@@ -100,6 +105,7 @@
       <div class="bar" aria-hidden="true"><i id="qrBar"></i></div>
       <div class="ctl">
         <button class="btn dark" type="button" id="penuh">Skrin penuh</button>
+        <button class="btn ghost" type="button" id="salin" hidden>Salin pautan untuk chat Zoom</button>
       </div>
       <p class="err" id="qrErr" role="alert"></p>
     </section>
@@ -137,7 +143,7 @@
     <!-- Zoom -->
     <section class="glass" id="pZoom" role="tabpanel" hidden>
       <h2>Import laporan Zoom</h2>
-      <p>Selepas mesyuarat, buka Zoom > Reports > Webinars > Attendee report, muat turun CSV, kemudian pilih fail di sini. Data dalam tab Zoom akan diganti dengan fail ini.</p>
+      <p>Selepas mesyuarat, buka Zoom > Reports > Webinars > Attendee report, muat turun CSV, kemudian pilih fail di sini. Data dalam tab Zoom akan diganti dengan fail ini. Laporan ini untuk menyemak sahaja; elaun online dikira daripada imbasan QR.</p>
       <div class="field">
         <label for="zoomFail">Fail CSV laporan peserta</label>
         <input id="zoomFail" type="file" accept=".csv,text/csv">

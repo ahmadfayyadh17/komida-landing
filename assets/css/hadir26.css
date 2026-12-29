@@ -67,7 +67,7 @@ h2:focus{outline:none}
 .who b{display:block;font-weight:800;overflow-wrap:anywhere}
 
 /* Titik semak */
-.ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 .tick{padding:12px 10px;border-radius:14px;background:rgba(96,72,54,.1);text-align:center}
 .tick b{display:block;font-weight:800;font-size:1.125rem}
 .tick small{display:block;font-size:.8125rem;color:var(--ink-2);line-height:1.35}

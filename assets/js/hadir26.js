@@ -7,6 +7,7 @@
   const PEJABAT = window.KOMIDA_PEJABAT || {};
   const KUNCI_EMEL = 'komida_hadir_emel';
   const $ = id => document.getElementById(id);
+  const TITIK = ['T0', 'T1', 'T2', 'T3'];
   const dev = U.peranti();
 
   let status = null;   // jadual titik semak dari pelayan
@@ -27,7 +28,7 @@
       const k = keadaanKini(t);
       const li = el('li', { class: k });
       // Masa hanya dipaparkan semasa QR dibuka.
-      const isi = el('span', { class: 'isi' }, el('b', {}, 'Semakan kehadiran ' + t.c.slice(1)));
+      const isi = el('span', { class: 'isi' }, el('b', {}, t.c === 'T0' ? 'Ketibaan' : 'Semakan kehadiran ' + t.c.slice(1)));
       if (k === 'buka') isi.append(el('small', {}, 'Dibuka hingga ' + U.jam(t.tutup)));
       li.append(el('span', { class: 'kod' }, t.c), isi, el('span', { class: 'badge ' + k }, LABEL[k]));
       return li;
@@ -35,7 +36,7 @@
   }
 
   /* ---------- Imbas QR ---------- */
-  async function bukaQr(c, k) {
+  async function bukaQr(c, k, s) {
     // Buang kod dari alamat supaya tangkapan skrin atau pautan yang dikongsi tidak boleh diguna semula.
     history.replaceState(null, '', location.pathname);
     $('rekod').hidden = false;
@@ -43,10 +44,12 @@
     $('rekodMasa').textContent = 'Memeriksa kod QR…';
     $('hantar').disabled = true;
     let out;
-    try { out = await apiCuba({ aksi: 'buka', c, k, dev }); } catch (e) { out = { ok: false, ralat: 'Talian terputus. Imbas QR sekali lagi.' }; }
+    try { out = await apiCuba({ aksi: 'buka', c, k, s, dev }); } catch (e) { out = { ok: false, ralat: 'Talian terputus. Imbas QR sekali lagi.' }; }
     if (!out.ok) return ralatQr(out.ralat);
     tiket = out.tiket; titikKini = out.c;
-    $('rekodMasa').textContent = 'Tekan butang di bawah untuk merekod kehadiran fizikal anda.';
+    const online = out.s === 'Z';
+    $('rekodMasa').textContent = 'Tekan butang di bawah untuk merekod kehadiran ' + (online ? 'online' : 'fizikal') + ' anda.';
+    if (online) $('emelLabel').textContent = 'E-mel yang anda guna untuk mendaftar di Zoom';
     $('hantar').disabled = false;
     $('hantar').textContent = 'Rekod kehadiran ' + titikKini;
     tetapkanKenal(U.baca(KUNCI_EMEL));
@@ -130,13 +133,13 @@
     $('berjaya').hidden = false;
     $('berjayaTajuk').textContent = out.sudah ? 'Kehadiran ' + out.c + ' sudah direkod' : 'Kehadiran ' + out.c + ' direkod';
     $('berjayaNama').textContent = out.nama + (out.walkin ? ' (walk-in)' : '');
-    $('berjayaTicks').replaceChildren(...Object.keys(out.titik).map(c => tick(c, out.titik[c], 'Fizikal')));
+    $('berjayaTicks').replaceChildren(...Object.keys(out.titik).map(c => tick(c, out.titik[c], out.cara[c])));
     const n = Object.values(out.titik).filter(Boolean).length;
     $('berjayaElaun').textContent = n + ' daripada ' + Object.keys(out.titik).length + ' semakan kehadiran direkod.';
     const lagi = status && status.titik.find(t => !out.titik[t.c] && keadaanKini(t) === 'belum');
     $('berjayaSeterusnya').hidden = !lagi;
-    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' apabila dipaparkan di skrin dewan.';
-    else if (out.titik.T3) { $('berjayaSeterusnya').hidden = false; $('berjayaSeterusnya').textContent = 'Terima kasih kerana kekal hingga tamat. Semak status di bawah dan tunjukkan kad ini di kaunter bayaran.'; }
+    if (lagi) $('berjayaSeterusnya').textContent = 'Seterusnya: imbas QR ' + lagi.c + ' apabila dipaparkan di ' + (out.mod === 'Online' ? 'skrin Zoom.' : 'skrin dewan.');
+    else if (out.titik.T3) { $('berjayaSeterusnya').hidden = false; $('berjayaSeterusnya').textContent = 'Terima kasih kerana kekal hingga tamat. Semak status di bawah dan tunjukkan kad status ' + (out.mod === 'Online' ? 'di pejabat KOMIDA.' : 'di kaunter bayaran.'); }
     $('berjayaTajuk').focus();
   }
 
@@ -165,12 +168,12 @@
     kad.hidden = false;
     if (!out.jumpa) {
       kad.replaceChildren(el('p', { class: 'note' }, out.nama
-        ? out.nama + ', tiada kehadiran direkod lagi. Imbas QR di dewan semasa semakan kehadiran dibuka. Rekod online dikemas kini selepas mesyuarat.'
-        : 'Tiada rekod untuk e-mel ini. Semak ejaan, atau guna e-mel yang anda daftar di Zoom jika anda hadir secara online.'));
+        ? out.nama + ', tiada kehadiran direkod lagi. Imbas QR di dewan atau di skrin Zoom semasa semakan kehadiran dibuka.'
+        : 'Tiada rekod untuk e-mel ini. Semak ejaan, atau guna e-mel yang anda isi semasa mengimbas QR.'));
       return;
     }
     const r = out.rekod;
-    const ticks = el('div', { class: 'ticks' }, ...['T1', 'T2', 'T3'].map(c =>
+    const ticks = el('div', { class: 'ticks' }, ...TITIK.map(c =>
       tick(c, r.fizikal[c] || r.online[c], r.fizikal[c] ? 'Fizikal' : 'Online')));
     const online = r.mod === 'Online';
     let arahan;
@@ -178,15 +181,15 @@
     else if (online) arahan = 'Tuntut elaun secara tunai di pejabat KOMIDA. Tunjukkan skrin ini kepada petugas.' +
       (out.akhirOnline ? ' Tarikh akhir: ' + new Date(out.akhirOnline).toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' }) + '.' : '');
     else arahan = 'Tunjukkan skrin ini di kaunter bayaran selepas T3. Petugas akan menyemak nama anda.';
-    const jumlah = ['T1', 'T2', 'T3'].filter(c => r.fizikal[c] || r.online[c]).length;
+    const jumlah = TITIK.filter(c => r.fizikal[c] || r.online[c]).length;
     const dl = el('dl', {},
-      baris('Mod', r.mod), baris('Semakan kehadiran', jumlah + ' daripada 3'),
+      baris('Mod', r.mod), baris('Semakan kehadiran', jumlah + ' daripada ' + TITIK.length),
       baris('Elaun', r.dibayar > 0 && r.baki <= 0 ? 'Telah dibayar' : r.dibayar > 0 ? 'Dibayar sebahagian' : 'Belum dituntut'));
     kad.replaceChildren(el('div', { class: 'pay' },
       el('div', { class: 'nm' }, r.nama || r.emel),
       el('div', { class: 'lead' }, 'Kehadiran direkod'),
-      el('div', { class: 'amt' + (jumlah === 3 ? '' : ' zero') }, jumlah + '/3'),
-      ticks, dl, el('p', { class: 'note' }, (jumlah === 3 ? 'Layak elaun penuh. ' : '') + arahan)));
+      el('div', { class: 'amt' + (jumlah === TITIK.length ? '' : ' zero') }, jumlah + '/' + TITIK.length),
+      ticks, dl, el('p', { class: 'note' }, (jumlah === TITIK.length ? 'Layak elaun penuh. ' : '') + arahan)));
   }
   const baris = (a, b) => el('div', {}, el('dt', {}, a), el('dd', {}, b));
 
@@ -204,9 +207,9 @@
     if (s && s.ok) { s.diterima = Date.now(); status = s; lukisJadual(); }
   }
   muatStatus();
-  setInterval(muatStatus, 30000);
+  setInterval(muatStatus, 60000);
 
   const emelLama = U.baca(KUNCI_EMEL);
   if (emelLama) $('semakEmel').value = emelLama;
-  if (p.get('c') && p.get('k')) bukaQr(p.get('c').toUpperCase().slice(0, 4), p.get('k').slice(0, 40));
+  if (p.get('c') && p.get('k')) bukaQr(p.get('c').toUpperCase().slice(0, 4), p.get('k').slice(0, 40), p.get('s') === 'Z' ? 'Z' : 'D');
 })();
