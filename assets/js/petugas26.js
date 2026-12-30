@@ -84,7 +84,7 @@
       return;
     }
     $('qrErr').textContent = '';
-    qrUrl = location.origin + location.pathname.replace(/petugas26\.html$/, 'hadir26.html') + '?c=' + out.c + (out.s === 'Z' ? '&s=Z' : '') + '&k=' + encodeURIComponent(out.k);
+    qrUrl = new URL('/hadir26.html', location.origin).href + '?c=' + out.c + (out.s === 'Z' ? '&s=Z' : '') + '&k=' + encodeURIComponent(out.k);
     const qr = qrcode(0, 'M');
     qr.addData(qrUrl);
     qr.make();
