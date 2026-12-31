@@ -37,581 +37,160 @@
     setTimeout(loadGtag, 8000); /* safety net if paint timing is unavailable */
   })();
 </script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOMIDA — Koperasi MIDA Kuala Lumpur Berhad</title>
-<meta name="description" content="KOMIDA Milik Kita — pinjaman patuh syariah, takaful, khairat dan manfaat anggota untuk warga MIDA. Dari ahli, untuk ahli, demi kemajuan.">
+<title>KOMIDA | Koperasi MIDA Kuala Lumpur Berhad</title>
+<meta name="description" content="Koperasi warga MIDA sejak 1997. Manfaat kebajikan, takaful, simpanan, bazar dan pembiayaan patuh syariah untuk anggota dan keluarga.">
 <link rel="canonical" href="https://komida.com.my/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KOMIDA">
 <meta property="og:locale" content="ms_MY">
-<meta property="og:title" content="KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
-<meta property="og:description" content="KOMIDA Milik Kita — pinjaman patuh syariah, takaful, khairat dan manfaat anggota untuk warga MIDA. Dari ahli, untuk ahli, demi kemajuan.">
+<meta property="og:title" content="KOMIDA | Koperasi MIDA Kuala Lumpur Berhad">
+<meta property="og:description" content="Koperasi warga MIDA sejak 1997. Manfaat kebajikan, takaful, simpanan, bazar dan pembiayaan patuh syariah untuk anggota dan keluarga.">
 <meta property="og:url" content="https://komida.com.my/">
-<meta property="og:image" content="https://komida.com.my/og-image.jpg">
+<meta property="og:image" content="https://komida.com.my/assets/img/og-komuniti.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
-<!-- self-hosted fonts (assets/fonts); the two used above the fold load first -->
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plexsans.woff2" as="font" type="font/woff2" crossorigin>
-<!-- hero image: poster for phones / reduced motion, first scrub frame for desktop -->
-<link rel="preload" as="image" href="assets/hero/poster.webp" imagesrcset="assets/hero/poster-800.webp 800w, assets/hero/poster.webp 1280w" imagesizes="100vw" type="image/webp" fetchpriority="high" media="(max-width:1023px), (prefers-reduced-motion:reduce)">
-<link rel="preload" as="image" href="assets/hero/frames/f001.webp" type="image/webp" fetchpriority="high" media="(min-width:1024px) and (prefers-reduced-motion:no-preference)">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/redesign.css">
+<link rel="stylesheet" href="assets/css/komida.css">
 </head>
-<body>
-
-<nav class="top on-light">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="KOMIDA - Koperasi MIDA Kuala Lumpur Berhad">
-      <img class="logo-img" src="assets/img/komida-logo-3-300.webp" width="600" height="145" alt="KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
-    </a>
-    <div class="etabs" aria-label="Navigasi utama">
-      <a class="etab active" href="#top" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-home"/></svg>
-        <span class="etab-label">Utama</span>
-      </a>
-      <a class="etab" href="#tentang">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-about"/></svg>
-        <span class="etab-label">Mengenai Kami</span>
-      </a>
-      <a class="etab" href="#pinjaman">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-loan"/></svg>
-        <span class="etab-label">Pinjaman</span>
-      </a>
-      <a class="etab" href="#takaful">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-takaful"/></svg>
-        <span class="etab-label">Takaful</span>
-      </a>
-      <a class="etab" href="#sjc">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-sjc"/></svg>
-        <span class="etab-label">SJC</span>
-      </a>
-      <div class="etab-dd">
-        <a class="etab" href="#agm26" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-aktiviti"/></svg>
-          <span class="etab-label">Aktiviti</span>
-        </a>
-        <div class="etab-dd-menu" role="menu" aria-label="Aktiviti">
-          <a class="etab-dd-item" href="#agm26" role="menuitem">AGM Ke-26</a>
-          <a class="etab-dd-item" href="#bazar" role="menuitem">Bazar</a>
-          <button class="etab-dd-item" type="button" disabled aria-disabled="true">Projek <span class="soon">Akan Datang</span></button>
-        </div>
-      </div>
-      <a class="etab" href="#manfaat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-manfaat"/></svg>
-        <span class="etab-label">Manfaat</span>
-      </a>
-      <a class="etab" href="borang.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-borang"/></svg>
-        <span class="etab-label">Borang</span>
-      </a>
-      <span class="etab-sep" aria-hidden="true"></span>
-      <a class="etab" href="#faq">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-faq"/></svg>
-        <span class="etab-label">Soalan Lazim</span>
-      </a>
-    </div>
-    <a class="nav-cta" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-whatsapp"/></svg>Hubungi Kami</a>
-    <button class="nav-toggle" aria-label="Buka menu" aria-controls="mobile-drawer" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="nav-backdrop" aria-hidden="true"></div>
-<aside class="nav-drawer" id="mobile-drawer" aria-hidden="true" inert aria-label="Menu navigasi">
-  <div class="nav-drawer-head">
-    <img src="assets/img/komida-logo-3-300.webp" width="600" height="145" loading="lazy" alt="KOMIDA">
-    <button class="nav-drawer-close" aria-label="Tutup menu">&times;</button>
-  </div>
-  <nav class="nav-drawer-links" aria-label="Menu utama">
-    <a href="#top">Utama</a>
-    <a href="#tentang">Mengenai Kami</a>
-    <span class="nav-drawer-group">Perkhidmatan</span>
-    <a href="#pinjaman" class="nav-drawer-sub">Pinjaman</a>
-    <a href="#takaful" class="nav-drawer-sub">Insurans &amp; Takaful</a>
-    <a href="#sjc" class="nav-drawer-sub">Skim Jimat Cermat (SJC)</a>
-    <span class="nav-drawer-group">Aktiviti</span>
-    <a href="#agm26" class="nav-drawer-sub">AGM Ke-26</a>
-    <a href="#bazar" class="nav-drawer-sub">Bazar</a>
-    <span class="nav-drawer-sub" style="opacity:.45;cursor:default;pointer-events:none">Projek (akan datang)</span>
-    <a href="#manfaat">Manfaat</a>
-    <a href="borang.html">Borang</a>
-    <a href="#faq">Soalan Lazim</a>
+<body class="home">
+<a class="skip" href="#kandungan">Terus ke kandungan</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA, laman utama"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav" id="menu" aria-label="Menu utama">
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-anggota">Untuk anggota</button><p class="kump-t">Untuk anggota</p>
+      <ul id="m-anggota" class="fam w-pembiayaan"><li><a href="manfaat.html"><b>Manfaat</b><span>Tuntutan untuk anda dan keluarga</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#manfaat"/></svg></span></a></li><li><a href="takaful.html"><b>Takaful</b><span>Perlindungan diri, kereta dan rumah</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span></a></li><li><a href="sjc.html"><b>Simpanan</b><span>Skim Jimat Cermat (SJC)</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span></a></li><li><a href="pinjaman.html"><b>Pembiayaan</b><span>Kira bayaran dan semak syarat</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span></a></li></ul></div>
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-komuniti-menu">Komuniti</button><p class="kump-t">Komuniti</p>
+      <ul id="m-komuniti-menu" class="fam w-bazar"><li><a href="bazar.html"><b>Bazar</b><span>Bazar mingguan dan bermusim</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span></a></li><li><a href="berita.html"><b>Berita</b><span>Mesyuarat agung dan pengumuman</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span></a></li><li><a href="alp.html"><b>Lembaga Pengarah</b><span>Wakil yang dipilih anggota</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#orang"/></svg></span></a></li></ul></div>
+    <a class="tunggal" href="borang.html">Borang</a><a class="btn p" href="jadi-anggota.html">Jadi anggota</a>
   </nav>
-  <div class="nav-drawer-cta">
-    <a href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-whatsapp"/></svg>
-      Hubungi Kami
-    </a>
+</header>
+<main id="kandungan">
+<div class="hero" id="top">
+  <div class="gambar">
+  <picture>
+    <source media="(max-width:860px)" srcset="assets/img/komuniti/hari-lahir-tel-750.webp 750w, assets/img/komuniti/hari-lahir-tel-1080.webp 1080w" sizes="100vw" width="1080" height="927">
+    <img src="assets/img/komuniti/hari-lahir-2400.webp" srcset="assets/img/komuniti/hari-lahir-1440.webp 1440w, assets/img/komuniti/hari-lahir-2400.webp 2400w" sizes="(min-aspect-ratio:2/1) 100vw, 150vw" width="2400" height="1025" alt="Seorang anak berpakaian puteri ketawa bersama ibunya di hadapan kek hari jadi, disoraki keluarga dan rakan" fetchpriority="high">
+  </picture>
   </div>
-</aside>
+  <div>
+    <h1>Dari ahli, untuk ahli</h1>
+    <p>Sejak 1997, warga MIDA menjaga satu sama lain melalui KOMIDA: perlindungan, bantuan kebajikan, simpanan dan peluang untuk keluarga berkembang.</p>
+    <div class="acts"><a class="btn w" href="manfaat.html">Lihat manfaat anggota</a><a class="btn g" href="jadi-anggota.html">Jadi anggota</a></div>
+  </div>
+  <nav class="dok kaca" id="manfaat" aria-label="Pintasan"><ul><li><a href="#rancang"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#kira"/></svg></span>Kalkulator</a></li><li><a href="manfaat.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#manfaat"/></svg></span>Manfaat</a></li><li><a href="takaful.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span>Takaful</a></li><li><a href="sjc.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span>Simpanan</a></li><li><a href="pinjaman.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span>Pembiayaan</a></li><li><a href="bazar.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span>Bazar</a></li><li><a href="borang.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#borang"/></svg></span>Borang</a></li><li><a href="berita.html"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span>Berita</a></li></ul></nav>
+</div>
 
-<main>
-<article class="stack-wrap">
+<section class="sec tengah" id="rancang">
+  <h2>Rancang dahulu, baru buat keputusan</h2>
+  <p class="soft">Gerakkan angkanya dan lihat kesannya serta-merta. Tiada pendaftaran, dan tiada maklumat anda disimpan.</p>
+  <div class="tabs" role="tablist" aria-label="Pilih kalkulator">
+    <button type="button" role="tab" id="tab-simpanan" aria-controls="alat-simpanan" aria-selected="true"><span class="ik k w-simpanan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span>Simpanan</button>
+    <button type="button" role="tab" id="tab-takaful" aria-controls="alat-takaful" aria-selected="false" tabindex="-1"><span class="ik k w-takaful"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#kereta"/></svg></span>Takaful</button>
+    <button type="button" role="tab" id="tab-pembiayaan" aria-controls="alat-pembiayaan" aria-selected="false" tabindex="-1" data-sauh="pinjaman"><span class="ik k w-pembiayaan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span>Pembiayaan</button>
+  </div>
+</section>
+<div class="pentas" id="pinjaman">
+  <img class="limpah" src="assets/img/komuniti/tabung-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" data-tab="tab-simpanan"><img class="foto" src="assets/img/komuniti/tabung-1600.webp" srcset="assets/img/komuniti/tabung-800.webp 800w, assets/img/komuniti/tabung-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 46vw" width="1600" height="1067" alt="Anak memasukkan syiling ke dalam balang tabung sambil ditemani ibu dan bapa" style="object-position:40% 50%" loading="lazy" decoding="async" data-tab="tab-simpanan"><img class="limpah" src="assets/img/komuniti/keluarga-kereta-640.webp" width="1200" height="1501" alt="" loading="lazy" decoding="async" hidden data-tab="tab-takaful"><img class="foto" src="assets/img/komuniti/keluarga-kereta-1200.webp" srcset="assets/img/komuniti/keluarga-kereta-640.webp 640w, assets/img/komuniti/keluarga-kereta-1200.webp 1200w" sizes="(max-width:1240px) 100vw, 46vw" width="1200" height="1501" alt="Ibu, bapa dan anak lelaki bersama kereta mereka di hadapan rumah" style="object-position:40% 40%" loading="lazy" decoding="async" hidden data-tab="tab-takaful"><img class="limpah" src="assets/img/komuniti/dapur-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" hidden data-tab="tab-pembiayaan"><img class="foto" src="assets/img/komuniti/dapur-1600.webp" srcset="assets/img/komuniti/dapur-800.webp 800w, assets/img/komuniti/dapur-1600.webp 1600w" sizes="(max-width:1240px) 100vw, 46vw" width="1600" height="1067" alt="Pasangan memilih kemasan kabinet dapur bersama anak" style="object-position:60% 50%" loading="lazy" decoding="async" hidden data-tab="tab-pembiayaan">
+  <div class="alat kaca w-simpanan" id="alat-simpanan" role="tabpanel" aria-labelledby="tab-simpanan" data-alat="simpanan"><noscript><p>Kalkulator memerlukan JavaScript.</p></noscript></div>
+  <div class="alat kaca w-takaful" id="alat-takaful" role="tabpanel" aria-labelledby="tab-takaful" data-alat="takaful" hidden></div>
+  <div class="alat kaca w-pembiayaan" id="alat-pembiayaan" role="tabpanel" aria-labelledby="tab-pembiayaan" data-alat="pembiayaan" data-ke="pinjaman.html#semak-syarat" hidden></div>
+</div>
 
-  <!-- 1. HERO — songket threads weave together as you scroll (desktop scrub, static poster elsewhere) -->
-  <header id="top" class="stack-section sec-hero">
-   <div class="hero-sticky">
-    <div class="hero-media" aria-hidden="true">
-      <picture>
-        <source media="(min-width:1024px) and (prefers-reduced-motion:no-preference)" srcset="assets/hero/frames/f001.webp" width="1280" height="726">
-        <img src="assets/hero/poster.webp" srcset="assets/hero/poster-800.webp 800w, assets/hero/poster.webp 1280w" sizes="100vw" width="1280" height="726" alt="" fetchpriority="high" decoding="async">
-      </picture>
-      <canvas class="hero-canvas"></canvas>
-      <div class="hero-veil"></div>
-    </div>
-    <div class="wrap" style="display:flex;align-items:center;justify-content:center;min-height:100%">
-      <div class="hero-content">
-        <h1 class="hero-headline hero-headline-2l">
-          <span class="hero-line"><span class="hw" style="--i:0">Membina</span> <span class="hw" style="--i:1">kestabilan</span></span>
-          <span class="hero-line"><span class="hero-blue"><span class="hw" style="--i:2">kewangan</span></span> <span class="hw" style="--i:3">bersama</span> <span class="hw" style="--i:4">anda</span></span>
-        </h1>
-        <p class="hero-lede">KOMIDA menyediakan pembiayaan patuh syariah, simpanan berdisiplin, takaful dan manfaat kebajikan untuk warga MIDA — direka untuk bergerak seiring keperluan anggota dari hari pertama menyertai hingga persaraan.</p>
-        <div class="stats">
-          <div class="stat"><b>650+</b><span>Anggota aktif</span></div>
-          <div class="stat"><b>1997</b><span>Tahun ditubuhkan</span></div>
-          <div class="stat"><b>100%</b><span>Patuh syariah</span></div>
-          <div class="stat"><b class="stat-text" style="font-size:clamp(.74rem,1.15vw,.92rem);line-height:1.2">Suruhanjaya Koperasi Malaysia</b><span>Berdaftar &amp; diaudit</span></div>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-dark" href="borang.html#grp-keanggotaan">Jadi anggota</a>
-          <a class="btn btn-ghost" href="#manfaat">Lihat manfaat</a>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-cue"><span>Tatal untuk terokai</span><span class="chevron"></span></div>
-   </div>
-  </header>
+<section class="split" id="takaful">
+  <img src="assets/img/komuniti/datuk-1600.webp" srcset="assets/img/komuniti/datuk-800.webp 800w, assets/img/komuniti/datuk-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="1067" alt="Datuk mengajar cucu menunggang basikal di taman" loading="lazy" decoding="async">
+  <div>
+    <h2>Perlindungan yang kekal bersama anda</h2>
+    <p>Sentuh setiap peringkat hidup untuk melihat perlindungan yang masih ada.</p>
+    <div class="hayat w-takaful" role="group" aria-label="Rajah perlindungan sepanjang hidup">
+    <div class="pring"><button type="button" aria-pressed="true" data-teks="Semasa bekerja di MIDA, perlindungan majikan dan perlindungan persendirian berjalan serentak."><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#kerja"/></svg></span>Bekerja di MIDA</button><button type="button" aria-pressed="false" data-teks="Apabila anda bertukar kerja, perlindungan majikan tamat. Perlindungan persendirian anda diteruskan."><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#tukar"/></svg></span>Bertukar kerja</button><button type="button" aria-pressed="false" data-teks="Selepas bersara, perlindungan majikan sudah tiada. Perlindungan persendirian kekal bersama anda dan keluarga."><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sara"/></svg></span>Bersara</button></div>
+    <div class="baris"><p>Persendirian melalui KOMIDA <span>berterusan</span></p><div class="rel" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="baris"><p>Majikan <span>semasa bekerja sahaja</span></p><div class="rel" aria-hidden="true"><i></i><i class="tiada"></i><i class="tiada"></i></div></div>
+    <p class="hsl" aria-live="polite"></p>
+  </div>
+    <div class="acts"><a class="more" href="takaful.html">Lihat pilihan takaful</a></div>
+  </div>
+</section>
 
-  <!-- 2. TENTANG KAMI — blue -->
-  <section id="tentang" class="stack-section sec-blue" style="background:#f0f4fa">
-    <div class="grid-fade"></div>
-    <div class="wrap">
-      <div class="kicker reveal">Mengenai Kami</div>
-      <div class="split40 split40-rev reveal" style="align-items:end">
-        <div>
-          <h2 class="display" style="margin-bottom:0;max-width:none">Tiga dekad bersama MIDA</h2>
-          <p class="lede" style="margin-top:14px">KOMIDA didaftarkan di bawah Suruhanjaya Koperasi Malaysia (No. W-4-0280) dan diaudit oleh juruaudit luar bebas. Visi kami: menjadi koperasi pelaburan yang menjana kekayaan mampan dan kesejahteraan kewangan kepada anggota.</p>
-        </div>
-        <figure class="split40-img">
-          <img src="assets/img/photo-2-960.webp" srcset="assets/img/photo-2-480.webp 480w, assets/img/photo-2-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="829" loading="lazy" decoding="async" alt="Anggota KOMIDA">
-        </figure>
-      </div>
-      <div class="tl-dark tl-dark-wide">
-        <div class="tl-item reveal"><div class="yr">1995</div><div><h3>Idea Penubuhan</h3><p>Dicetuskan oleh Pasukan Bertindak Pembangunan Manusia (HRD) MIDA selepas Hari Kualiti 1995.</p></div></div>
-        <div class="tl-item reveal"><div class="yr">1997</div><div><h3>Pendaftaran Rasmi</h3><p>Koperasi MIDA Berhad didaftarkan pada 14 Jun 1997 di bawah Suruhanjaya Koperasi Malaysia (SKM).</p></div></div>
-        <div class="tl-item reveal"><div class="yr">2008</div><div><h3>Penjenamaan Semula</h3><p>Melalui persetujuan AGM, nama ditukar kepada Koperasi MIDA Kuala Lumpur Berhad — KOMIDA yang anda kenali hari ini.</p></div></div>
-      </div>
-      <div style="margin-top:32px;text-align:left">
-        <a class="btn btn-light" href="alp.html">Ahli Lembaga Pengarah &rarr;</a>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="keluarga">
+  <div class="head2"><h2>Membesar bersama keluarga anda</h2>
+  <p class="soft">Dari hari pertama persekolahan hingga hari mendaftar universiti, setiap langkah lebih ringan apabila disimpan sedikit demi sedikit.</p></div>
+  <div class="pair"><img src="assets/img/komuniti/ibu-1600.webp" srcset="assets/img/komuniti/ibu-800.webp 800w, assets/img/komuniti/ibu-1600.webp 1600w" sizes="(max-width:860px) 100vw, 58vw" width="1600" height="904" alt="Ibu pulang dari kerja disambut anak dan suami di depan rumah" loading="lazy" decoding="async"><img src="assets/img/komuniti/universiti-1600.webp" srcset="assets/img/komuniti/universiti-800.webp 800w, assets/img/komuniti/universiti-1600.webp 1600w" sizes="(max-width:860px) 100vw, 50vw" width="1600" height="1067" alt="Ibu bapa membantu anak lelaki mendaftar di universiti" loading="lazy" decoding="async"></div>
+  <ul class="three fam w-manfaat">
+    <li id="sjc"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span><div class="isi"><a class="more" href="sjc.html">Skim Jimat Cermat</a><span>Simpanan bulanan terus daripada gaji, pada kadar yang anda pilih.</span></div></li>
+    <li><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#kereta"/></svg></span><div class="isi"><a class="more" href="takaful.html#ansuran">Takaful secara ansuran</a><span>Bayar takaful kereta dan rumah melalui potongan gaji, sehingga 12 bulan.</span></div></li>
+    <li><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pelajar"/></svg></span><div class="isi"><a class="more" href="pinjaman.html#pelajaran">Pembiayaan pelajaran</a><span>Untuk yuran, peralatan dan asrama, bagi anda atau anak.</span></div></li>
+  </ul>
+</section>
 
-  <!-- 3. PINJAMAN — black/dark -->
-  <section id="pinjaman" class="stack-section sec-dark" >
-    <div class="grid-fade"></div>
-    <div class="wrap">
-      <div class="kicker reveal">Pinjaman</div>
-      <div class="head-split reveal">
-        <h2 class="display" style="margin-bottom:0;max-width:none">Pinjaman yang untungnya kembali kepada anda</h2>
-        <p class="lede" style="margin-top:0">Semua pembiayaan KOMIDA adalah patuh syariah dengan bayaran balik melalui potongan gaji — tiada tarikh terlepas, tiada yuran tersembunyi.</p>
-      </div>
+<section class="comm" id="komuniti">
+  <img src="assets/img/komuniti/pantri-1600.webp" srcset="assets/img/komuniti/pantri-800.webp 800w, assets/img/komuniti/pantri-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Empat rakan sekerja berbual sambil menikmati kuih di pantri pejabat" loading="lazy" decoding="async">
+  <div class="in fam w-bazar">
+    <h2>Lebih 650 anggota, satu komuniti</h2>
+    <div id="bazar"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span><h3>Bazar KOMIDA</h3><p>Ruang untuk anggota berniaga setiap minggu, serta pada musim Raya, Hari Batik dan kembali ke sekolah.</p><a class="more" href="bazar.html">Sertai bazar</a></div>
+    <div><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#undi"/></svg></span><h3>Suara setiap anggota</h3><p>Anggota memilih Lembaga Pengarah dan menentukan hala tuju koperasi dalam mesyuarat agung.</p><a class="more" href="alp.html">Kenali Lembaga Pengarah</a></div>
+    <div><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span><h3>Berita</h3><p>Pengumuman mesyuarat agung dan hebahan rasmi daripada KOMIDA.</p><a class="more" href="berita.html">Baca berita</a></div>
+  </div>
+</section>
 
-      <div class="loan-carousel reveal" data-carousel>
-        <div class="lc-track" data-track>
-          <div class="lc-card">
-            <h3 class="row-title">Pinjaman Pelajaran <span class="row-tag">Paling popular</span></h3>
-            <p class="lead">Melabur dalam pendidikan anak anda — atau diri anda sendiri.</p>
-            <ul>
-              <li>Jumlah sehingga RM3,000 dengan tempoh pinjaman selama 12 bulan</li>
-              <li>Yuran pengajian, peralatan &amp; asrama</li>
-              <li>Terbuka untuk anggota &amp; tanggungan</li>
-              <li>Kadar caj perkhidmatan 2% setahun</li>
-            </ul>
-          </div>
+<section class="mida" id="tentang">
+  <div class="tengah"><h2>Hampir tiga dekad bersama MIDA</h2>
+  <p class="soft">KOMIDA berdaftar dengan Suruhanjaya Koperasi Malaysia (W-4-0280) dan diaudit setiap tahun oleh juruaudit luar.</p></div>
+  <div class="gb"><img src="assets/img/komuniti/mida-tengah-1600.webp" srcset="assets/img/komuniti/mida-tengah-800.webp 800w, assets/img/komuniti/mida-tengah-1600.webp 1600w" sizes="92vw" width="1600" height="1067" alt="Bangunan MIDA Sentral di Kuala Lumpur Sentral" loading="lazy" decoding="async">
+  <ol class="tahun">
+    <li><b>1995</b><span>Idea penubuhan dicetuskan oleh Pasukan Bertindak Pembangunan Manusia MIDA selepas Hari Kualiti.</span></li>
+    <li><b>1997</b><span>Koperasi MIDA Berhad didaftarkan pada 14 Jun.</span></li>
+    <li><b>2008</b><span>Mesyuarat agung bersetuju menukar nama kepada Koperasi MIDA Kuala Lumpur Berhad.</span></li>
+    <li><b>2026</b><span>Mesyuarat Agung Tahunan Ke-26, dengan lebih 650 anggota.</span></li>
+  </ol></div>
+</section>
 
-          <div class="lc-card">
-            <h3 class="row-title">Pinjaman Berjamin <span class="row-tag">Dipercayai</span></h3>
-            <p class="lead">Dana lebih besar untuk keperluan utama — ubah suai rumah, perkahwinan, kecemasan keluarga.</p>
-            <ul>
-              <li>Jumlah sehingga RM20,000 tertakluk kelayakan</li>
-              <li>Kadar keuntungan 5.25% setahun</li>
-              <li>Tempoh bayaran balik tidak melebihi 84 bulan</li>
-              <li>Memerlukan penjamin anggota</li>
-            </ul>
-          </div>
+<section class="sertai" id="jadi-anggota">
+  <div>
+    <h2>Satu titik, seorang anggota</h2>
+    <p>Setiap titik ini mewakili seorang anggota KOMIDA. Titik biru di bawah menunggu anda.</p>
+    <p class="soft">Terbuka kepada kakitangan MIDA. Mulakan dengan satu borang.</p>
+    <div class="acts"><a class="btn p" href="jadi-anggota.html">Jadi anggota</a><a class="more" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu.">Tanya melalui WhatsApp</a></div>
+  </div>
+  <figure class="titik"><svg viewBox="0 0 520 520" role="img" aria-label="650 titik kelabu mewakili anggota, dan satu titik biru untuk anda"></svg><figcaption>Tempat anda</figcaption></figure>
+</section>
 
-          <div class="lc-card">
-            <h3 class="row-title">Pinjaman Segera <span class="row-tag">Kelulusan pantas</span></h3>
-            <p class="lead">Untuk keperluan mendesak yang tidak boleh menunggu hari gaji.</p>
-            <ul>
-              <li>Jumlah pinjaman sehingga RM5,000</li>
-              <li>Tempoh bayaran semula 36 bulan / 3 tahun</li>
-              <li>Dokumen minimum</li>
-              <li>Tiada penjamin untuk jumlah kecil</li>
-              <li>Caj perkhidmatan 4% setahun</li>
-            </ul>
-          </div>
-
-          <div class="lc-card">
-            <h3 class="row-title">Pinjaman Kecemasan <span class="row-tag">Bantuan segera</span></h3>
-            <p class="lead">Bantuan kewangan segera untuk anggota dalam situasi kecemasan.</p>
-            <ul>
-              <li>Jumlah sehingga RM500 dengan tempoh pinjaman selama 5 bulan</li>
-              <li>Bagi membantu ahli dalam situasi kecemasan — perlu disertakan bukti nyata seperti sijil kematian, sakit atau apa-apa bencana diri yang memerlukan sokongan kewangan segera</li>
-              <li>Tiada caj perkhidmatan</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="lc-controls">
-          <button class="lc-arrow" type="button" data-dir="-1" aria-label="Pinjaman sebelumnya">&lsaquo;</button>
-          <div class="lc-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
-          <button class="lc-arrow" type="button" data-dir="1" aria-label="Pinjaman seterusnya">&rsaquo;</button>
-        </div>
-      </div>
-
-      <div class="panel-cta reveal" style="margin-top:24px">
-        <a class="btn btn-light" href="pinjaman.html">Lebih Lanjut</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. TAKAFUL — white, image ~40% -->
-  <section id="takaful" class="stack-section sec-light">
-    <div class="wrap">
-      <div class="kicker reveal">Insurans &amp; Takaful</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Perlindungan yang kekal bersama anda</h2>
-      <div class="split40 reveal">
-        <figure class="split40-img">
-          <img src="assets/img/photo-1-960.webp" srcset="assets/img/photo-1-480.webp 480w, assets/img/photo-1-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="930" loading="lazy" decoding="async" alt="Anggota KOMIDA berbincang di meja">
-          <figcaption>Perlindungan untuk anda &amp; keluarga</figcaption>
-        </figure>
-        <div>
-          <p class="lede" style="margin-top:0">Perlindungan majikan tamat apabila anda bersara atau bertukar. Perlindungan persendirian melalui KOMIDA kekal bersama anda.</p>
-          <ul>
-            <li><strong>Takaful Kemalangan Diri &amp; Takaful Kebajikan Anggota</strong> — melengkapkan manfaat kebajikan sedia ada untuk anda dan keluarga.</li>
-            <li><strong>Skim berkelompok warga MIDA</strong> — kadar lebih kompetitif hasil kuasa beli kolektif anggota.</li>
-            <li><strong>Bayaran mudah</strong> — premium melalui kemudahan potongan ansuran KOMIDA.</li>
-          </ul>
-          <div class="panel-cta">
-            <a class="btn btn-dark" href="takaful.html">Lebih Lanjut</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. SJC — blue, image ~40% -->
-  <section id="sjc" class="stack-section sec-blue">
-    <div class="grid-fade"></div>
-    <div class="wrap">
-      <div class="kicker reveal">Skim Jimat Cermat (SJC)</div>
-      <div class="head-split reveal">
-        <h2 class="display" style="font-size:clamp(1.9rem,4vw,3rem);margin-bottom:0;max-width:none">Langkah kecil setiap bulan, manfaat besar kemudian hari</h2>
-        <p class="lede" style="margin-top:0;color:var(--ink2)">KOMIDA mewujudkan skim kredit sebagai satu kemudahan bagi para anggota mempraktikkan amalan jimat cermat. Sejumlah caruman dipotong terus daripada gaji bulanan dan disimpan ke dalam akaun simpanan anggota.</p>
-      </div>
-      <div class="split40 reveal">
-        <figure class="split40-img">
-          <img src="assets/img/sjc-3-960.webp" srcset="assets/img/sjc-3-480.webp 480w, assets/img/sjc-3-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1400" height="934" loading="lazy" decoding="async" alt="Skim Jimat Cermat KOMIDA">
-          <figcaption>Menabung secara automatik, setiap bulan</figcaption>
-        </figure>
-        <div style="color:var(--ink2)">
-          <ul style="list-style:none;margin-top:0">
-            <li style="padding:11px 0 11px 26px;position:relative;border-bottom:1px solid var(--line);font-size:.94rem"><span style="position:absolute;left:0;top:14px;width:.55em;height:.68em;background:var(--primary);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)"></span><strong>Potongan automatik</strong> — caruman ditolak terus daripada gaji setiap bulan, tanpa perlu diingati.</li>
-            <li style="padding:11px 0 11px 26px;position:relative;border-bottom:1px solid var(--line);font-size:.94rem"><span style="position:absolute;left:0;top:14px;width:.55em;height:.68em;background:var(--primary);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)"></span><strong>Simpanan berdisiplin</strong> — membina amalan jimat cermat secara konsisten dari semasa ke semasa.</li>
-            <li style="padding:11px 0 11px 26px;position:relative;border-bottom:none;font-size:.94rem"><span style="position:absolute;left:0;top:14px;width:.55em;height:.68em;background:var(--primary);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)"></span><strong>Jumlah fleksibel</strong> — anggota memilih kadar caruman bulanan mengikut kemampuan.</li>
-          </ul>
-          <div class="panel-cta">
-            <a class="btn btn-light" href="sjc.html">Lebih Lanjut</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5b. AGM KE-26: buang atau tukar selepas 30 Disember 2026 -->
-  <section id="agm26" class="stack-section sec-light">
-    <div class="wrap">
-      <div class="kicker reveal">Aktiviti KOMIDA</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Mesyuarat Agung Tahunan Ke-26</h2>
-      <div class="split40 reveal">
-        <figure class="split40-img">
-          <img src="agm26-dewan.webp" width="1360" height="2048" loading="lazy" decoding="async" alt="Rostrum berlogo KOMIDA di dewan mesyuarat" style="height:400px;object-position:50% 72%">
-          <figcaption>Rabu, 30 Disember 2026</figcaption>
-        </figure>
-        <div>
-          <p class="lede" style="margin-top:0">Jemputan kepada semua anggota KOMIDA. Daftar kehadiran anda, sama ada secara fizikal atau online.</p>
-          <ul>
-            <li><strong>Tarikh dan masa:</strong> Rabu, 30 Disember 2026, 3.00 – 4.30 petang</li>
-            <li><strong>Tempat:</strong> Dewan Perdana, Tingkat 10, MIDA Sentral</li>
-            <li><strong>Elaun kehadiran:</strong> untuk semua yang hadir, secara fizikal atau online</li>
-            <li><strong>Bonus: Elaun tambahan</strong> untuk kehadiran secara fizikal dan kekal sehingga acara tamat</li>
-            <li><strong>Cabutan Bertuah Khas:</strong> untuk yang hadir secara fizikal dan yang mendaftar online sebelum 30 Disember, 9.00 pagi</li>
-          </ul>
-          <div class="panel-cta">
-            <a class="btn btn-dark" href="agm26.html">Daftar Kehadiran</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5c. BAZAR — alt, image ~40% -->
-  <section id="bazar" class="stack-section sec-light">
-    <div class="wrap">
-      <div class="kicker reveal">Bazar KOMIDA</div>
-      <h2 class="display reveal" style="font-size:clamp(1.9rem,4vw,3rem)">Platform perniagaan anggota</h2>
-      <div class="split40 reveal">
-        <figure class="split40-img">
-          <img src="assets/img/bazar-2-960.webp" srcset="assets/img/bazar-2-480.webp 480w, assets/img/bazar-2-960.webp 960w" sizes="(max-width:880px) calc(100vw - 56px), 450px" width="1080" height="810" loading="lazy" decoding="async" alt="Bazar KOMIDA">
-          <figcaption>Bazar mingguan &amp; bazar bertema sepanjang tahun</figcaption>
-        </figure>
-        <div>
-          <p class="lede" style="margin-top:0">Platform keusahawanan untuk anggota berniaga, menjana pendapatan tambahan dan membina komuniti perniagaan sesama anggota koperasi — dari bazar mingguan hingga bazar bertema perayaan.</p>
-          <ul>
-            <li><strong>Bazar Mingguan</strong> — peluang berniaga konsisten setiap minggu dengan kos operasi minimum.</li>
-            <li><strong>Bazar Raya &amp; Hari Batik</strong> — ruang khusus sempena musim perayaan dan acara bertema.</li>
-            <li><strong>Bazar Kembali ke Sekolah</strong> — menjual keperluan persekolahan kepada keluarga anggota.</li>
-            <li><strong>Terbuka kepada semua anggota</strong> — tertakluk kepada syarat dan garis panduan koperasi.</li>
-          </ul>
-          <div class="panel-cta">
-            <a class="btn btn-dark" href="bazar.html">Lebih Lanjut</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. MANFAAT — light/mist -->
-  <section id="manfaat" class="stack-section sec-mist">
-    <div class="wrap">
-      <div class="kicker reveal">Manfaat Anggota</div>
-      <div class="head-split reveal">
-        <h2 class="display" style="margin-bottom:0;max-width:none">Hak anda sebagai anggota</h2>
-        <p class="lede" style="margin-top:0">Yuran bulanan anda bukan sekadar simpanan. Ia membuka enam manfaat kebajikan untuk anda dan keluarga.</p>
-      </div>
-      <div class="ben-grid reveal">
-        <div class="ben"><h3>Sumbangan Khairat Kematian</h3><p>Bagi kematian ibu, bapa, pasangan dan anak anggota.</p><span class="amt">sehingga RM1,000</span></div>
-        <div class="ben"><h3>Insentif Pelajar Cemerlang</h3><p>Pengiktirafan kecemerlangan akademik anak anggota.</p><span class="amt">sehingga RM200 / A</span></div>
-        <div class="ben"><h3>Insentif Sakit Kritikal</h3><p>Bantuan kewangan bagi anggota yang disahkan sakit kritikal.</p><span class="amt">sehingga RM2,000</span></div>
-        <div class="ben"><h3>Insentif Kemasukan Wad</h3><p>Sumbangan bagi anggota yang menerima rawatan di hospital.</p><span class="amt">RM100</span></div>
-        <div class="ben"><h3>Kemudahan Pembiayaan</h3><p>Akses kepada Pinjaman Pelajaran, Berjamin, Segera dan Kecemasan.</p></div>
-        <div class="ben"><h3>Potongan Ansuran Gaji</h3><p>Semua bayaran balik diurus automatik melalui potongan gaji bulanan.</p><span class="amt">Automatik</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ — black/dark -->
-  <section id="faq" class="stack-section sec-dark" >
-    <div class="grid-fade"></div>
-    <div class="wrap">
-      <div class="kicker">Soalan Lazim</div>
-      <h2 class="display">Anda tanya, kami jawab</h2>
-      <div class="faq-list reveal" style="border-top:1px solid var(--line)">
-        <details open style="border-bottom:1px solid var(--line)">
-          <summary style="color:var(--ink)">Apakah KOMIDA dan siapa yang layak menyertai?</summary>
-          <p style="color:var(--ink2)">KOMIDA ialah Koperasi MIDA Kuala Lumpur Berhad, ditubuhkan pada 1997 dan berdaftar dengan Suruhanjaya Koperasi Malaysia (W-4-0280). Keanggotaan terbuka kepada kakitangan MIDA; pesara MIDA kekal sebagai anggota.</p>
-        </details>
-        <details style="border-bottom:1px solid var(--line)">
-          <summary style="color:var(--ink)">Adakah wang saya selamat?</summary>
-          <p style="color:var(--ink2)">KOMIDA dikawal selia oleh SKM di bawah Akta Koperasi 1993, menggunakan perbankan patuh syariah (Bank Rakyat, Bank Islam, Maybank), sistem perakaunan berkomputer, dan diaudit setiap tahun oleh juruaudit luar (juruaudit bertauliah luaran) selaras dengan keperluan Akta Koperasi.</p>
-        </details>
-        <details style="border-bottom:1px solid var(--line)">
-          <summary style="color:var(--ink)">Bagaimana saya boleh memohon pinjaman?</summary>
-          <p style="color:var(--ink2)">Anggota boleh memilih antara Pinjaman Pelajaran, Berjamin, Segera atau Kecemasan mengikut keperluan, dan memuat turun borang permohonan berkaitan di bahagian Borang. Semua permohonan tertakluk kepada had kelayakan gaji bersih.</p>
-        </details>
-        <details style="border-bottom:1px solid var(--line)">
-          <summary style="color:var(--ink)">Apakah perlindungan Takaful yang ditawarkan?</summary>
-          <p style="color:var(--ink2)">KOMIDA menawarkan perlindungan Takaful Kemalangan Diri dan Takaful Kebajikan Anggota, direka untuk melengkapkan manfaat kebajikan sedia ada tanpa menggantikan keperluan insurans peribadi anggota.</p>
-        </details>
-        <details style="border-bottom:1px solid var(--line)">
-          <summary style="color:var(--ink)">Bagaimana saya mendapatkan borang KOMIDA?</summary>
-          <p style="color:var(--ink2)">Semua borang rasmi — keanggotaan, pinjaman, simpanan, takaful dan aktiviti — boleh dimuat turun terus di bahagian Borang pada laman ini, atau diperoleh di pejabat KOMIDA.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-</article>
+<section class="sec" id="faq">
+  <h2>Soalan lazim</h2>
+  <div class="faq">
+    <details><summary>Siapa yang layak menyertai KOMIDA?</summary><p>Keanggotaan terbuka kepada kakitangan MIDA. Pesara MIDA kekal sebagai anggota.</p></details>
+    <details><summary>Adakah wang saya selamat?</summary><p>KOMIDA dikawal selia oleh Suruhanjaya Koperasi Malaysia di bawah Akta Koperasi 1993, menggunakan perbankan patuh syariah (Bank Rakyat, Bank Islam dan Maybank), dan diaudit setiap tahun oleh juruaudit bertauliah luar.</p></details>
+    <details><summary>Bagaimana saya menuntut manfaat kebajikan?</summary><p>Isi satu borang sahaja, sertakan salinan dokumen sokongan dan akaun bank, kemudian serahkan ke pejabat KOMIDA. <a href="manfaat.html">Lihat dokumen bagi setiap manfaat</a>.</p></details>
+    <details><summary>Bagaimana saya memohon pembiayaan?</summary><p><a href="pinjaman.html">Kira bayaran bulanan dan semak syaratnya</a>, sediakan dokumen dalam senarai, kemudian serahkan borang bercetak ke pejabat KOMIDA. Semua permohonan tertakluk kepada kelayakan.</p></details>
+    <details><summary>Apakah perlindungan takaful yang ditawarkan?</summary><p>Takaful Kemalangan Diri dan Takaful Kebajikan Anggota, yang melengkapkan manfaat kebajikan sedia ada tanpa menggantikan keperluan insurans peribadi anda.</p></details>
+    <details><summary>Di mana saya boleh mendapatkan borang?</summary><p>Semua borang rasmi boleh <a href="borang.html">dimuat turun di sini</a> atau diambil di pejabat KOMIDA.</p></details>
+  </div>
+</section>
 </main>
-
+<section class="help" aria-labelledby="bantuan">
+  <div><h2 id="bantuan">Ada soalan? Tanya kami</h2><p>Pejabat KOMIDA di Tingkat 11, MIDA Sentral sedia membantu.</p></div>
+  <div class="acts" style="margin:0"><a class="btn p" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20ada%20soalan."><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sembang"/></svg>WhatsApp 019-379 8434</a><a class="more" href="tel:+60322632542">03-2263 2542</a></div>
+</section>
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img src="assets/img/komida-logo-3-300.webp" width="600" height="145" loading="lazy" alt="KOMIDA">
-        <p>Koperasi MIDA Kuala Lumpur Berhad (W-4-0280). Dari ahli, untuk ahli, demi kemajuan.</p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/komida.kl" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/koperasimidakl" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-instagram"/></svg></a>
-          <a href="https://www.tiktok.com/@komida" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><use href="assets/icons.svg#i-tiktok"/></svg></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h2>Alamat</h2>
-        <address>
-          MIDA Sentral,<br>
-          No. 5, Jalan Stesen Sentral 5,<br>
-          Kuala Lumpur Sentral,<br>
-          50470 Kuala Lumpur
-        </address>
-      </div>
-      <div class="footer-col">
-        <h2>Hubungi</h2>
-        <p>Tel: 03-2267 3633</p>
-        <p>Faks: 03-2274 5605</p>
-        <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Koperasi MIDA Kuala Lumpur Berhad (W-4-0280). Hak cipta terpelihara.</span>
-      <span><a href="borang.html">Borang</a> &middot; <a href="berita.html">Berita</a> &middot; <a href="alp.html">ALP</a></span>
-    </div>
-  </div>
+<div class="foot">
+  <div><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA" loading="lazy"><p>Dari ahli, untuk ahli, demi kemajuan.</p></div>
+  <nav aria-label="Perkhidmatan"><h2>Untuk anggota</h2><ul><li><a href="manfaat.html">Manfaat</a></li><li><a href="takaful.html">Takaful</a></li><li><a href="sjc.html">Simpanan</a></li><li><a href="pinjaman.html">Pembiayaan</a></li><li><a href="borang.html">Borang</a></li></ul></nav>
+  <nav aria-label="Tentang KOMIDA"><h2>Tentang KOMIDA</h2><ul><li><a href="#tentang">Sejarah kami</a></li><li><a href="alp.html">Lembaga Pengarah</a></li><li><a href="bazar.html">Bazar</a></li><li><a href="berita.html">Berita</a></li><li><a href="#faq">Soalan lazim</a></li></ul></nav>
+  <div><h2>Hubungi</h2><address>Tingkat 11, MIDA Sentral,<br>No. 5, Jalan Stesen Sentral 5,<br>Kuala Lumpur Sentral,<br>50470 Kuala Lumpur</address>
+  <ul><li><a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a></li><li><a href="https://www.facebook.com/komida.kl">Facebook</a></li><li><a href="https://www.instagram.com/koperasimidakl">Instagram</a></li><li><a href="https://www.tiktok.com/@komida">TikTok</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Koperasi MIDA Kuala Lumpur Berhad (W-4-0280)</span><span>Sebahagian gambar ialah ilustrasi dan tidak menunjukkan anggota sebenar.</span></div>
 </footer>
-
-<script>
-(function(){
-  var navEl=document.querySelector('nav.top');
-  /* Mobile drawer */
-  var toggle=document.querySelector('.nav-toggle');
-  var drawer=document.getElementById('mobile-drawer');
-  var backdrop=document.querySelector('.nav-backdrop');
-  var closeBtn=document.querySelector('.nav-drawer-close');
-  function setOpen(open){
-    drawer.classList.toggle('open',open);
-    backdrop.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',open?'true':'false');
-    drawer.setAttribute('aria-hidden',open?'false':'true');
-    drawer.inert=!open; /* closed drawer links must not take keyboard focus */
-    document.body.style.overflow=open?'hidden':'';
-    /* keyboard users: move focus into the drawer, and back to the toggle on close */
-    if(open)closeBtn.focus();
-    else if(drawer.contains(document.activeElement))toggle.focus();
-  }
-  toggle.addEventListener('click',function(){setOpen(!drawer.classList.contains('open'));});
-  backdrop.addEventListener('click',function(){setOpen(false);});
-  closeBtn.addEventListener('click',function(){setOpen(false);});
-  document.querySelectorAll('.nav-drawer-links a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-  /* keep Tab inside the open drawer (it covers the page) */
-  drawer.addEventListener('keydown',function(e){
-    if(e.key!=='Tab')return;
-    var f=drawer.querySelectorAll('a[href],button:not([disabled])');
-    var first=f[0],last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-  });
-
-  /* Etab navigation: plain <a href="#section"> links, so the browser does the
-     scrolling (smooth via CSS). This only keeps the highlighted tab in sync. */
-  var allEtabs=document.querySelectorAll('.etabs a.etab');
-  function setActiveEtab(href){
-    allEtabs.forEach(function(b){
-      var isMatch=b.getAttribute('href')===href;
-      b.classList.toggle('active',isMatch);
-      if(isMatch)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
-    });
-  }
-  /* Scroll-spy: keep active tab synced with section in view while scrolling */
-  var spySections=Array.prototype.slice.call(document.querySelectorAll('main .stack-section[id]'));
-
-  var spyMap={'top':'#top','tentang':'#tentang','pinjaman':'#pinjaman','takaful':'#takaful','sjc':'#sjc','agm26':'#agm26','bazar':'#agm26','manfaat':'#manfaat','faq':'#faq'};
-  function updateActiveFromScroll(){
-    var navHeight=navEl?navEl.offsetHeight:0;
-    var current=null;
-    spySections.forEach(function(sec){
-      var rect=sec.getBoundingClientRect();
-      if(rect.top<=navHeight+4 && rect.bottom>navHeight+4)current=sec.id;
-    });
-    if(current && spyMap[current])setActiveEtab(spyMap[current]);
-  }
-  window.addEventListener('scroll',updateActiveFromScroll,{passive:true});
-  updateActiveFromScroll();
-
-  /* Nav background swap on scroll (light vs dark sections) */
-  var darkSections=document.querySelectorAll('.sec-dark');
-  function updateNavTheme(){
-    var navHeight=navEl.offsetHeight;
-    var isDark=false;
-    darkSections.forEach(function(sec){
-      var rect=sec.getBoundingClientRect();
-      if(rect.top<=navHeight && rect.bottom>=navHeight)isDark=true;
-    });
-    navEl.classList.toggle('on-dark',isDark);
-    navEl.classList.toggle('on-light',!isDark);
-  }
-  window.addEventListener('scroll',updateNavTheme,{passive:true});
-  updateNavTheme();
-
-  /* Reveal-on-scroll */
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-    },{threshold:.1});
-    els.forEach(function(el){io.observe(el);});
-  }else{els.forEach(function(el){el.classList.add('in');});}
-
-  /* Stat counters: count up once on first view (skipped under reduced motion;
-     the final value is always the original text) */
-  var counters=document.querySelectorAll('.count');
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)counters=[];
-  function animateCounter(el){
-    var target=parseInt(el.getAttribute('data-target'),10)||0;
-    var from=parseInt(el.getAttribute('data-from'),10)||0;
-    var suffix=el.getAttribute('data-suffix')||'';
-    var dur=1200,start=null;
-    function step(ts){
-      if(!start)start=ts;
-      var progress=Math.min((ts-start)/dur,1);
-      var val=Math.floor(from+progress*(target-from));
-      el.textContent=val+suffix;
-      if(progress<1)requestAnimationFrame(step);
-      else el.textContent=target+suffix;
-    }
-    requestAnimationFrame(step);
-  }
-  if(counters.length){
-    if('IntersectionObserver' in window){
-      var cio=new IntersectionObserver(function(entries){
-        entries.forEach(function(en){if(en.isIntersecting){animateCounter(en.target);cio.unobserve(en.target);}});
-      },{threshold:.4});
-      counters.forEach(function(c){cio.observe(c);});
-    }else{
-      counters.forEach(function(c){c.textContent=(c.getAttribute('data-target')||'0')+(c.getAttribute('data-suffix')||'');});
-    }
-  }
-
-  /* Loan carousel (phones only; tablet/desktop shows a grid) */
-  var track=document.querySelector('[data-track]');
-  if(track){
-    var cards=track.querySelectorAll('.lc-card');
-    var dots=document.querySelectorAll('.lc-dots span');
-    function cardStep(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:track.clientWidth;}
-    document.querySelectorAll('.lc-arrow').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        track.scrollBy({left:cardStep()*parseInt(btn.getAttribute('data-dir'),10),behavior:'smooth'});
-      });
-    });
-    dots.forEach(function(d,i){
-      d.addEventListener('click',function(){track.scrollTo({left:cardStep()*i,behavior:'smooth'});});
-    });
-    track.addEventListener('scroll',function(){
-      var i=Math.round(track.scrollLeft/cardStep());
-      dots.forEach(function(d,j){d.classList.toggle('on',j===i);});
-    },{passive:true});
-  }
-})();
-</script>
-<script src="assets/js/redesign.js" defer></script>
-
+<script src="assets/js/komida.js" defer></script>
+<script src="assets/js/kira.js" defer></script>
+<script src="assets/js/pembiayaan-kira.js" defer></script>
+<script src="assets/js/rajah.js" defer></script>
+<script src="assets/js/alat.js" defer></script>
+<script src="assets/js/hidup.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T5LB98DCKP');
+  /* Load gtag.js only after the page has loaded, painted and gone idle, so
+     analytics never delays the first view. The queued commands above are
+     sent when it arrives. */
+  (function(){
+    var started = false;
+    function loadGtag(){
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP';
+      document.head.appendChild(s);
+    }
+    function whenIdle(){
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, {timeout: 3000});
+      else setTimeout(loadGtag, 1500);
+    }
+    function afterFirstPaint(cb){
+      if (!('PerformanceObserver' in window)) return cb();
+      try {
+        new PerformanceObserver(function(list, obs){ obs.disconnect(); cb(); })
+          .observe({type: 'paint', buffered: true});
+      } catch (e) { cb(); }
+    }
+    window.addEventListener('load', function(){ afterFirstPaint(whenIdle); });
+    setTimeout(loadGtag, 8000); /* safety net if paint timing is unavailable */
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manfaat kebajikan | KOMIDA</title>
+<meta name="description" content="Insentif pelajar cemerlang, khairat kematian, bantuan sakit kritikal dan kemasukan wad untuk anggota KOMIDA. Lihat jumlah, syarat dan cara menuntut.">
+<link rel="canonical" href="https://komida.com.my/manfaat.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KOMIDA">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:title" content="Manfaat kebajikan | KOMIDA">
+<meta property="og:description" content="Insentif pelajar cemerlang, khairat kematian, bantuan sakit kritikal dan kemasukan wad untuk anggota KOMIDA. Lihat jumlah, syarat dan cara menuntut.">
+<meta property="og:url" content="https://komida.com.my/manfaat.html">
+<meta property="og:image" content="https://komida.com.my/assets/img/og-komuniti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/komida.css">
+</head>
+<body>
+<a class="skip" href="#kandungan">Terus ke kandungan</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA, laman utama"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav" id="menu" aria-label="Menu utama">
+    <div class="kump"><button type="button" class="kump-b sini" aria-expanded="false" aria-controls="m-anggota">Untuk anggota</button><p class="kump-t">Untuk anggota</p>
+      <ul id="m-anggota" class="fam w-pembiayaan"><li><a href="manfaat.html" aria-current="page"><b>Manfaat</b><span>Tuntutan untuk anda dan keluarga</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#manfaat"/></svg></span></a></li><li><a href="takaful.html"><b>Takaful</b><span>Perlindungan diri, kereta dan rumah</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span></a></li><li><a href="sjc.html"><b>Simpanan</b><span>Skim Jimat Cermat (SJC)</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span></a></li><li><a href="pinjaman.html"><b>Pembiayaan</b><span>Kira bayaran dan semak syarat</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span></a></li></ul></div>
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-komuniti-menu">Komuniti</button><p class="kump-t">Komuniti</p>
+      <ul id="m-komuniti-menu" class="fam w-bazar"><li><a href="bazar.html"><b>Bazar</b><span>Bazar mingguan dan bermusim</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span></a></li><li><a href="berita.html"><b>Berita</b><span>Mesyuarat agung dan pengumuman</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span></a></li><li><a href="alp.html"><b>Lembaga Pengarah</b><span>Wakil yang dipilih anggota</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#orang"/></svg></span></a></li></ul></div>
+    <a class="tunggal" href="borang.html">Borang</a><a class="btn p" href="jadi-anggota.html">Jadi anggota</a>
+  </nav>
+</header>
+<nav class="jejak" aria-label="Anda di sini"><ol><li><a href="index.html">Laman utama</a></li><li>Untuk anggota</li><li aria-current="page">Manfaat</li></ol></nav>
+<main id="kandungan">
+<div class="ph wide">
+  <div><h1>Ada untuk anda, pada hari gembira dan hari sukar</h1>
+  <p>Sebagai anggota, yuran bulanan anda membuka empat manfaat kebajikan untuk anda dan keluarga.</p></div>
+  <img src="assets/img/komuniti/ziarah-1600.webp" srcset="assets/img/komuniti/ziarah-800.webp 800w, assets/img/komuniti/ziarah-1600.webp 1600w" sizes="92vw" width="1600" height="1067" alt="Dua rakan sekerja menziarahi rakan yang sedang pulih di rumah, membawa buah-buahan" fetchpriority="high">
+</div>
+<section class="sec">
+  <h2>Apa yang berlaku?</h2>
+  <p class="soft">Pilih situasi anda untuk melihat jumlah dan dokumen yang perlu disediakan.</p>
+  <div class="pilih">
+    <div class="sisi fam w-manfaat" role="tablist" aria-label="Situasi" aria-orientation="vertical"><button type="button" role="tab" id="tb-pelajar" aria-controls="pelajar" aria-selected="true" data-sauh="pelajar"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pelajar"/></svg></span>Anak cemerlang</button><button type="button" role="tab" id="tb-wad" aria-controls="wad" aria-selected="false" data-sauh="wad"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#wad"/></svg></span>Masuk wad</button><button type="button" role="tab" id="tb-kritikal" aria-controls="kritikal" aria-selected="false" data-sauh="kritikal"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#barah"/></svg></span>Sakit kritikal</button><button type="button" role="tab" id="tb-khairat" aria-controls="khairat" aria-selected="false" data-sauh="khairat"><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#khairat"/></svg></span>Kematian</button></div>
+    <div>
+      <div class="kad w-manfaat" id="pelajar" role="tabpanel" aria-labelledby="tb-pelajar"><h3>Insentif Pelajar Cemerlang</h3><p>Untuk anak anggota yang memperoleh sekurang-kurangnya 6A dalam SPM, atau gred A dan B dalam STPM.</p>
+        <div style="margin-top:24px"><span class="per">sehingga</span><b class="fig">RM200</b><span class="per">bagi setiap A</span></div>
+        <div class="sedia"><b>Sediakan tiga perkara</b><ul class="docs" style="margin-top:12px"><li><label><input type="checkbox"><span>Borang Tabung Kebajikan yang lengkap</span></label></li><li><label><input type="checkbox"><span>Salinan sijil peperiksaan anak</span></label></li><li><label><input type="checkbox"><span>Salinan akaun bank anda</span></label></li></ul></div></div>
+      <div class="kad w-manfaat" id="wad" role="tabpanel" aria-labelledby="tb-wad"><h3>Kemasukan Wad</h3><p>Untuk anggota KOMIDA sahaja, apabila menerima rawatan di hospital.</p>
+        <div style="margin-top:24px"><span class="per"></span><b class="fig">RM100</b><span class="per">sumbangan</span></div>
+        <div class="sedia"><b>Sediakan tiga perkara</b><ul class="docs" style="margin-top:12px"><li><label><input type="checkbox"><span>Borang Tabung Kebajikan yang lengkap</span></label></li><li><label><input type="checkbox"><span>Salinan dokumen kemasukan wad</span></label></li><li><label><input type="checkbox"><span>Salinan akaun bank anda</span></label></li></ul></div></div>
+      <div class="kad w-manfaat" id="kritikal" role="tabpanel" aria-labelledby="tb-kritikal"><h3>Bantuan Sakit Kritikal</h3><p>Untuk anggota yang disahkan menghidap barah.</p>
+        <div style="margin-top:24px"><span class="per">sehingga</span><b class="fig">RM2,000</b><span class="per">bantuan</span></div>
+        <div class="sedia"><b>Sediakan tiga perkara</b><ul class="docs" style="margin-top:12px"><li><label><input type="checkbox"><span>Borang Tabung Kebajikan yang lengkap</span></label></li><li><label><input type="checkbox"><span>Laporan doktor</span></label></li><li><label><input type="checkbox"><span>Salinan akaun bank anda</span></label></li></ul></div></div>
+      <div class="kad w-manfaat" id="khairat" role="tabpanel" aria-labelledby="tb-khairat"><h3>Khairat Kematian</h3><p>Bagi kematian anggota, suami atau isteri, ibu, bapa, atau anak.</p>
+        <div style="margin-top:24px"><span class="per">sehingga</span><b class="fig">RM1,000</b><span class="per">khairat</span></div>
+        <div class="sedia"><b>Sediakan tiga perkara</b><ul class="docs" style="margin-top:12px"><li><label><input type="checkbox"><span>Borang Tabung Kebajikan yang lengkap</span></label></li><li><label><input type="checkbox"><span>Salinan sijil kematian</span></label></li><li><label><input type="checkbox"><span>Salinan akaun bank anda</span></label></li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="split flip" id="tuntut">
+  <img src="assets/img/komuniti/keputusan-1600.webp" srcset="assets/img/komuniti/keputusan-800.webp 800w, assets/img/komuniti/keputusan-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="1067" alt="Pelajar memeluk bapanya selepas menerima keputusan peperiksaan, disaksikan ibu yang gembira" loading="lazy" decoding="async">
+  <div>
+    <h2>Satu borang untuk semua tuntutan</h2>
+    <ol class="alir tegak fam w-pembiayaan"><li><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#borang"/></svg></span><b>Isi</b><span>Borang Tabung Kebajikan.</span></li><li><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#senarai"/></svg></span><b>Sertakan</b><span>Dokumen bagi manfaat yang dituntut, serta salinan akaun bank anda.</span></li><li><span class="ik"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#lokasi"/></svg></span><b>Serahkan</b><span>Pejabat KOMIDA, Tingkat 11, MIDA Sentral.</span></li></ol>
+    <div class="acts"><a class="btn p" href="borang-tabung-kebajikan.pdf"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun borang</a></div>
+  </div>
+</section>
+</main>
+<section class="help" aria-labelledby="bantuan">
+  <div><h2 id="bantuan">Ada soalan? Tanya kami</h2><p>Pejabat KOMIDA di Tingkat 11, MIDA Sentral sedia membantu.</p></div>
+  <div class="acts" style="margin:0"><a class="btn p" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20ada%20soalan."><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sembang"/></svg>WhatsApp 019-379 8434</a><a class="more" href="tel:+60322632542">03-2263 2542</a></div>
+</section>
+<footer>
+<div class="foot">
+  <div><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA" loading="lazy"><p>Dari ahli, untuk ahli, demi kemajuan.</p></div>
+  <nav aria-label="Perkhidmatan"><h2>Untuk anggota</h2><ul><li><a href="manfaat.html">Manfaat</a></li><li><a href="takaful.html">Takaful</a></li><li><a href="sjc.html">Simpanan</a></li><li><a href="pinjaman.html">Pembiayaan</a></li><li><a href="borang.html">Borang</a></li></ul></nav>
+  <nav aria-label="Tentang KOMIDA"><h2>Tentang KOMIDA</h2><ul><li><a href="index.html#tentang">Sejarah kami</a></li><li><a href="alp.html">Lembaga Pengarah</a></li><li><a href="bazar.html">Bazar</a></li><li><a href="berita.html">Berita</a></li><li><a href="index.html#faq">Soalan lazim</a></li></ul></nav>
+  <div><h2>Hubungi</h2><address>Tingkat 11, MIDA Sentral,<br>No. 5, Jalan Stesen Sentral 5,<br>Kuala Lumpur Sentral,<br>50470 Kuala Lumpur</address>
+  <ul><li><a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a></li><li><a href="https://www.facebook.com/komida.kl">Facebook</a></li><li><a href="https://www.instagram.com/koperasimidakl">Instagram</a></li><li><a href="https://www.tiktok.com/@komida">TikTok</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Koperasi MIDA Kuala Lumpur Berhad (W-4-0280)</span><span>Sebahagian gambar ialah ilustrasi dan tidak menunjukkan anggota sebenar.</span></div>
+</footer>
+<script src="assets/js/komida.js" defer></script>
+<script src="assets/js/rajah.js" defer></script>
+</body>
+</html>

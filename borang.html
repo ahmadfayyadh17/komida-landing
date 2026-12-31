@@ -4,445 +4,117 @@
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-T5LB98DCKP');
+  /* Load gtag.js only after the page has loaded, painted and gone idle, so
+     analytics never delays the first view. The queued commands above are
+     sent when it arrives. */
+  (function(){
+    var started = false;
+    function loadGtag(){
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP';
+      document.head.appendChild(s);
+    }
+    function whenIdle(){
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, {timeout: 3000});
+      else setTimeout(loadGtag, 1500);
+    }
+    function afterFirstPaint(cb){
+      if (!('PerformanceObserver' in window)) return cb();
+      try {
+        new PerformanceObserver(function(list, obs){ obs.disconnect(); cb(); })
+          .observe({type: 'paint', buffered: true});
+      } catch (e) { cb(); }
+    }
+    window.addEventListener('load', function(){ afterFirstPaint(whenIdle); });
+    setTimeout(loadGtag, 8000); /* safety net if paint timing is unavailable */
+  })();
 </script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Borang KOMIDA — Koperasi MIDA Kuala Lumpur Berhad</title>
-<meta name="description" content="Senarai borang rasmi KOMIDA — muat turun borang keanggotaan, pinjaman, takaful dan lain-lain.">
+<title>Borang | KOMIDA</title>
+<meta name="description" content="Muat turun borang rasmi KOMIDA: keanggotaan, tuntutan kebajikan, takaful, simpanan, saham dan pembiayaan.">
 <link rel="canonical" href="https://komida.com.my/borang.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KOMIDA">
 <meta property="og:locale" content="ms_MY">
-<meta property="og:title" content="Borang KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
-<meta property="og:description" content="Senarai borang rasmi KOMIDA — muat turun borang keanggotaan, pinjaman, takaful dan lain-lain.">
+<meta property="og:title" content="Borang | KOMIDA">
+<meta property="og:description" content="Muat turun borang rasmi KOMIDA: keanggotaan, tuntutan kebajikan, takaful, simpanan, saham dan pembiayaan.">
 <meta property="og:url" content="https://komida.com.my/borang.html">
-<meta property="og:image" content="https://komida.com.my/og-image.jpg">
+<meta property="og:image" content="https://komida.com.my/assets/img/og-komuniti.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#eef1f7; --bg-alt:#e2e8f3; --paper:#ffffff; --ink:#13203a; --ink2:#34405a;
-    --primary:#1e3a8a; --primary-soft:#dbeafe; --accent:#3b82f6; --signal:#dc2626;
-    --line:#cdd5e4; --muted:#5f6b82;
-    --disp:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;min-height:100vh}
-  img{max-width:100%;height:auto;display:block}
-  a{color:inherit}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
-  h1,h2,h3{font-family:var(--disp);line-height:1.06;letter-spacing:-.02em}
-  .kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;color:var(--ink2);margin-bottom:18px;display:flex;align-items:center;gap:10px}
-  .kicker::before{content:"(";color:var(--muted)}
-  .kicker::after{content:")";color:var(--muted)}
-  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.6,.2,1)}
-  .js .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
-
-  nav.top{position:sticky;top:0;left:0;right:0;z-index:100;background:transparent;border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease}
-  nav.top.on-light{background:rgba(238,241,247,.4);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(205,213,228,.5)}
-  nav.top.on-dark{background:rgba(11,18,32,.35);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.08)}
-  nav.top .wrap{max-width:1200px}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
-  .brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
-  .logo-img{display:block;height:34px;width:auto;transition:filter .3s ease}
-  nav.top.on-dark .logo-img{filter:brightness(0) invert(1)}
-
-  .etabs{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px;backdrop-filter:blur(6px);transition:background .3s ease,border-color .3s ease}
-  .etab{text-decoration:none;display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink2);
-    padding:9px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;transition:background .25s cubic-bezier(.2,.7,.2,1),color .2s ease,padding .25s cubic-bezier(.2,.7,.2,1)}
-  .etab svg{width:17px;height:17px;flex:0 0 auto}
-  .etabs .etab svg{display:none} /* labels instead of icons: icon-only tabs were unclear */
-  .etab .etab-label{display:inline-block}
-  .etab:hover{color:var(--ink);background:rgba(19,32,58,.08)}
-  .etab.active{background:var(--ink);color:#fff}
-  
-  .etab-sep{width:1px;height:22px;background:var(--line);margin:0 4px;flex:0 0 auto}
-
-  .etab-dd{position:relative}
-  .etab-dd-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:200px;
-    background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(16,20,24,.16);padding:8px;
-    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
-  .etab-dd:hover .etab-dd-menu,.etab-dd:focus-within .etab-dd-menu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  .etab-dd-item{text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:10px;border:0;background:none;
-    font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink2);text-align:left;cursor:pointer;white-space:nowrap}
-  .etab-dd-item:hover{background:rgba(19,32,58,.08);color:var(--ink)}
-  .etab-dd-item[disabled]{color:var(--muted);cursor:default;opacity:.6}
-  .etab-dd-item[disabled]:hover{background:none}
-  .etab-dd-item .soon{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg-alt);padding:3px 8px;border-radius:999px}
-  nav.top.on-dark .etabs{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
-  nav.top.on-dark .etab{color:rgba(255,255,255,.78)}
-  nav.top.on-dark .etab:hover{color:#fff;background:rgba(255,255,255,.12)}
-  nav.top.on-dark .etab.active{background:#fff;color:var(--ink)}
-  nav.top.on-dark .etab-sep{background:rgba(255,255,255,.25)}
-  nav.top.on-dark .nav-toggle span{background:#fff}
-
-  .nav-cta{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-family:var(--disp);font-size:.86rem;font-weight:700;padding:11px 20px;border-radius:999px;transition:background .15s ease}
-  .nav-cta:hover{background:#1ebe5d}
-  .nav-cta svg{width:16px;height:16px;flex:0 0 auto}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;margin-right:-8px}
-  .nav-toggle span{display:block;width:24px;height:2.5px;background:var(--ink);border-radius:2px;margin:5px 0;transition:transform .25s ease,opacity .2s ease}
-  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  .nav-backdrop{position:fixed;inset:0;background:rgba(16,20,24,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:160}
-  .nav-backdrop.open{opacity:1;pointer-events:auto}
-  .nav-drawer{position:fixed;top:0;right:0;bottom:0;width:min(82vw,340px);background:var(--bg);z-index:170;
-    transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(16,20,24,.14)}
-  .nav-drawer.open{transform:translateX(0)}
-  .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-  .nav-drawer-head img{height:36px;width:auto}
-  .nav-drawer-close{background:none;border:0;cursor:pointer;padding:8px;color:var(--ink);font-size:24px;line-height:1;border-radius:8px}
-  .nav-drawer-close:hover{background:#dde4f1}
-  .nav-drawer-links{display:flex;flex-direction:column;padding:14px 0;flex:1}
-  .nav-drawer-links a,.nav-drawer-links .nav-drawer-sub{padding:14px 24px;font-family:var(--disp);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;border-left:3px solid transparent;transition:background .15s ease,border-color .15s ease,color .15s ease}
-  .nav-drawer-links a:hover{background:#dde4f1;border-left-color:var(--signal);color:var(--primary)}
-  .nav-drawer-group{padding:16px 24px 4px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .nav-drawer-links .nav-drawer-sub{padding-left:38px;font-size:.98rem;font-weight:600}
-  .nav-drawer-cta{padding:18px 22px;border-top:1px solid var(--line)}
-  .nav-drawer-cta a{display:flex;align-items:center;justify-content:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:999px;font-size:.94rem}
-  .nav-drawer-cta a:hover{background:#1ebe5d}
-  .nav-drawer-cta svg{width:18px;height:18px}
-  @media(max-width:1140px){.etabs{display:none}.nav-cta{display:none}.nav-toggle{display:block}}
-  @media(min-width:1141px){.nav-drawer,.nav-backdrop{display:none}}
-
-  .page-head{padding:72px 0 56px;border-bottom:1px solid var(--ink)}
-  .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.8rem;margin-bottom:24px}
-  .back:hover{color:var(--ink)}
-  .page-head h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
-  .page-head h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
-  .page-head p{max-width:60ch;margin-top:22px;color:var(--ink2);font-size:1.04rem}
-
-  .form-group-title{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin:46px 0 6px;font-weight:600;scroll-margin-top:100px}
-
-  .jump-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-  .jump-chip{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none;transition:background .15s ease,color .15s ease,border-color .15s ease}
-  .jump-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .jump-chip b{color:var(--signal);font-weight:700;margin-left:2px}
-  .jump-chip:hover b{color:#fbb}
-
-  main{padding:48px 0 100px}
-  .form-list{border-top:1px solid var(--ink)}
-  .form-row{display:grid;grid-template-columns:90px 1fr auto;gap:26px;align-items:center;padding:32px 4px;border-bottom:1px solid var(--ink);transition:padding .25s ease,background .25s ease}
-  .form-row:hover{padding-left:18px;background:rgba(255,255,255,.6)}
-  .form-row.coming{opacity:.45}
-  .form-row.coming:hover{padding-left:4px;background:none}
-  @media(max-width:680px){.form-row{grid-template-columns:1fr;gap:12px}}
-  .form-num{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
-  .form-name{font-family:var(--disp);font-weight:800;font-size:clamp(1.2rem,2.8vw,1.7rem);letter-spacing:-.015em}
-  .form-desc{font-size:.9rem;color:var(--muted);margin-top:6px;max-width:60ch}
-  .form-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-family:var(--mono);font-size:.78rem;font-weight:600;padding:12px 22px;border-radius:999px;transition:background .15s ease;white-space:nowrap}
-  .form-cta:hover{background:var(--primary)}
-  .form-cta svg{width:16px;height:16px}
-  .form-row.coming .form-cta{background:transparent;border:1.5px solid var(--line);color:var(--muted);cursor:not-allowed;pointer-events:none}
-  .help-note{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-top:30px}
-  .help-note a{color:var(--primary);font-weight:600}
-
-  footer{background:var(--ink);color:#aab3bd;padding:48px 0;text-align:center;font-family:var(--mono);font-size:.78rem}
-  footer a{color:#93c5fd;text-decoration:none}
-  footer a:hover{color:#fff}
-  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-</style>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/komida.css">
 </head>
 <body>
-
-<nav class="top on-light">
-  <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="KOMIDA - Koperasi MIDA Kuala Lumpur Berhad">
-      <img class="logo-img" src="komida-logo-3.png" width="600" height="145" alt="KOMIDA — Koperasi MIDA Kuala Lumpur Berhad">
-    </a>
-    <div class="etabs" aria-label="Navigasi utama">
-      <a class="etab" href="index.html#top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
-        <span class="etab-label">Utama</span>
-      </a>
-      <a class="etab" href="index.html#tentang">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span class="etab-label">Mengenai Kami</span>
-      </a>
-      <a class="etab" href="pinjaman.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 14h4"/></svg>
-        <span class="etab-label">Pinjaman</span>
-      </a>
-      <a class="etab" href="takaful.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3Z"/></svg>
-        <span class="etab-label">Takaful</span>
-      </a>
-      <a class="etab" href="sjc.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l9-4 9 4M8 12v4M12 12v4M16 12v4"/></svg>
-        <span class="etab-label">SJC</span>
-      </a>
-      <div class="etab-dd">
-        <a class="etab" href="bazar.html" aria-haspopup="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 10.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 9Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
-          <span class="etab-label">Aktiviti</span>
-        </a>
-        <div class="etab-dd-menu" role="menu" aria-label="Aktiviti">
-          <a class="etab-dd-item" href="index.html#agm26" role="menuitem">AGM Ke-26</a>
-          <a class="etab-dd-item" href="bazar.html" role="menuitem">Bazar</a>
-          <button class="etab-dd-item" type="button" disabled aria-disabled="true">Projek <span class="soon">Akan Datang</span></button>
-        </div>
-      </div>
-      <a class="etab" href="index.html#manfaat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
-        <span class="etab-label">Manfaat</span>
-      </a>
-      <a class="etab active" href="borang.html" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-        <span class="etab-label">Borang</span>
-      </a>
-      <span class="etab-sep" aria-hidden="true"></span>
-      <a class="etab" href="index.html#faq">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 1 1 3.6 2.4c-.9.5-1.1.9-1.1 1.9M12 17h.01"/></svg>
-        <span class="etab-label">Soalan Lazim</span>
-      </a>
-    </div>
-    <a class="nav-cta" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Hubungi Kami</a>
-    <button class="nav-toggle" aria-label="Buka menu" aria-controls="mobile-drawer" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="nav-backdrop" aria-hidden="true"></div>
-<aside class="nav-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Menu navigasi">
-  <div class="nav-drawer-head">
-    <img src="komida-logo-3.png" width="600" height="145" loading="lazy" alt="KOMIDA">
-    <button class="nav-drawer-close" aria-label="Tutup menu">&times;</button>
-  </div>
-  <nav class="nav-drawer-links" aria-label="Menu utama">
-    <a href="index.html#top">Utama</a>
-    <a href="index.html#tentang">Mengenai Kami</a>
-    <span class="nav-drawer-group">Perkhidmatan</span>
-    <a href="pinjaman.html" class="nav-drawer-sub">Pinjaman</a>
-    <a href="takaful.html" class="nav-drawer-sub">Insurans &amp; Takaful</a>
-    <a href="sjc.html" class="nav-drawer-sub">Skim Jimat Cermat (SJC)</a>
-    <span class="nav-drawer-group">Aktiviti</span>
-    <a href="index.html#agm26" class="nav-drawer-sub">AGM Ke-26</a>
-    <a href="bazar.html" class="nav-drawer-sub">Bazar</a>
-    <span class="nav-drawer-sub" style="opacity:.45;cursor:default;pointer-events:none">Projek (akan datang)</span>
-    <a href="index.html#manfaat">Manfaat</a>
-    <a href="borang.html" class="active">Borang</a>
-    <a href="index.html#faq">Soalan Lazim</a>
+<a class="skip" href="#kandungan">Terus ke kandungan</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA, laman utama"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav" id="menu" aria-label="Menu utama">
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-anggota">Untuk anggota</button><p class="kump-t">Untuk anggota</p>
+      <ul id="m-anggota" class="fam w-pembiayaan"><li><a href="manfaat.html"><b>Manfaat</b><span>Tuntutan untuk anda dan keluarga</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#manfaat"/></svg></span></a></li><li><a href="takaful.html"><b>Takaful</b><span>Perlindungan diri, kereta dan rumah</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span></a></li><li><a href="sjc.html"><b>Simpanan</b><span>Skim Jimat Cermat (SJC)</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span></a></li><li><a href="pinjaman.html"><b>Pembiayaan</b><span>Kira bayaran dan semak syarat</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span></a></li></ul></div>
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-komuniti-menu">Komuniti</button><p class="kump-t">Komuniti</p>
+      <ul id="m-komuniti-menu" class="fam w-bazar"><li><a href="bazar.html"><b>Bazar</b><span>Bazar mingguan dan bermusim</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span></a></li><li><a href="berita.html"><b>Berita</b><span>Mesyuarat agung dan pengumuman</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span></a></li><li><a href="alp.html"><b>Lembaga Pengarah</b><span>Wakil yang dipilih anggota</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#orang"/></svg></span></a></li></ul></div>
+    <a class="tunggal" href="borang.html" aria-current="page">Borang</a><a class="btn p" href="jadi-anggota.html">Jadi anggota</a>
   </nav>
-  <div class="nav-drawer-cta">
-    <a href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20berminat%20untuk%20menjadi%20anggota%20baharu." target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-      Hubungi Kami
-    </a>
-  </div>
-</aside>
-
-<header class="page-head">
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; Kembali ke Laman Utama</a>
-    <div class="kicker">Muat Turun Borang</div>
-    <h1>Borang <span class="outline">Rasmi</span></h1>
-    <p>Senarai borang rasmi KOMIDA untuk keanggotaan, pembiayaan, simpanan, takaful dan kebajikan. Klik butang muat turun untuk menyimpan salinan PDF.</p>
-    <nav class="jump-strip" aria-label="Lompat ke kategori borang">
-      <a class="jump-chip" href="#grp-keanggotaan">Keanggotaan <b>1</b></a>
-      <a class="jump-chip" href="#grp-pembiayaan">Pembiayaan <b>3</b></a>
-      <a class="jump-chip" href="#grp-simpanan">Simpanan &amp; Saham <b>3</b></a>
-      <a class="jump-chip" href="#grp-takaful">Takaful &amp; Kebajikan <b>2</b></a>
-      <a class="jump-chip" href="#grp-aktiviti">Aktiviti Koperasi <b>1</b></a>
-    </nav>
-  </div>
 </header>
-
-<main>
-  <div class="wrap">
-    <p class="form-group-title" id="grp-keanggotaan">Keanggotaan</p>
-    <div class="form-list">
-      <div class="form-row reveal">
-        <span class="form-num">/ 01</span>
-        <div>
-          <div class="form-name">Borang Keanggotaan KOMIDA</div>
-          <p class="form-desc">Permohonan menjadi anggota baharu KOMIDA. Untuk kakitangan MIDA dalam perkhidmatan.</p>
-        </div>
-        <a class="form-cta" href="borang-keanggotaan-komida.pdf" download aria-label="Muat turun Borang Keanggotaan KOMIDA">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <p class="form-group-title" id="grp-pembiayaan">Pembiayaan</p>
-    <div class="form-list">
-      <div class="form-row reveal">
-        <span class="form-num">/ 02</span>
-        <div>
-          <div class="form-name">Borang Pinjaman Pelajaran</div>
-          <p class="form-desc">Pembiayaan pendidikan untuk anggota &amp; tanggungan — sehingga RM3,000, tempoh 12 bulan.</p>
-        </div>
-        <a class="form-cta" href="borang-pinjaman-pelajaran.pdf" download aria-label="Muat turun Borang Pinjaman Pelajaran">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 03</span>
-        <div>
-          <div class="form-name">Borang Pinjaman Berjamin</div>
-          <p class="form-desc">Pembiayaan berjamin — dana lebih besar untuk keperluan utama. Memerlukan penjamin anggota.</p>
-        </div>
-        <a class="form-cta" href="borang-pinjaman-berjamin.pdf" download aria-label="Muat turun Borang Pinjaman Berjamin">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 04</span>
-        <div>
-          <div class="form-name">Borang Pinjaman Segera</div>
-          <p class="form-desc">Pembiayaan segera untuk keperluan mendesak — kelulusan pantas, dokumen minimum.</p>
-        </div>
-        <a class="form-cta" href="borang-pinjaman-segera.pdf" download aria-label="Muat turun Borang Pinjaman Segera">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 05</span>
-        <div>
-          <div class="form-name">Borang Pinjaman Kecemasan</div>
-          <p class="form-desc">Pembiayaan kecil untuk keperluan kecemasan segera anggota. Menggunakan borang yang sama dengan Pinjaman Segera.</p>
-        </div>
-        <a class="form-cta" href="borang-pinjaman-segera.pdf" download aria-label="Muat turun Borang Pinjaman Kecemasan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <p class="form-group-title" id="grp-simpanan">Simpanan &amp; Saham</p>
-    <div class="form-list">
-      <div class="form-row reveal">
-        <span class="form-num">/ 06</span>
-        <div>
-          <div class="form-name">Borang Skim Jimat Cermat (SJC)</div>
-          <p class="form-desc">Pendaftaran simpanan tetap bulanan SJC untuk anggota.</p>
-        </div>
-        <a class="form-cta" href="borang-tambah-kurang-jimat-cermat.pdf" download aria-label="Muat turun Borang SJC">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 07</span>
-        <div>
-          <div class="form-name">Borang Tambahan Saham</div>
-          <p class="form-desc">Permohonan untuk menambah pegangan saham anggota dalam koperasi.</p>
-        </div>
-        <a class="form-cta" href="borang-tambah-saham.pdf" download aria-label="Muat turun Borang Tambahan Saham">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 08</span>
-        <div>
-          <div class="form-name">Borang Pengeluaran Simpanan</div>
-          <p class="form-desc">Permohonan pengeluaran simpanan anggota tertakluk kepada syarat koperasi.</p>
-        </div>
-        <a class="form-cta" href="borang-pengeluaran-caruman.pdf" download aria-label="Muat turun Borang Pengeluaran Simpanan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <p class="form-group-title" id="grp-takaful">Takaful &amp; Kebajikan</p>
-    <div class="form-list">
-      <div class="form-row reveal">
-        <span class="form-num">/ 09</span>
-        <div>
-          <div class="form-name">Borang Permohonan Takaful</div>
-          <p class="form-desc">Pendaftaran perlindungan takaful kumpulan untuk anggota dan keluarga.</p>
-        </div>
-        <a class="form-cta" href="borang-skim-insuran.pdf" download aria-label="Muat turun Borang Permohonan Takaful">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-      <div class="form-row reveal">
-        <span class="form-num">/ 10</span>
-        <div>
-          <div class="form-name">Borang Tuntutan Kebajikan</div>
-          <p class="form-desc">Permohonan bantuan kebajikan anggota atas sebab kematian, kemalangan atau kecemasan.</p>
-        </div>
-        <a class="form-cta" href="borang-tabung-kebajikan.pdf" download aria-label="Muat turun Borang Tuntutan Kebajikan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <p class="form-group-title" id="grp-aktiviti">Aktiviti Koperasi</p>
-    <div class="form-list">
-      <div class="form-row reveal">
-        <span class="form-num">/ 11</span>
-        <div>
-          <div class="form-name">Borang Kuning Bazar</div>
-          <p class="form-desc">Pendaftaran penyertaan anggota dalam Bazar Mingguan dan Bazar Tahunan KOMIDA.</p>
-        </div>
-        <a class="form-cta" href="borang-kuning-bazar.pdf" download aria-label="Muat turun Borang Kuning Bazar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Muat Turun
-        </a>
-      </div>
-    </div>
-
-    <p class="help-note">Perlu bantuan mengisi borang? Hubungi pejabat KOMIDA di <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a> atau melalui WhatsApp.</p>
-  </div>
+<nav class="jejak" aria-label="Anda di sini"><ol><li><a href="index.html">Laman utama</a></li><li aria-current="page">Borang</li></ol></nav>
+<main id="kandungan">
+<div class="ph">
+  <div><h1>Borang rasmi</h1>
+  <p>Pilih mengikut perkara yang anda ingin lakukan. Cetak, isi dengan lengkap dan serahkan ke pejabat KOMIDA. Kami boleh membantu anda mengisinya.</p>
+  <div class="find" hidden><label for="cari" style="display:block;font-weight:500;margin-bottom:6px">Cari borang</label><input id="cari" type="search" placeholder="Contoh: hospital, kereta, saham" autocomplete="off"><p id="cari-hasil" class="soft small" role="status" style="margin-top:8px"></p></div></div>
+  <img src="assets/img/komuniti/kaunter-1600.webp" srcset="assets/img/komuniti/kaunter-800.webp 800w, assets/img/komuniti/kaunter-1600.webp 1600w" sizes="(max-width:860px) 100vw, 54vw" width="1600" height="1067" alt="Pegawai membantu seorang anggota meneliti borang di pejabat" fetchpriority="high">
+</div>
+<div class="tapis" role="group" aria-label="Tapis borang" hidden><button type="button" aria-pressed="true" data-grp="">Semua</button><button type="button" class="w-pembiayaan" aria-pressed="false" data-grp="grp-keanggotaan"><span class="ik k w-pembiayaan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sertai"/></svg></span>Jadi anggota</button><button type="button" class="w-takaful" aria-pressed="false" data-grp="grp-takaful"><span class="ik k w-takaful"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span>Kebajikan dan takaful</button><button type="button" class="w-simpanan" aria-pressed="false" data-grp="grp-simpanan"><span class="ik k w-simpanan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span>Simpanan dan saham</button><button type="button" class="w-pelajar" aria-pressed="false" data-grp="grp-pembiayaan"><span class="ik k w-pelajar"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span>Pembiayaan</button><button type="button" class="w-bazar" aria-pressed="false" data-grp="grp-aktiviti"><span class="ik k w-bazar"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span>Beli barangan</button></div>
+<section class="grp" id="grp-keanggotaan"><h2><span class="ik w-pembiayaan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sertai"/></svg></span>Jadi anggota</h2><ul class="forms">
+<li data-kata="ahli daftar pendaftaran penama waris"><div><h3>Borang Keanggotaan</h3><p>Untuk kakitangan MIDA yang ingin menjadi anggota, termasuk borang penamaan. Bayaran masuk RM5 dan modal saham minimum RM100. Sertakan salinan dokumen bank.</p></div><a class="btn o" href="borang-keanggotaan-komida.pdf" aria-label="Muat turun Borang Keanggotaan, PDF 136 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 136 KB</a></li>
+</ul></section>
+<section class="grp" id="grp-takaful"><h2><span class="ik w-takaful"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span>Kebajikan dan takaful</h2><ul class="forms">
+<li data-kata="spm stpm hospital mati tuntutan manfaat"><div><h3>Borang Tabung Kebajikan</h3><p>Untuk menuntut insentif pelajar cemerlang, khairat kematian, bantuan sakit kritikal (barah) atau kemasukan wad.</p></div><a class="btn o" href="borang-tabung-kebajikan.pdf" aria-label="Muat turun Borang Tabung Kebajikan, PDF 135 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 135 KB</a></li>
+<li data-kata="takaful kereta motor rumah etiqa ikhlas insuran"><div><h3>Borang Pembayaran Skim Insurans</h3><p>Untuk membayar takaful kenderaan, Home Protect atau bukan motor secara tunai atau ansuran potongan gaji, sehingga 12 bulan. Caj RM2 bagi setiap RM100.</p></div><a class="btn o" href="borang-skim-insuran.pdf" aria-label="Muat turun Borang Pembayaran Skim Insurans, PDF 22 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 22 KB</a></li>
+</ul></section>
+<section class="grp" id="grp-simpanan"><h2><span class="ik w-simpanan"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span>Simpanan dan saham</h2><ul class="forms">
+<li data-kata="simpanan yuran jimat cermat ubah"><div><h3>Borang Tambah atau Kurang Caruman SJC</h3><p>Untuk menukar jumlah caruman bulanan Skim Jimat Cermat.</p></div><a class="btn o" href="borang-tambah-kurang-jimat-cermat.pdf" aria-label="Muat turun Borang Tambah atau Kurang Caruman SJC, PDF 92 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 92 KB</a></li>
+<li data-kata="keluar simpanan bersara pencen"><div><h3>Borang Pengeluaran Caruman</h3><p>Untuk mengeluarkan 50% atau 70% simpanan SJC, 100% bagi pesara, atau sebahagian modal syer. Sertakan salinan nombor akaun bank.</p></div><a class="btn o" href="borang-pengeluaran-caruman.pdf" aria-label="Muat turun Borang Pengeluaran Caruman, PDF 51 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 51 KB</a></li>
+<li data-kata="syer pelaburan"><div><h3>Borang Menambah Modal Saham</h3><p>Untuk menambah modal saham, minimum RM50 atau gandaan RM50.</p></div><a class="btn o" href="borang-tambah-saham.pdf" aria-label="Muat turun Borang Menambah Modal Saham, PDF 18 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 18 KB</a></li>
+</ul></section>
+<section class="grp" id="grp-pembiayaan"><h2><span class="ik w-pelajar"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span>Pembiayaan</h2><ul class="forms">
+<li data-kata="loan rumah kahwin"><div><h3>Borang Pinjaman Berjamin</h3><p>Sehingga RM20,000 selama 84 bulan, dengan dua penjamin.</p></div><a class="btn o" href="borang-pinjaman-berjamin.pdf" aria-label="Muat turun Borang Pinjaman Berjamin, PDF 273 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 273 KB</a></li>
+<li data-kata="loan cepat kecemasan"><div><h3>Borang Pinjaman Segera</h3><p>Sehingga RM5,000 selama 36 bulan. Borang yang sama digunakan untuk Pinjaman Kecemasan sehingga RM500.</p></div><a class="btn o" href="borang-pinjaman-segera.pdf" aria-label="Muat turun Borang Pinjaman Segera, PDF 103 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 103 KB</a></li>
+<li data-kata="loan sekolah universiti yuran"><div><h3>Borang Pinjaman Khas Pelajaran</h3><p>Sehingga RM3,000 selama 12 bulan, untuk pengajian anda atau anak.</p></div><a class="btn o" href="borang-pinjaman-pelajaran.pdf" aria-label="Muat turun Borang Pinjaman Khas Pelajaran, PDF 141 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 141 KB</a></li>
+</ul></section>
+<section class="grp" id="grp-aktiviti"><h2><span class="ik w-bazar"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span>Beli barangan</h2><ul class="forms">
+<li data-kata="ansuran beli barang pembelian"><div><h3>Borang Kuning Bazar</h3><p>Untuk membeli barangan secara tunai atau ansuran potongan gaji, sehingga 36 bulan. Pembelian RM1,000 ke atas memerlukan seorang penjamin.</p></div><a class="btn o" href="borang-kuning-bazar.pdf" aria-label="Muat turun Borang Kuning Bazar, PDF 139 KB"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#muat"/></svg>Muat turun, 139 KB</a></li>
+</ul></section>
 </main>
-
+<section class="help" aria-labelledby="bantuan">
+  <div><h2 id="bantuan">Ada soalan? Tanya kami</h2><p>Pejabat KOMIDA di Tingkat 11, MIDA Sentral sedia membantu.</p></div>
+  <div class="acts" style="margin:0"><a class="btn p" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20ada%20soalan."><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sembang"/></svg>WhatsApp 019-379 8434</a><a class="more" href="tel:+60322632542">03-2263 2542</a></div>
+</section>
 <footer>
-  <div class="wrap">
-    &copy; Koperasi MIDA Kuala Lumpur Berhad &middot; <a href="index.html">Laman Utama</a> &middot; <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a>
-  </div>
+<div class="foot">
+  <div><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA" loading="lazy"><p>Dari ahli, untuk ahli, demi kemajuan.</p></div>
+  <nav aria-label="Perkhidmatan"><h2>Untuk anggota</h2><ul><li><a href="manfaat.html">Manfaat</a></li><li><a href="takaful.html">Takaful</a></li><li><a href="sjc.html">Simpanan</a></li><li><a href="pinjaman.html">Pembiayaan</a></li><li><a href="borang.html">Borang</a></li></ul></nav>
+  <nav aria-label="Tentang KOMIDA"><h2>Tentang KOMIDA</h2><ul><li><a href="index.html#tentang">Sejarah kami</a></li><li><a href="alp.html">Lembaga Pengarah</a></li><li><a href="bazar.html">Bazar</a></li><li><a href="berita.html">Berita</a></li><li><a href="index.html#faq">Soalan lazim</a></li></ul></nav>
+  <div><h2>Hubungi</h2><address>Tingkat 11, MIDA Sentral,<br>No. 5, Jalan Stesen Sentral 5,<br>Kuala Lumpur Sentral,<br>50470 Kuala Lumpur</address>
+  <ul><li><a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a></li><li><a href="https://www.facebook.com/komida.kl">Facebook</a></li><li><a href="https://www.instagram.com/koperasimidakl">Instagram</a></li><li><a href="https://www.tiktok.com/@komida">TikTok</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Koperasi MIDA Kuala Lumpur Berhad (W-4-0280)</span><span>Sebahagian gambar ialah ilustrasi dan tidak menunjukkan anggota sebenar.</span></div>
 </footer>
-
-<script>
-(function(){
-  var toggle=document.querySelector('.nav-toggle');
-  var drawer=document.getElementById('mobile-drawer');
-  var backdrop=document.querySelector('.nav-backdrop');
-  var closeBtn=document.querySelector('.nav-drawer-close');
-  function setOpen(open){
-    drawer.classList.toggle('open',open);
-    backdrop.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',open?'true':'false');
-    drawer.setAttribute('aria-hidden',open?'false':'true');
-    document.body.style.overflow=open?'hidden':'';
-  }
-  toggle.addEventListener('click',function(){setOpen(!drawer.classList.contains('open'));});
-  backdrop.addEventListener('click',function(){setOpen(false);});
-  closeBtn.addEventListener('click',function(){setOpen(false);});
-  document.querySelectorAll('.nav-drawer-links a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-
-
-  var els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-    },{threshold:.1});
-    els.forEach(function(el){io.observe(el);});
-  }else{els.forEach(function(el){el.classList.add('in');});}
-})();
-</script>
-
+<script src="assets/js/komida.js" defer></script>
+<script src="assets/js/borang.js" defer></script>
 </body>
 </html>

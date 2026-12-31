@@ -1,0 +1,6 @@
+# Fail kerja yang tidak diterbitkan di komida.com.my
+exclude:
+  - docs
+  - tests
+  - README.md
+  - DEPLOY-DNS.md
