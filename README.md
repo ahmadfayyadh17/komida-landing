@@ -24,6 +24,8 @@ Laman rasmi **Koperasi MIDA Kuala Lumpur Berhad (KOMIDA)**.
 - `assets/js/kira.js`: kiraan simpanan, ansuran takaful, ansuran bazar dan bayaran menyertai. Ubah di sini jika borang berubah.
 - `assets/js/alat.js`: paparan semua kalkulator. `assets/js/rajah.js`: tab dan rajah interaktif.
 - `assets/js/hidup.js`: gambar pembukaan yang hidup di laman utama (lilin, belon, cahaya).
+- `assets/js/kaca.js`: kaca cecair pada bar pintasan, butang gambar dan butang henti di laman utama. Pembiasan hanya dalam Chrome dan Edge pada skrin lebar.
+- Jarak mengikut gandaan 4 dan 8 px. Saiz teks: 14, 16, 18, 20, 24, 32, 40, 48, 64 dan 80 px sahaja.
 - `assets/ikon.svg`: semua ikon.
 - Kepala dan kaki laman ditulis dalam setiap fail HTML. Ubah pada semua laman jika menunya berubah.
 

@@ -90,7 +90,7 @@
     el.querySelector('.ket').innerHTML = legenda(bahagian);
   }
   function lapis(el, bahagian) {
-    if (!el.firstChild) el.innerHTML = '<div class="lapis" aria-hidden="true">' + bahagian.map(function (b) { return '<i style="--w:' + b.warna + '"></i>'; }).join('') + '</div><div class="ket" style="margin-top:14px"></div>';
+    if (!el.firstChild) el.innerHTML = '<div class="lapis" aria-hidden="true">' + bahagian.map(function (b) { return '<i style="--w:' + b.warna + '"></i>'; }).join('') + '</div><div class="ket" style="margin-top:16px"></div>';
     [].forEach.call(el.querySelectorAll('.lapis i'), function (i, n) { i.style.setProperty('--n', bahagian[n].nilai); i.hidden = !bahagian[n].nilai; });
     el.querySelector('.ket').innerHTML = legenda(bahagian);
   }
@@ -241,7 +241,7 @@
     var s = { rm: 1200, bulan: 12 }, i, kotak = '';
     for (i = 1; i <= 12; i++) kotak += '<label><input type="radio" name="tk-b" value="' + i + '" aria-label="' + i + ' bulan"' + (i === 12 ? ' checked' : '') + '>' + i + '</label>';
     el.innerHTML = tajuk('kereta', 'Kira ansuran takaful') + '<div class="dua"><div class="kiri">' + medan('tk-rm', 'Jumlah takaful', 'RM') +
-      '<fieldset><legend style="font-weight:500;margin-bottom:10px">Potong gaji selama berapa bulan?</legend><div class="kotak12">' + kotak + '</div></fieldset>' +
+      '<fieldset><legend style="font-weight:500;margin-bottom:8px">Potong gaji selama berapa bulan?</legend><div class="kotak12">' + kotak + '</div></fieldset>' +
       '<p class="nota">Untuk takaful kenderaan, Home Protect dan bukan motor. Bayaran perkhidmatan RM2 bagi setiap RM100 atau sebahagiannya.</p></div>' +
       '<div class="hasil"><div aria-live="polite"><p class="jwb">Potongan gaji sebulan</p><b class="besar"></b><p class="nota sah"></p></div><div class="lp"></div>' +
       '<div class="acts"><a class="btn p" href="borang-skim-insuran.pdf">' + ikon('muat') + 'Muat turun borang</a></div></div></div>';

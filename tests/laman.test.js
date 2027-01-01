@@ -153,3 +153,23 @@ test('notis privasi: dwibahasa dan dipautkan dari kaki setiap laman', () => {
   assert.equal((ms.match(/<h2>/g) || []).length, (en.match(/<h3>/g) || []).length);
   for (const x of ['Google Analytics', 'WhatsApp']) assert.ok(ms.includes(x) && en.includes(x), x);
 });
+
+test('gaya: saiz teks daripada satu skala, dan jarak pada gandaan 4', () => {
+  const css = fs.readFileSync(path.join(akar, 'assets/css/komida.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const skala = [14, 16, 18, 20, 24, 32, 40, 48, 64, 80];
+  const saiz = [...css.matchAll(/(?:font-size|--t-[\w-]+)\s*:\s*([\d.]+)px/g)].map((m) => +m[1]);
+  assert.ok(saiz.length > 20);
+  assert.deepEqual([...new Set(saiz.filter((x) => !skala.includes(x)))], []);
+  const sumber = [css, ...Object.values(html), ...['alat', 'rajah', 'pembiayaan', 'borang'].map((f) => fs.readFileSync(path.join(akar, 'assets/js', f + '.js'), 'utf8'))].join('\n');
+  const luar = new Set();
+  for (const m of sumber.matchAll(/(?:^|[;{"\s])(?:margin|padding|gap|row-gap|column-gap)(?:-\w+)?\s*:\s*([^;}"]+)/g)) {
+    for (const n of m[1].matchAll(/(?<![\w.])(\d+(?:\.\d+)?)px/g)) if (+n[1] > 2 && +n[1] % 4) luar.add(m[0].trim());
+  }
+  assert.deepEqual([...luar], []);
+});
+
+test('kaca cecair hanya di laman utama, dan butang kedua mengikut saiz skrin', () => {
+  for (const f of laman) assert.equal(html[f].includes('kaca.js'), f === 'index.html', f);
+  assert.match(html['index.html'], /<a class="btn g besar-sahaja" href="#rancang">Cuba kalkulator<\/a><a class="btn g kecil-sahaja" href="jadi-anggota\.html">Jadi anggota<\/a>/);
+  assert.match(html['index.html'], /id="rancang"/);
+});
