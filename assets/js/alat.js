@@ -160,8 +160,17 @@
       '<div class="m-j">' + medan('pb-j', 'Jumlah pembiayaan', 'RM') + '</div><div class="m-b">' + medan('pb-b', 'Saya mampu bayar sebulan', 'RM') + '</div>' +
       '<fieldset class="bar"><legend class="t"></legend><div class="bars"></div></fieldset></div>' +
       '<div class="hasil"><div aria-live="polite"><p class="jwb"></p><b class="besar"></b><p class="nota sah"></p></div><div class="donat"></div><p class="nota kos"></p>' +
-      '<div class="acts"><a class="btn p terus" href="' + ke + '">' + (sini ? 'Semak syarat saya' : 'Semak syarat dan dokumen') + '</a><a class="more wa" target="_blank" rel="noopener">Tanya KOMIDA</a></div></div></div>';
-    var q = function (x) { return el.querySelector(x); };
+      '<div class="acts"><a class="btn p terus" href="' + ke + '">' + (sini ? 'Semak syarat saya' : 'Semak syarat dan dokumen') + '</a><a class="more wa" href="' + WA + encodeURIComponent('Salam KOMIDA, saya ingin bertanya tentang pembiayaan.') + '" target="_blank" rel="noopener">Tanya KOMIDA</a></div></div></div>';
+    var q = function (x) { return el.querySelector(x); }, mesej = '';
+    /* Google Analytics merekodkan alamat pautan yang diklik. Jadi pautan ini kekal umum,
+       dan jenis, jumlah serta tempoh hanya dimasukkan semasa WhatsApp dibuka. Didengar pada
+       window supaya Analytics, yang mendengar pada document, sempat mengira klik itu dahulu. */
+    window.addEventListener('click', function (e) {
+      if (!q('.wa').contains(e.target)) return;
+      e.preventDefault();
+      var alamat = WA + encodeURIComponent(mesej), w = window.open(alamat, '_blank');
+      if (w) w.opener = null; else location.href = alamat;
+    });
     var setJ = pasang(el, 'pb-j', 'RM', function (v) { s.jumlah = v; papar(); });
     var setB = pasang(el, 'pb-b', 'RM', function (v) { s.bajet = v; papar(); });
 
@@ -198,7 +207,7 @@
       ], rm(Math.round(s.jumlah + h.untung + h.cajSekali)) + '<small>jumlah dibayar</small>');
       q('.kos').textContent = s.kod === 'berjamin' ? 'Caj sekali ialah RM10 proses dan 2% Tabung Perlindungan Pinjaman. Laporan kredit kira-kira RM10 setiap satu, tidak termasuk di sini.'
         : j.cajPeratus ? 'Caj dikenakan sekali sahaja, bukan setiap tahun.' : 'Tiada caj perkhidmatan. Sertakan bukti kecemasan.';
-      q('.wa').href = WA + encodeURIComponent('Salam KOMIDA, saya ingin bertanya tentang ' + j.nama + ' ' + rm(s.jumlah) + ' selama ' + tempoh(s.bulan) + '.');
+      mesej = 'Salam KOMIDA, saya ingin bertanya tentang ' + j.nama + ' ' + rm(s.jumlah) + ' selama ' + tempoh(s.bulan) + '.';
       siar('pembiayaan', { kod: s.kod, jumlah: s.jumlah, bulan: s.bulan });
     }
     el.addEventListener('change', function (e) {

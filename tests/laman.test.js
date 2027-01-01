@@ -133,3 +133,16 @@ test('gambar hidup: ringan, hanya di laman utama, dan menghormati tetapan pelawa
   for (const m of js.matchAll(/ikon\.svg#([a-z]+)/g)) assert.ok(ikon.has(m[1]), m[1]);
   for (const f in html) assert.equal(html[f].includes('hidup.js'), f === 'index.html', f);
 });
+
+test('analitis: kedua-dua ID ada pada setiap laman kecuali 404', () => {
+  for (const f of laman) {
+    const id = [...html[f].matchAll(/gtag\('config', '([^']+)'\)/g)].map((m) => m[1]);
+    assert.deepEqual(id, f === '404.html' ? [] : ['G-T5LB98DCKP', 'G-KWQSHFD8BJ'], f);
+  }
+});
+
+test('analitis: butiran pembiayaan tidak berada dalam pautan WhatsApp', () => {
+  const js = fs.readFileSync(path.join(akar, 'assets/js/alat.js'), 'utf8');
+  assert.doesNotMatch(js, /q\('\.wa'\)\.href\s*=/);
+  assert.match(js, /href="' \+ WA \+ encodeURIComponent\('Salam KOMIDA, saya ingin bertanya tentang pembiayaan\.'\)/);
+});
