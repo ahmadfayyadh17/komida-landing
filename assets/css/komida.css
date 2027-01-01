@@ -528,3 +528,13 @@ td a{color:var(--pautan)}
 @media(prefers-contrast:more){:root{--kaca:#fff;--soft:#3a3a40;--line:#85858d}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.top,.help,.foot,.btn,.dok,.pentas .foto,.pentas .limpah{display:none}}
+
+/* Notis privasi: tajuk di kiri, keterangan di kanan */
+.notis{margin-top:clamp(28px,4vw,52px)}
+.notis#english{margin-top:var(--gap)}
+.notis>div{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:8px 48px;max-width:1040px;padding:26px 0;border-top:1px solid var(--line)}
+.notis>div :is(h2,h3){font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.014em}
+.notis>div p+p{margin-top:12px}
+.notis>div a{color:var(--pautan)}
+.notis>p{margin-bottom:32px}
+@media (max-width:700px){.notis>div{grid-template-columns:1fr}}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T5LB98DCKP');
+  gtag('config', 'G-KWQSHFD8BJ');
+  /* Load gtag.js only after the page has loaded, painted and gone idle, so
+     analytics never delays the first view. The queued commands above are
+     sent when it arrives. */
+  (function(){
+    var started = false;
+    function loadGtag(){
+      if (started) return;
+      started = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T5LB98DCKP';
+      document.head.appendChild(s);
+    }
+    function whenIdle(){
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, {timeout: 3000});
+      else setTimeout(loadGtag, 1500);
+    }
+    function afterFirstPaint(cb){
+      if (!('PerformanceObserver' in window)) return cb();
+      try {
+        new PerformanceObserver(function(list, obs){ obs.disconnect(); cb(); })
+          .observe({type: 'paint', buffered: true});
+      } catch (e) { cb(); }
+    }
+    window.addEventListener('load', function(){ afterFirstPaint(whenIdle); });
+    setTimeout(loadGtag, 8000); /* safety net if paint timing is unavailable */
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notis privasi | KOMIDA</title>
+<meta name="description" content="Maklumat yang direkodkan apabila anda melayari laman web KOMIDA, dan pilihan anda.">
+<link rel="canonical" href="https://komida.com.my/privasi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KOMIDA">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:title" content="Notis privasi | KOMIDA">
+<meta property="og:description" content="Maklumat yang direkodkan apabila anda melayari laman web KOMIDA, dan pilihan anda.">
+<meta property="og:url" content="https://komida.com.my/privasi.html">
+<meta property="og:image" content="https://komida.com.my/assets/img/og-komuniti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%231e3a8a'/><path d='M20 18 L20 46 M20 32 L36 18 M20 32 L36 46' stroke='white' stroke-width='6' fill='none' stroke-linecap='square'/><path d='M44 22 L52 32 L44 42 Z' fill='%23dc2626'/></svg>">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/komida.css">
+</head>
+<body>
+<a class="skip" href="#kandungan">Terus ke kandungan</a>
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA, laman utama"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="nav" id="menu" aria-label="Menu utama">
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-anggota">Untuk anggota</button><p class="kump-t">Untuk anggota</p>
+      <ul id="m-anggota" class="fam w-pembiayaan"><li><a href="manfaat.html"><b>Manfaat</b><span>Tuntutan untuk anda dan keluarga</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#manfaat"/></svg></span></a></li><li><a href="takaful.html"><b>Takaful</b><span>Perlindungan diri, kereta dan rumah</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#takaful"/></svg></span></a></li><li><a href="sjc.html"><b>Simpanan</b><span>Skim Jimat Cermat (SJC)</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#simpanan"/></svg></span></a></li><li><a href="pinjaman.html"><b>Pembiayaan</b><span>Kira bayaran dan semak syarat</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#pembiayaan"/></svg></span></a></li></ul></div>
+    <div class="kump"><button type="button" class="kump-b" aria-expanded="false" aria-controls="m-komuniti-menu">Komuniti</button><p class="kump-t">Komuniti</p>
+      <ul id="m-komuniti-menu" class="fam w-bazar"><li><a href="bazar.html"><b>Bazar</b><span>Bazar mingguan dan bermusim</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#bazar"/></svg></span></a></li><li><a href="berita.html"><b>Berita</b><span>Mesyuarat agung dan pengumuman</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#berita"/></svg></span></a></li><li><a href="alp.html"><b>Lembaga Pengarah</b><span>Wakil yang dipilih anggota</span><span class="ik k"><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#orang"/></svg></span></a></li></ul></div>
+    <a class="tunggal" href="borang.html">Borang</a><a class="btn p" href="jadi-anggota.html">Jadi anggota</a>
+  </nav>
+</header>
+<nav class="jejak" aria-label="Anda di sini"><ol><li><a href="index.html">Laman utama</a></li><li aria-current="page">Notis privasi</li></ol></nav>
+<main id="kandungan">
+<div class="ph plain"><div><h1>Notis privasi</h1><p style="margin-top:16px">Laman ini tidak meminta nama, nombor kad pengenalan atau kata laluan anda. Notis ini menerangkan maklumat yang direkodkan apabila anda melayari komida.com.my.</p>
+<p style="margin-top:12px"><a class="more" href="#english" lang="en">Read this notice in English</a></p></div></div>
+<section class="sec notis" aria-label="Notis privasi dalam Bahasa Melayu">
+  <div><h2>Statistik lawatan</h2><div><p>Kami menggunakan Google Analytics untuk mengetahui bilangan pelawat dan laman yang berguna kepada mereka. Ia merekodkan laman yang dibuka, pautan yang diklik, borang yang dimuat turun, jenis peranti dan pelayar, serta anggaran lokasi. Kami tidak menggunakannya untuk mengenal pasti anda.</p><p>Google Analytics menyimpan kuki dalam pelayar anda sehingga dua tahun untuk mengenali lawatan berulang.</p></div></div>
+  <div><h2>Kalkulator dan semakan syarat</h2><div><p>Angka yang anda masukkan, termasuk gaji, dikira pada peranti anda sendiri. Ia tidak dihantar kepada KOMIDA atau Google. Pilihan pembiayaan anda mungkin disimpan sementara dalam pelayar, sehingga anda menutup tab.</p></div></div>
+  <div><h2>WhatsApp, e-mel dan telefon</h2><div><p>Jika anda menghubungi kami, butiran yang anda beri digunakan untuk menjawab pertanyaan dan menguruskan urusan anda dengan KOMIDA.</p><p>Butang Tanya KOMIDA dalam kalkulator pembiayaan menyediakan mesej WhatsApp yang mengandungi jenis, jumlah dan tempoh. Anda boleh membaca dan mengubahnya sebelum menghantar.</p></div></div>
+  <div><h2>Borang permohonan</h2><div><p>Borang dimuat turun, diisi dan diserahkan ke pejabat KOMIDA. Laman ini tidak menerima permohonan dalam talian.</p></div></div>
+  <div><h2>Pilihan anda</h2><div><p>Anda boleh memadam atau menyekat kuki dalam tetapan pelayar, atau memasang <a href="https://tools.google.com/dlpage/gaoptout">alat Google untuk menolak Analytics</a>. Laman ini tetap berfungsi seperti biasa.</p></div></div>
+  <div><h2>Hak anda</h2><div><p>Anda boleh meminta untuk melihat atau membetulkan data peribadi anda yang disimpan oleh KOMIDA, mengehadkan penggunaannya, atau membuat aduan. E-mel <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a> atau telefon <a href="tel:+60322632542">03-2263 2542</a>.</p></div></div>
+</section>
+<section class="sec notis" id="english" lang="en" aria-labelledby="tajuk-en">
+  <h2 id="tajuk-en">Privacy notice in English</h2>
+  <p>This website does not ask for your name, identity card number or password. This notice explains what is recorded when you visit komida.com.my.</p>
+  <div><h3>Visit statistics</h3><div><p>We use Google Analytics to learn how many people visit and which pages are useful to them. It records the pages opened, links clicked, forms downloaded, type of device and browser, and approximate location. We do not use it to identify you.</p><p>Google Analytics keeps cookies in your browser for up to two years to recognise repeat visits.</p></div></div>
+  <div><h3>Calculators and eligibility check</h3><div><p>The figures you enter, including your salary, are worked out on your own device. They are not sent to KOMIDA or Google. Your financing choice may be kept temporarily in your browser until you close the tab.</p></div></div>
+  <div><h3>WhatsApp, email and phone</h3><div><p>If you contact us, the details you give are used to answer you and manage your dealings with KOMIDA.</p><p>The Tanya KOMIDA button in the financing calculator prepares a WhatsApp message with the type, amount and period. You can read and change it before sending.</p></div></div>
+  <div><h3>Application forms</h3><div><p>Forms are downloaded, filled in and handed to the KOMIDA office. This website does not accept online applications.</p></div></div>
+  <div><h3>Your choices</h3><div><p>You can delete or block cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout">Google’s tool for opting out of Analytics</a>. This website will still work as usual.</p></div></div>
+  <div><h3>Your rights</h3><div><p>You can ask to see or correct the personal data KOMIDA holds about you, limit how it is used, or make a complaint. Email <a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a> or call <a href="tel:+60322632542">03-2263 2542</a>.</p></div></div>
+</section>
+<p class="soft sec" style="margin-top:32px;max-width:none">Dikemas kini pada 1 Januari 2027.<br><span lang="en">Updated on 1 January 2027.</span></p>
+</main>
+<section class="help" aria-labelledby="bantuan">
+  <div><h2 id="bantuan">Ada soalan? Tanya kami</h2><p>Pejabat KOMIDA di Tingkat 11, MIDA Sentral sedia membantu.</p></div>
+  <div class="acts" style="margin:0"><a class="btn p" href="https://wa.me/60193798434?text=Salam%20KOMIDA%2C%20saya%20ada%20soalan."><svg class="i" aria-hidden="true"><use href="assets/ikon.svg#sembang"/></svg>WhatsApp 019-379 8434</a><a class="more" href="tel:+60322632542">03-2263 2542</a></div>
+</section>
+<footer>
+<div class="foot">
+  <div><img src="assets/img/komida-logo-3-300.webp" width="300" height="73" alt="KOMIDA" loading="lazy"><p>Dari ahli, untuk ahli, demi kemajuan.</p></div>
+  <nav aria-label="Perkhidmatan"><h2>Untuk anggota</h2><ul><li><a href="manfaat.html">Manfaat</a></li><li><a href="takaful.html">Takaful</a></li><li><a href="sjc.html">Simpanan</a></li><li><a href="pinjaman.html">Pembiayaan</a></li><li><a href="borang.html">Borang</a></li></ul></nav>
+  <nav aria-label="Tentang KOMIDA"><h2>Tentang KOMIDA</h2><ul><li><a href="index.html#tentang">Sejarah kami</a></li><li><a href="alp.html">Lembaga Pengarah</a></li><li><a href="bazar.html">Bazar</a></li><li><a href="berita.html">Berita</a></li><li><a href="index.html#faq">Soalan lazim</a></li></ul></nav>
+  <div><h2>Hubungi</h2><address>Tingkat 11, MIDA Sentral,<br>No. 5, Jalan Stesen Sentral 5,<br>Kuala Lumpur Sentral,<br>50470 Kuala Lumpur</address>
+  <ul><li><a href="mailto:komida@mida.gov.my">komida@mida.gov.my</a></li><li><a href="https://www.facebook.com/komida.kl">Facebook</a></li><li><a href="https://www.instagram.com/koperasimidakl">Instagram</a></li><li><a href="https://www.tiktok.com/@komida">TikTok</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Koperasi MIDA Kuala Lumpur Berhad (W-4-0280)</span><a href="privasi.html">Notis privasi</a><span>Sebahagian gambar ialah ilustrasi dan tidak menunjukkan anggota sebenar.</span></div>
+</footer>
+<script src="assets/js/komida.js" defer></script>
+</body>
+</html>

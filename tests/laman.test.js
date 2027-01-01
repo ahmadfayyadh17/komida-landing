@@ -146,3 +146,10 @@ test('analitis: butiran pembiayaan tidak berada dalam pautan WhatsApp', () => {
   assert.doesNotMatch(js, /q\('\.wa'\)\.href\s*=/);
   assert.match(js, /href="' \+ WA \+ encodeURIComponent\('Salam KOMIDA, saya ingin bertanya tentang pembiayaan\.'\)/);
 });
+
+test('notis privasi: dwibahasa dan dipautkan dari kaki setiap laman', () => {
+  for (const f of laman) assert.match(html[f].match(/<footer>[\s\S]*<\/footer>/)[0], /href="\/?privasi\.html">Notis privasi</, f);
+  const s = html['privasi.html'], [ms, en] = s.match(/<main[\s\S]*<\/main>/)[0].split('id="english" lang="en"');
+  assert.equal((ms.match(/<h2>/g) || []).length, (en.match(/<h3>/g) || []).length);
+  for (const x of ['Google Analytics', 'WhatsApp']) assert.ok(ms.includes(x) && en.includes(x), x);
+});
